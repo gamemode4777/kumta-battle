@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>מתן והכומתות</title>
-<meta name="claude:search" content="משחק פיקסלים בעברית לטלפון ולמחשב, בסגנון The Binding of Isaac. מתן, חייל עם משקפיים ומדים ירוקים, עובר מחדר לחדר, יורק על דיסקיות, חוגרים ודוח 1, זורק פצצות רטבים אקראיות ואוסף כומתות צבאיות: ככל שהכומתה נדירה יותר היא שווה יותר נקודות. A Hebrew pixel-art roguelite room shooter with touch joysticks, a random sauce-bomb ultimate, three bosses and a beret collection album.">
+<meta name="claude:search" content="משחק פיקסלים בעברית לטלפון ולמחשב, בסגנון The Binding of Isaac. מתן, חייל עם משקפיים ומדים ירוקים, עובר מחדר לחדר, יורק על דיסקיות, חוגרים ודוח 1, זורק פצצות רטבים אקראיות ואוסף כומתות צבאיות: ככל שהכומתה נדירה יותר היא שווה יותר נקודות. A Hebrew pixel-art roguelite room shooter with touch joysticks, a random sauce-bomb ultimate, boss fights and a beret collection album.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta property="og:title" content="מתן והכומתות">
 <meta property="og:description" content="משחק פיקסלים לטלפון: יורקים, זורקים רטבים ואוספים כומתות">
@@ -605,7 +605,6 @@ function poster(t){const e=$('hero'),w=Math.ceil(e.clientWidth/3),h=Math.ceil(e.
   const cyc=Math.floor(t/1.3)%OPEN.length,base=Math.round(h*.8);
   const low=innerHeight<=520&&innerWidth>innerHeight,hb=low?0:Math.ceil((e.querySelector('h1').getBoundingClientRect().bottom-e.getBoundingClientRect().top)/3),z=clamp(Math.floor((base-hb)/28),2,w>300?4:3),bob=Math.sin(t*3)>0?0:1;
   OPEN.forEach((b,i)=>{const n=OPEN.length,a=Math.PI*(1.12+.76*i/(n-1)),rx=Math.min(w*.43,150),ry=clamp(base-52-hb,8,74),y=base-40+Math.sin(a)*ry+(calm?0:Math.sin(t*2+i)*2);if(low){spr(g,b.i,w*(i+.5)/n,h-5-(i%2)*9);return}spr(g,b.i,sx+Math.cos(a)*rx,y+(i%2?11:0))});
-  if(!low){const gap=8*z+4,b=(k,x,o)=>{const m=BOSSES[k].s[calm?0:Math.floor(t*2+o)%2];g.fillStyle='#a8713f';g.fillRect(Math.round(x-13),base-9,26,4);spr(g,m,x,base-6)};b(2,sx+gap+19,0);b(1,sx-gap-14,1);if(w>210)b(0,sx-gap-46,.5)}
   g.fillStyle='#a8713f';g.fillRect(sx-8*z,base-3,16*z,5);g.fillRect(sx-6*z,base-4,12*z,8);
   const m=MT.down0,b=OPEN[cyc].s;g.imageSmoothingEnabled=false;g.drawImage(m,sx-m.width*z/2,base-m.height*z+bob,m.width*z,m.height*z);g.drawImage(b,sx-b.width*z/2+z,base-(14+b.height)*z+bob,b.width*z,b.height*z)}
 
