@@ -1,0 +1,31 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "scores": {
+      ".read": true,
+      ".indexOn": "s",
+      "$id": {
+        ".write": "newData.exists() && (!data.exists() || newData.child('s').val() >= data.child('s').val())",
+        ".validate": "$id.matches(/^[a-z2-7]{16}$/) && newData.hasChildren(['n','s','r','c','p','t']) && newData.child('n').val() === newData.parent().parent().child('keys').child($id).child('n').val() && newData.child('s').val() === newData.parent().parent().child('keys').child($id).child('s').val()",
+        "n": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 14" },
+        "s": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 1000000" },
+        "r": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999" },
+        "c": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 50" },
+        "p": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 8" },
+        "t": { ".validate": "newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    },
+    "keys": {
+      "$id": {
+        ".write": "newData.exists() && (!data.exists() || data.child('k').val() === newData.child('k').val())",
+        ".validate": "newData.hasChildren(['k','n','s'])",
+        "k": { ".validate": "newData.isString() && newData.val().length === 28" },
+        "n": { ".validate": "newData.isString() && newData.val().length <= 14" },
+        "s": { ".validate": "newData.isNumber()" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}
