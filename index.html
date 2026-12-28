@@ -257,7 +257,7 @@ const body=(sh,ar,be,bu)=>[...mir(['...'+'GGGGGGGCG','.'+sh+'GGGGGGGG','G'+sh+'G
  GUN=make(['....kkkkkkk.......','kkkyyyyyyyykkk.bb.','kkkyyyyyyyykkkkww.','kk..kkyk...kk..bb.','k....yk...........'],{k:'#24222a',y:'#ffd21f',b:'#59d8ff',w:'#ffffff'}),
  BROOM=make(['..n..','..n..','..n..','..n..','..n..','..n..','..n..','.rrr.','yyyyy','yyyyy','yYyYy','yYyYy'],{n:'#a5713c',r:'#d8281f',y:'#f0c65a',Y:'#c4942f'}),
  BOSSES=[
-  {id:'cmd',name:'המפקד',sub:'עשרים שניות הקפה, זוז!',c:'#b0202f',hp:36,r:11,foot:14,s:[L1,L2].map(l=>cap([...cmdF,...body('YYG','GG','B','Y').map(q=>q.replace(/C/g,'W')),...l],CP,['#8b0e0c','#5f0908','#b5433f'])),lines:['המפקד: מי אישר לך לנוח?!','המפקד: כולם אחריי!','המפקד: שבת נסגרה!']},
+  {id:'cmd',name:'המפקד',sub:'עשרים שניות הקפה, זוז!',c:'#b0202f',hp:36,r:11,foot:14,s:[L1,L2].map(l=>cap([...cmdF,...body('YYG','GG','B','Y').map(q=>q.replace(/C/g,'W')),...l],CP,['#72854d','#505d36','#91a074'])),lines:['המפקד: מי אישר לך לנוח?!','המפקד: כולם אחריי!','המפקד: שבת נסגרה!']},
   {id:'mp',name:'המ״צ',sub:'חייל, איפה הכומתה שלך?!',c:'#2456b8',hp:52,r:11,foot:14,s:[L1,L2].map(l=>cap([...mpF,...body('WWW','WW','W','Y').map(q=>q.replace(/C/g,'W')),...l],{...CP,S:'#c98d61',s:'#9c6540',H:'#1b1512'},['#074284','#042a56','#3a70b0'])),lines:['המ״צ: תעודות, בבקשה!','המ״צ: אתה בדוח!','המ״צ: עמוד במקום!']},
   {id:'jimmy',name:'הרס״ר ג׳ימי',sub:'הבסיס שלו. החוקים שלו.',c:'#e08a1c',hp:82,r:15,foot:19,s:[jA,jB].map(l=>JHAT(cap([...jF,...l],JP))),lines:['ג׳ימי: מי זרק פה בדל?!','ג׳ימי: אצלי הכול מבריק!','ג׳ימי: בוא הנה, צדיק!']}];
 const WH=new Map([...DISK,...HOGER,...DOH,...BOSSES.flatMap(b=>b.s)].map(s=>[s,white(s)]));
