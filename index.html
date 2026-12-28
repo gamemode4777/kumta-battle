@@ -930,7 +930,7 @@ let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden
 addEventListener('pagehide',()=>{if(NET?.on)post({t:'bye'})});
 
 /* ---------- leaderboard: one shared table in a Firebase Realtime Database (rules in firebase-rules.json) ---------- */
-const DBURL=window.DB_URL||'',DBON=!!DBURL&&!window.claude,
+const DBURL=window.DB_URL||'https://isuf-game-default-rtdb.europe-west1.firebasedatabase.app',DBON=!!DBURL&&!window.claude,
  cleanName=t=>t.replace(/[\p{C}\u2028\u2029]/gu,'').replace(/\s+/g,' ').trim().slice(0,14),
  rand=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghijklmnopqrstuvwxyz234567'[b&31]).join('');
 /* remember the best run of this phone, then send it */
