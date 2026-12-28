@@ -7,8 +7,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta property="og:title" content="מתן והכומתות">
 <meta property="og:description" content="משחק איסוף הכומתות של קורס איסוף 2026. יורקים, זורקים רטבים ואוספים כומתות">
-<meta property="og:url" content="https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.2-Multiplayer-Test/">
-<meta property="og:image" content="https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.2-Multiplayer-Test/cover.png">
+<meta property="og:url" content="https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.3/">
+<meta property="og:image" content="https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.3/cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#3c4a26">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500;700;800&display=swap">
@@ -879,7 +879,7 @@ addEventListener('resize',()=>{if(G)fit()});
    The host simulates everything and sends up to 20 snapshots a second. A guest walks on their own phone and sends position and aim.
    Guests talk only to the host. NET.gs on the host lists them: {sid, c: connection, ch, nm, on: plays now, seat: place in G.ps}.
    Whoever knocks in the middle of a game waits, and comes in with the next room. */
-const VER=6,MAXP=4,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.2-Multiplayer-Test/',coopOK=!window.claude&&!!window.RTCPeerConnection;
+const VER=6,MAXP=4,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.3/',coopOK=!window.claude&&!!window.RTCPeerConnection;
 let libP=null;
 const lib=()=>window.Peer?Promise.resolve():libP=libP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=ok;s.onerror=()=>{libP=null;s.remove();no()};document.head.append(s)}),
  stat=t=>$('cs').textContent=t,
