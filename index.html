@@ -6,9 +6,9 @@
 <meta name="claude:search" content="משחק פיקסלים בעברית לטלפון ולמחשב, בסגנון The Binding of Isaac. מתן או ישראל, לבד או שני שחקנים אונליין, עוברים מחדר לחדר, יורקים על דיסקיות, חוגרים ודוח 1, זורקים פצצות רטבים או נוהגים בווסאח ואוספים כומתות צבאיות: ככל שהכומתה נדירה יותר היא שווה יותר נקודות. A Hebrew pixel-art roguelite room shooter with touch joysticks, a random sauce-bomb ultimate, boss fights and a beret collection album.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta property="og:title" content="מתן והכומתות">
-<meta property="og:description" content="משחק פיקסלים לטלפון: יורקים, זורקים רטבים ואוספים כומתות">
-<meta property="og:url" content="https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.1/">
-<meta property="og:image" content="https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.1/cover.png">
+<meta property="og:description" content="משחק איסוף הכומתות של קורס איסוף 2026. יורקים, זורקים רטבים ואוספים כומתות">
+<meta property="og:url" content="https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.2-Multiplayer-Test/">
+<meta property="og:image" content="https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.2-Multiplayer-Test/cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#3c4a26">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500;700;800&display=swap">
@@ -752,7 +752,7 @@ addEventListener('resize',()=>{if(G)fit()});
 
 /* ---------- two players: phones talk directly, PeerJS only introduces them ---------- */
 /* The host simulates everything and sends up to 20 snapshots a second. The guest walks on their own phone and sends position and aim. */
-const VER=1,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.1/',coopOK=!window.claude&&!!window.RTCPeerConnection;
+const VER=1,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.2-Multiplayer-Test/',coopOK=!window.claude&&!!window.RTCPeerConnection;
 let libP=null;
 const lib=()=>window.Peer?Promise.resolve():libP=libP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=ok;s.onerror=()=>{libP=null;s.remove();no()};document.head.append(s)}),
  stat=t=>$('cs').textContent=t,
