@@ -172,7 +172,7 @@ h2{margin:0 0 10px;font-weight:800;font-size:30px;line-height:1.05;color:#fff}
   <div id="hero"><canvas id="pos"></canvas><button id="bo" hidden><svg viewBox="0 0 11 11"><path d="M2 0h7v1h2v3h-1v1H8v1H7v2h2v3H2V8h2V6H3V5H1V4H0V1h2zM1 2v2h1V2zM9 2v2h1V2z"/></svg>שיאים</button><h1>מתן <br>והכומתות</h1><div class="acts"><button class="go" id="start">יאללה, מתחילים</button><button class="alt" id="co">עם חברים</button></div></div>
   <div class="low">
     <h2>מי משחק?</h2><div class="chs"></div>
-    <p class="how">אגודל שמאל הולך, אגודל ימין יורק. כל יריקה שפוגעת ממלאת את המד, וכשהוא מלא לוחצים עליו: לכל דמות יש מתקפה מיוחדת משלה. מנקים את החדר, אוספים כומתות ויוצאים בדלת. בסוף כל חדר עולה מהרצפה עמדה שבה אפשר לבחור איזו כומתה ללבוש. דלת אדומה קשה יותר, אבל הכומתות בה נדירות יותר.</p>
+    <p class="how">אגודל שמאל הולך, אגודל ימין יורק. כל יריקה שפוגעת ממלאת את המד, וכשהוא מלא לוחצים עליו: לכל דמות יש מתקפה מיוחדת משלה. מנקים את החדר, אוספים כומתות ויוצאים בדלת. בסוף כל חדר עולה מהרצפה עמדה שבה אפשר לבחור איזו מהכומתות של הסיבוב ללבוש. דלת אדומה קשה יותר, אבל הכומתות בה נדירות יותר.</p>
     <h2 id="ah"></h2><div class="alb" id="alb"></div>
   </div>
 </section>
@@ -448,13 +448,13 @@ const alive=()=>G.ps.filter(p=>!p.down),here=()=>G.ps.filter(p=>!p.gone),who=p=>
  PC=['#ffd45e','#59d8ff','#ff7d5c','#a4ec6c'],
  near=(x,y,ps=alive())=>{let b=ps[0],m=1e9;for(const p of ps){const d=Math.hypot(p.x-x,p.y-y);if(d<m){m=d;b=p}}return b},
  tgt=(x,y)=>near(x,y)||G.ps[0];
-/* the beret this player chose at a stand; it stays for the next runs too */
-const myPick=()=>store.wear==='none'?-1:store.got[store.wear]?BERETS.findIndex(b=>b.id===store.wear):-2,
+/* a stand offers only the berets of this run, so the choice lasts until the run ends */
+const found=()=>BERETS.filter(b=>G.got.includes(b.id)),
  dress=(p,i=p.pick)=>{p.pick=i;p.wear=i===-2?p.top:BERETS[i]||null};
 /* starts a run: alone, or as the phone that runs the shared game */
 function newRun(r){
   const ps=NET?.on?NET.chs.map((c,i)=>Object.assign(mkp(c),{nm:NET.nms[i]})):[mkp(CHARS[r?.ch]?r.ch:ch)];
-  if(r)Object.assign(ps[0],{hp:r.hp||4,ult:r.ult||0,top:BERETS.find(b=>b.id===r.wear)||null});dress(ps[0],myPick());
+  if(r)Object.assign(ps[0],{hp:r.hp||4,ult:r.ult||0,top:BERETS.find(b=>b.id===r.wear)||null});dress(ps[0]);
   G={n:0,score:r?.score||0,max:4,got:r?.got||[],up:r?.up||{rate:0,dmg:0,speed:0},ps,p:ps[0]};if(NET)NET.q=[];
   $('intro').hidden=true;slide=null;setUlt();show('play');enter(r?Math.max(1,r.n):1,null,false);hud()}
 function setUlt(){const c=CHARS[G.p.ch];uq=-1;$('ui').src=c.icon;$('ult').setAttribute('aria-label',c.ult);$('ult').querySelector('.tch').textContent=c.ult;$('ult').querySelector('.key').textContent=c.ult+': רווח'}
@@ -731,14 +731,14 @@ const byStand=()=>G?.st&&G.st.t>RISE&&!G.p.down&&!G.p.car&&Math.hypot(G.p.x-G.st
 function stand(dt){if(G.st)G.st.t+=dt;const on=!!byStand();if($('bp').hidden===on)$('bp').hidden=!on;if(!on&&!$('pk').hidden)$('pk').hidden=true}
 function drawStand(now){const s=G.st,x=Math.round(s.x),y=Math.round(s.y)+7,k=calm?1:clamp((s.t-.25)/(RISE-.25),0,1),e=1-(1-k)*(1-k),w=Math.round(13*Math.min(1,s.t/.25));
   cx.fillStyle='#1b1712';cx.fillRect(x-w,y-5,w*2,8);for(let i=-w+1;i<w-1;i++){cx.fillStyle=((i+40)>>2)%2?'#e8b93a':'#2a251c';cx.fillRect(x+i,y-4,1,1);cx.fillRect(x+i,y+1,1,1)}cx.fillStyle='#0b0907';cx.fillRect(x-w+2,y-3,w*2-4,4);
-  if(k<=0)return;const mine=BERETS.filter(b=>store.got[b.id]),L=mine.length?mine:OPEN,b=L[Math.floor(now/.9)%L.length],h=STAND.height+7,off=Math.round((1-e)*h);
-  if(k>=1)glow(x,y-18,22,'#ffd45e',.2+Math.sin(now*3)*.06);cx.save();cx.beginPath();cx.rect(x-20,y-60,40,61);cx.clip();spr(cx,STAND,x,y+1+off);spr(cx,b.s,x+1,y+1+off-STAND.height+3);cx.restore()}
-function openPick(){if(!byStand())return;freeSticks();const L=BERETS.map((b,i)=>[b,i]).filter(([b])=>store.got[b.id]).reverse(),cur=myPick(),left=BERETS.length-L.length,g=$('pg');g.textContent='';
+  if(k<=0)return;const L=found(),b=L[Math.floor(now/.9)%L.length],h=STAND.height+7,off=Math.round((1-e)*h);
+  if(k>=1)glow(x,y-18,22,'#ffd45e',.2+Math.sin(now*3)*.06);cx.save();cx.beginPath();cx.rect(x-20,y-60,40,61);cx.clip();spr(cx,STAND,x,y+1+off);if(b)spr(cx,b.s,x+1,y+1+off-STAND.height+3);cx.restore()}
+function openPick(){if(!byStand())return;freeSticks();const L=found().reverse(),cur=G.p.pick,g=$('pg');g.textContent='';
   const put=(i,img,t,sub)=>{const e=document.createElement('button'),m=new Image(),b=document.createElement('b');m.src=img;m.alt='';b.textContent=sub;e.append(m,t,b);e.setAttribute('aria-pressed',i===cur);e.onclick=()=>choose(i);g.append(e)};
-  put(-2,(G.p.top||OPEN[0]).u,'אוטומטי','הכי שווה בסיבוב');put(-1,CHARS[G.p.ch].m.down0.toDataURL(),'בלי כומתה','רק השיער');for(const[b,i]of L)put(i,b.u,b.name,b.pts+' נק׳');
-  $('pn').textContent=left?'עוד '+left+' כומתות מחכות שתאספו אותן.':'יש לך את כל הכומתות!';$('pk').hidden=false;$('pk').scrollTop=0}
+  put(-2,(G.p.top||OPEN[0]).u,'אוטומטי','הכי שווה בסיבוב');put(-1,CHARS[G.p.ch].m.down0.toDataURL(),'בלי כומתה','רק השיער');for(const b of L)put(BERETS.indexOf(b),b.u,b.name,b.pts+' נק׳');
+  $('pn').textContent=L.length?'כאן מופיעות הכומתות שנמצאו בסיבוב הזה.':'עוד לא נמצאה כומתה בסיבוב הזה.';$('pk').hidden=false;$('pk').scrollTop=0}
 /* the host hears about the choice of a guest in the ordinary position messages */
-function choose(i){store.wear=i===-2?null:i===-1?'none':BERETS[i].id;save();$('pk').hidden=true;if(!G)return;const p=G.p,far=NET?.on&&!NET.host;if(far){p.pick=i;if(i>-2)p.wear=BERETS[i]||null}else dress(p,i);
+function choose(i){$('pk').hidden=true;if(!G)return;const p=G.p,far=NET?.on&&!NET.host;if(far){p.pick=i;if(i>-2)p.wear=BERETS[i]||null}else dress(p,i);
   jingle0([523,784,1047],.05);for(let k=0;k<14;k++)dust(p.x+rnd(-8,8),p.y-12+rnd(-5,5),rnd(-40,40),rnd(-50,10),.45,pick(['#ffd45e','#fff',p.wear?.l||'#ffd45e']))}
 $('bp').onclick=()=>{audio();openPick()};$('px').onclick=()=>$('pk').hidden=true;
 addEventListener('keydown',e=>{if(mode!=='play'||!G)return;if(e.code==='KeyE'&&$('pk').hidden)openPick();else if(e.code==='Escape')$('pk').hidden=true});
@@ -1021,7 +1021,7 @@ function netTick(dt){const n=NET;n.a+=dt;
       h:G.sh.map(s=>[nid(s),r1(s.x),r1(s.y),s.vx|0,s.vy|0,r1(s.r)]),v:G.ev.map(s=>[nid(s),r1(s.x),r1(s.y),s.vx|0,s.vy|0,SK2.indexOf(s.k||'')]),
       k:G.pk.map(k=>[nid(k),PK.indexOf(k.kind),r1(k.x),r1(k.y),k.kind==='beret'?BERETS.indexOf(k.v):k.kind==='item'?ITEMS.indexOf(k.v):0]),
       l:G.al.map(a=>[nid(a),r1(a.x),r1(a.y),r2(a.t),DIRS.indexOf(a.dir),a.fx,r2(a.walk%4),a.mi,BERETS.indexOf(a.b)]),c:G.ck.map(c=>[nid(c),r1(c.x),r1(c.y),c.fx])};n.q=[];for(const g of on)if(g.c.buf()<60000)sendTo(g.c,{...S,you:g.seat,b:g.b})}
-  else{if((n.idle+=dt)>10){lost();return}if(n.a<(n.conn.relay?.066:.033))return;n.a=0;const p=G.p,[ax,ay]=vec('r',KA);post({t:'i',b:myPick(),w:p.wz,x:r1(p.x),y:r1(p.y),mx:r2(p.mx),my:r2(p.my),ax:r2(ax),ay:r2(ay)})}}
+  else{if((n.idle+=dt)>10){lost();return}if(n.a<(n.conn.relay?.066:.033))return;n.a=0;const p=G.p,[ax,ay]=vec('r',KA);post({t:'i',b:G.p.pick,w:p.wz,x:r1(p.x),y:r1(p.y),mx:r2(p.mx),my:r2(p.my),ax:r2(ax),ay:r2(ay)})}}
 /* guest: match a list from the host to the things on screen; positions glide to tx,ty */
 function match(list,rows,ix,make){const by=new Map(list.map(o=>[o.id,o]));return rows.map(r=>{let o=by.get(r[0]);const x=r[ix],y=r[ix+1];if(!o){o=make(r);o.id=r[0];o.x=x;o.y=y}o.tx=x;o.ty=y;return[o,r]})}
 function sync(m){const was=G.p.hp+'|'+G.score;G.score=m.sc;G.clear=m.cl;G.up=m.up;
