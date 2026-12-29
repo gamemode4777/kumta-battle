@@ -1212,7 +1212,7 @@ function draw(){
   for(const m of MOTES){const x=(m.x+now*m.v+Math.sin(now+m.a)*8)%W,y=(m.y+(th.night?Math.sin(now*.7+m.a)*20:-now*m.v*.5)%H+H)%H;if(th.night)glow(x,y,5,'#c8ff5a',.35+Math.sin(now*3+m.a)*.3);else{cx.globalAlpha=.55;cx.fillStyle=th.m;cx.fillRect(x|0,y|0,1,1);cx.globalAlpha=1}}
   for(const t of G.tx)num(t.s,t.x,t.y,t.c,t.z);
   if(G.flash){G.flash.t-=.016;if(G.flash.t<=0)G.flash=null;else if(!calm){cx.globalAlpha=Math.min(G.flash.m,G.flash.t*2);cx.fillStyle=G.flash.c;cx.fillRect(camx-4,camy-4,VW+8,VH+8);cx.globalAlpha=1}}
-  cx.setTransform(1,0,0,1,0,0);far(p);
+  cx.setTransform(1,0,0,1,0,0);fadeOut(cx,VW,VH,ZM);far(p);
   /* life of the bosses, under the score */
   const BS=G.en.filter(e=>e.k==='boss'),WD=VW>VH,BW=WD?Math.min(VW-Math.round(470/ZM),260):Math.min(VW-24,230),BX=(VW-BW)>>1,Y=WD?VH-4:UI.t-1;BS.forEach((e,n)=>{const m=BS.length,w=Math.floor((BW-(m-1)*7)/m),X=BX+n*(w+7),q=Math.max(0,e.hp/e.max),two=e.ph===2,sh=e.sh>0;if(e.B.id==='jimmy')for(const i of[0,1]){cx.fillStyle='#1b1712';cx.fillRect(X-1+i*9,WD?Y-17:Y+1,8,8);cx.fillStyle=two&&i?'#4a4038':i?'#e2323f':'#ff9a2a';cx.fillRect(X+i*9,WD?Y-16:Y+2,6,6)}
     cx.fillStyle='#1b1712';cx.fillRect(X-1,Y-8,w+2,8);cx.fillStyle='#5a1a1e';cx.fillRect(X,Y-7,w,6);cx.fillStyle=two?'#ff9a2a':'#e2323f';cx.fillRect(X,Y-7,Math.round(w*q),6);cx.fillStyle=sh?'#8fdcff':'#ff8a8a';cx.fillRect(X,Y-7,Math.round(w*q),sh?6:1);cx.fillStyle='#1b1712';for(let i=1;i<WALL.n;i++)cx.fillRect(X-1+Math.round(w*i/WALL.n),Y-7,m>2?1:2,6);if(m>1){cx.fillStyle=e.B.c;cx.fillRect(X-1,Y,w+2,2)}})
@@ -1253,11 +1253,19 @@ function poster(t){const e=$('hero'),w=Math.ceil(e.clientWidth/3),h=Math.ceil(e.
   g.imageSmoothingEnabled=false;const one=!low&&w>=330,y2=one?Math.max(2,z-1):2,floor=(x,y,z)=>{g.fillStyle='#a8713f';g.fillRect(x-8*z,y-3,16*z,5);g.fillRect(x-6*z,y-4,12*z,8)},
     SPOT=low?[[-19,-22],[19,-22],[-38,1],[38,1],[66,1],[94,1]]:one?[[-52,-3],[52,-3],[-100,-7],[100,-7],[-148,-3],[148,-3]]:[[-20,-24],[20,-24],[18-w/2,-20],[w/2-18,-20],[-w*.28,1],[w*.28,1]];
   CHARS.filter((c,i)=>i!==ch&&!c.god).slice(0,6).map((c,i)=>[c.m.down0,...SPOT[i%SPOT.length],i]).sort((a,b)=>a[2]-b[2]).forEach(([m,x,y,i])=>{const k=calm?0:Math.sin(t*2.6+i*1.7)>0?0:1;x=Math.round(sx+x);y=Math.round(base+y);floor(x,y,y2);g.drawImage(m,x-m.width*y2/2,y-m.height*y2+k,m.width*y2,m.height*y2)});
-  floor(sx,base+5,z);const m=CHARS[ch].m.down0,b=CHARS[ch].m.hat||OPEN[cyc].s,bx=CHARS[ch].m.hat?0:z;g.drawImage(m,sx-m.width*z/2,base+5-m.height*z+bob,m.width*z,m.height*z);g.drawImage(b,sx-b.width*z/2+bx,base+5-(m.height-6+b.height)*z+bob,b.width*z,b.height*z)}
+  floor(sx,base+5,z);const m=CHARS[ch].m.down0,b=CHARS[ch].m.hat||OPEN[cyc].s,bx=CHARS[ch].m.hat?0:z;g.drawImage(m,sx-m.width*z/2,base+5-m.height*z+bob,m.width*z,m.height*z);g.drawImage(b,sx-b.width*z/2+bx,base+5-(m.height-6+b.height)*z+bob,b.width*z,b.height*z);fadeOut(g,w,h,3)}
 
 /* ---------- screens ---------- */
 function album(el,h,got,note){const n=BERETS.filter(b=>got[b.id]).length;h.textContent=note+' '+n+' מתוך '+BERETS.length;el.innerHTML=BERETS.map(b=>b.secret&&!store.got[b.id]?`<div class="q"><img src="${QM}" alt="">?<b>? נק׳</b></div>`:`<div data-b="${b.id}" class="${got[b.id]?'':'no'}"><img src="${b.u}" alt="">${b.name}<b>${b.pts} נק׳</b></div>`).join('')}
-const edge=()=>{const c=mode==='menu'?'#c2473f':(mode==='play'||mode==='pause')&&G?.n?theme(G.n).bd:'#364221';document.body.style.background=c;document.querySelector('meta[name=theme-color]').content=c};
+/* some apps keep a phone page away from the sides of the screen. GAP is on while they do: the picture then fades at its sides into the colour of the page, so no edge is seen */
+let GAP=false,fade=null;const TOUCH=matchMedia('(pointer:coarse)').matches;
+function edge(){const w=innerWidth,h=innerHeight,W0=Math.max(screen.width,screen.height);GAP=TOUCH&&w>h&&W0-w>8&&W0-w<260;const run=(mode==='play'||mode==='pause')&&G?.n,t=run&&theme(G.n),c=GAP&&(run||mode==='menu')?run?dim(t.bd,.42):'#2a1512':run?t.bd:mode==='menu'?'#c2473f':'#364221';
+  document.body.style.background=c;document.querySelector('meta[name=theme-color]').content=c;fade=GAP?c:null;$('ver').style.background=fade&&mode==='menu'?c:''}
+const dim=(c,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+function fadeOut(g,w,h,z){if(!fade)return;const side=(x0,y0,x1,y1,X,Y,ww,hh)=>{const q=g.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,fade);q.addColorStop(.25,fade+'d8');q.addColorStop(1,fade+'00');g.fillStyle=q;g.fillRect(X,Y,ww,hh)},a=Math.round(46/z),b=Math.round(26/z);side(0,0,a,0,0,0,a,h);side(w,0,w-a,0,w-a,0,a,h);side(0,0,0,b,0,0,w,b)}
+/* asking again for the whole screen after a turn: some phones forget it */
+let askT=[];function ask(){askT.forEach(clearTimeout);const m=document.querySelector('meta[name=viewport]'),full='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';askT=[350,1100].map(t=>setTimeout(()=>{edge();if(!GAP)return;m.content=full.replace('cover','auto');requestAnimationFrame(()=>requestAnimationFrame(()=>{m.content=full}));setTimeout(edge,250)},t))}
+for(const n of['resize','orientationchange'])addEventListener(n,()=>{edge();if(TOUCH&&n==='orientationchange')ask()});if(TOUCH&&innerWidth>innerHeight)ask();
 function show(m){mode=m;edge();$('ver').hidden=m!=='menu';$('pk').hidden=$('bp').hidden=$('shop').hidden=true;if(m==='menu'||m==='play')REJ=null;$('coop').hidden=m!=='coop';$('who').hidden=m!=='who';$('board').hidden=m!=='board';if(m==='menu'||m==='over')$('intro').hidden=true;freeSticks();$('menu').hidden=m!=='menu';$('game').hidden=m!=='play'&&m!=='pause';$('over').hidden=m!=='over';$('pause').hidden=m!=='pause';if(m==='menu')album($('alb'),$('ah'),store.got,'האוסף שלך:');if(m==='play'&&bg)view()}
 const RANKS=[[0,'טירון'],[150,'חייל מן המניין'],[500,'סמל כומתות'],[1200,'אספן ותיק'],[2500,'מפקד המחסן'],[5000,'אלוף הכומתות'],[9000,'רמטכ״ל הכומתות']];
 let fin=null;
