@@ -1054,11 +1054,13 @@ function round2(e){Object.assign(e,{ph:2,sg:WALL.n,sh:0,up:DEL.up,hp:1,fz:0,sl:0
   fl('#fff',.5,.6);shk(.7);for(const[R,c]of[[50,'#fff'],[100,'#ffb03c'],[170,'#fff']])ring(e.x,e.y,R,c,4,230);puff(e.x,e.y,['#fff','#ffb03c','#1b1712'],50,190);noise(.6,.2);snd(50,1.6,'sawtooth',.14,220);snd(900,1.4,'square',.03,90);
   here().forEach((p,i)=>drop('heart',e.x+(i-1)*14,e.y+18));say('ג׳ימי: חשבתם שסיימתם?! עכשיו מנקים באמת!',null,2600)}
 function morph(e,k){e.fm=k;e.r=fo(e).r;e.m=-1;e.t=.55;e.eo=0;e.aim=null;G.ey=G.ey.filter(o=>o.by!==e);if(e.ph===2)for(let i=0,o=rnd(1);i<8;i++)shotEv(e,o+i/8*6.283,56,'wh')}
-function pattern(e,p){const k=e.pk=((e.pk??-1)+1)%3,two=e.ph===2;if(G.ev.length>70)return;
+function pattern(e,p){let k=e.pk=((e.pk??-1)+1)%3;if(k===2&&lasers())k=1;const two=e.ph===2;if(G.ev.length>70)return;
   if(k===0){e.sp={t:two?2:1.5,c:0,a:rnd(6.28),s:pick([-1,1]),n:two?3:2};snd(300,.5,'triangle',.06,900)}
   if(k===1){const c=two?14:10,o=rnd(1);for(let i=0;i<c;i++){shotEv(e,o+i/c*6.283,96,'wh',7);G.ev.at(-1).w=.55}ring(e.x,e.y,54,'#fff',3,150);snd(700,.4,'sine',.07,180)}
   if(k===2)broomWall()}
-function broomWall(){const v=pick(['left','right','up']),side=v!=='up',n=(side?rows:cols)-2,g=1+(rnd(n-2)|0),[a,b]=DV[v];for(let i=0;i<n;i++){if(Math.abs(i-g)<2)continue;const q=(i+1)*T+8,x=side?(a<0?T+7:W-T-7):q,y=side?q:T+7;if(alive().some(o=>Math.hypot(o.x-x,o.y-y)<26))continue;G.ev.push({o:side,x,y,vx:0,vy:0,nx:-a*58,ny:-b*58,w:.7,g:1,t:9,k:'br'})}snd(180,.5,'square',.05,420);noise(.3,.06)}
+/* Two things that together left almost no way out never come together: a wall of brooms while lasers turn, and the lasers of two bosses. Whoever plays well can finish all the rooms unhurt */
+const lasers=e=>!G.vs&&G.en.some(o=>o!==e&&(o.aim?.h||o.cj));
+function broomWall(){if(lasers())return;const v=pick(['left','right','up']),side=v!=='up',n=(side?rows:cols)-2,g=1+(rnd(n-2)|0),[a,b]=DV[v];for(let i=0;i<n;i++){if(Math.abs(i-g)<2)continue;const q=(i+1)*T+8,x=side?(a<0?T+7:W-T-7):q,y=side?q:T+7;if(alive().some(o=>Math.hypot(o.x-x,o.y-y)<26))continue;G.ev.push({o:side,x,y,vx:0,vy:0,nx:-a*58,ny:-b*58,w:.7,g:1,t:9,k:'br'})}snd(180,.5,'square',.05,420);noise(.3,.06)}
 /* shots that stop and go on: after w seconds a shot stops, and then flies on by nx,ny or at the nearest player */
 function halts(dt){for(const s of G.ev)if(side=G.vs?s.o:-1,s.w>0&&(s.w-=dt)<=0){if(!s.g){s.g=1;s.vx=s.vy=0;s.w=.6}else{if(s.nx===undefined){const p=tgt(s.x,s.y),a=Math.atan2(p.y-3-s.y,p.x-s.x);s.vx=Math.cos(a)*76;s.vy=Math.sin(a)*76}else{s.vx=s.nx;s.vy=s.ny}}}side=-1}
 /* returns true while he cannot act or be touched */
@@ -1098,8 +1100,8 @@ function bossAI(e,dt,p,dx,dy,d){const jim=e.B.id==='jimmy';if(jim&&!G.vs&&deliri
     if(e.wind>0){e.wind-=dt;if(e.wind<=0){spill(e.x,e.y+12,COF.r);if(rage)spill(p.x,p.y+4,COF.r-7);if(G.en.length<2)for(const o of[-24,24])G.nw=[...(G.nw||[]),[clamp(e.x+o,24,W-24),e.y+4,'hoger']]}return false}
     go(rage?22:14);
     if(e.t<=0){const m=e.m=((e.m??-1)+1)%3;
-      if(m===0){e.cj=[e.x,e.y];e.jump=1;snd(120,.35,'square',.08,360)}
-      if(m===1){e.jump=1;e.t=rage?1.3:1.7;snd(120,.35,'square',.08,360)}
+      if(m===0&&!lasers(e)&&!(!G.vs&&G.ev.some(v=>v.k==='br'&&v.nx!==undefined))){e.cj=[e.x,e.y];e.jump=1;snd(120,.35,'square',.08,360)}
+      else if(m<2){e.jump=1;e.t=rage?1.3:1.7;snd(120,.35,'square',.08,360)}
       if(m===2){e.wind=.5;e.t=rage?1.3:1.7}}}
   if(id==='mp'){const A=e.aim;
     if(A){A.t-=dt;if(A.t>.24){A.a=Math.atan2(p.y-3-e.y-1,p.x-e.x);e.ga=A.a}
