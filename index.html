@@ -463,7 +463,7 @@ const CHARS=[
   {id:'deutsch',god:1,role:'atk',also:'sup',third:'tech',name:'דויטש האלוהי',m:DE,ult:'הכול',ready:'הכוח האלוהי מוכן! לוחצים על הכתר',about:'שום דבר לא פוגע בו, והוא עושה את כל האולטים בבת אחת',icon:CROWN.toDataURL(),shot:'crown'},
   {id:'nehorai',role:'tech',also:'sup',name:'נהוראי',m:NE,ult:'היעלמות',ready:'אפשר להיעלם! לוחצים על העין',about:'נעלם מהאויבים, עם כל מי שבתוך העיגול שלו',icon:EYEX.toDataURL(),shot:'candy'},
   {id:'ofir',role:'atk',also:'sup',name:'אופיר',m:OF,ult:'חיידקים',ready:'החיידקים מוכנים! לוחצים על החיידק',about:'מביס אותם עם המיקרונוטריינטים שלו',icon:GERM[0][0].toDataURL(),shot:'fruit'},
-  {id:'aviv',role:'tech',name:'אביב',m:AV,ult:'פוקר',ready:'הולכים על הקופה! לוחצים על הג׳וקר',about:'הדילר הטוב בעיר',icon:JOKER.toDataURL(),shot:'burger'}];
+  {id:'aviv',role:'tech',name:'אביב',m:AV,ult:'מכה בפוקר',uk:'פוקר',ready:'מכה בפוקר מוכנה! לוחצים על הג׳וקר',about:'הדילר הטוב בעיר',icon:JOKER.toDataURL(),shot:'burger'}];
 /* enemies: dog tag (diskit), ID card (hoger), Doh 1 report icon */
 const DP={c:'#e8edf0',m:'#aab4bb',L:'#dfe6ea',d:'#77838b',t:'#6a757d',k:'#15100d',r:'#e0403a'},
  DB=['..mmmmmmmm..','.mLLmmmmmmd.','.mLmmkkmmmd.','.mrrmmmmrrd.','.mkrrmmrrkd.','.mkkmmmmkkd.','.mmmmmmmmmd.','.mttttttmtd.','.mmmmmmmmmd.','.mtttmttttd.','..dddddddd..'],
@@ -672,7 +672,7 @@ function newRun(r){
   if(r)Object.assign(ps[0],{hp:r.hp||4,ult:r.ult||0,cash:r.cash||0,sh:r.sh||[],top:BERETS.find(b=>b.id===r.wear)||null});dress(ps[0]);
   G={n:0,hc:[],gm:[],ch:[],gho:null,score:r?.score||0,max:4,got:r?.got||[],up:r?.up||{rate:0,dmg:0,speed:0},ps,p:ps[0]};if(NET)NET.q=[];
   $('intro').hidden=true;slide=null;setUlt();show('play');enter(r?Math.max(1,r.n):1,null,false);hud()}
-function setUlt(){const c=CHARS[G.p.ch];uq=-1;$('ui').src=c.icon;$('ult').setAttribute('aria-label',c.ult);$('ult').querySelector('.tch').textContent=c.ult;$('ult').querySelector('.key').textContent=c.ult+': רווח';
+function setUlt(){const c=CHARS[G.p.ch];uq=-1;$('ui').src=c.icon;$('ult').setAttribute('aria-label',c.ult);$('ult').querySelector('.tch').textContent=c.ult;$('ult').querySelector('.key').textContent=(c.uk||c.ult)+': רווח' /* uk: a shorter name, for the line that also names the key */;
   const R=$('pr'),o=SHOTS[c.shot],b=!!o,w=b?o.w:'יריקה' /* only Matan spits */,m=R.querySelector('img'),z=R.querySelector('.nub').style;R.querySelector('svg').toggleAttribute('hidden',b);m.hidden=!b;z.background=b?o.b[0]:'';z.boxShadow=b?`inset 0 -6px ${o.b[1]},0 4px #232c15`:'';if(b){const I=o.i||o.s;m.src=I.toDataURL();m.style.transform=c.shot==='butt'?'rotate(-35deg)':'';m.style.width=I.width*(I.width>9?3:4)+'px'}R.querySelector('.tch').textContent=w;R.querySelector('.key').textContent=w+': חצים'}
 function bossIntro(n){const Q=lineup(n),bs=Q.b.map(i=>BOSSES[i]),m=bs.length,pic=document.createElement('canvas');pic.width=bs.reduce((a,b)=>a+b.s[0].width-(m>1?8:0),m>1?8:0);pic.height=Math.max(...bs.map(b=>b.s[0].height));{let x=0;for(const b of bs){pic.getContext('2d').drawImage(b.s[0],x,pic.height-b.s[0].height);x+=b.s[0].width-8}}
   const B=m===1?bs[0]:{c:m>3?'#1b1712':bs[m-1].c,s:[pic],name:m>3?'כולם נגדכם':bs.slice(0,-1).map(b=>b.name).join(', ')+' ו'+bs[m-1].name.replace(' ג׳ימי',''),sub:Q.tw.length?Q.tw.map(k=>TWS[k]).join(' '):Q.sub};$('in').style.fontSize=m>1?'clamp(26px,8vmin,50px)':'';G.intro=calm?1.3:1.9;$('intro').style.setProperty('--ic',B.c);$('ii').src=B.s[0].toDataURL();$('in').textContent=B.name;$('is').textContent=B.sub;$('intro').hidden=false;$('toast').classList.remove('on');
@@ -798,7 +798,7 @@ function scare(p){if(!foes().length||G.fear>0)return;p.ult=0;if(p===G.p)meter();
 const PK5=[1,1,1,1,1,1,1,1,1,1,1,1,1,2,5],CH={aim:10,R:9,d:2,g:.06,b:1.5,h:.05};
 const hand=i=>{tell('h',i);const p=G.ps[i];if(p)p.hd=G.t+2};
 function poker(p){if(!foes().length)return;p.ult=0;if(p===G.p)meter();hand(G.ps.indexOf(p));G.ch.push(...PK5.slice().sort(()=>Math.random()-.5).map((v,i)=>[v,i%3<2&&i<CH.aim*1.5]));G.cht=.4;
-  ring(p.x,p.y,44,'#ffd45e',3,190);puff(p.x,p.y-10,['#ffd45e','#e2323f','#fff'],30,130);fl('#ffd45e',.16,.3);say(CHARS[p.ch].god?'פוקר! כסף לכולם!':'אביב לוקח על שתיים גבוה!',CARD.toDataURL(),2200);jingle([523,659,784,659,1047],.07)}
+  ring(p.x,p.y,44,'#ffd45e',3,190);puff(p.x,p.y-10,['#ffd45e','#e2323f','#fff'],30,130);fl('#ffd45e',.16,.3);say(CHARS[p.ch].god?'מכה בפוקר!':'מכה בפוקר! אביב לוקח על שתיים גבוה',CARD.toDataURL(),2200);jingle([523,659,784,659,1047],.07)}
 function chips(dt){const f=foes().filter(e=>!(e.born>0)&&e.hp>0);
   for(const k of G.pk)if(k.kind==='chip'&&!k.dn){const e=k.e;if(e&&e.hp>0&&k.t<.5){k.x=clamp(e.x+k.ox,T+9,W-T-9);k.y=clamp(e.y+k.oy,T+9,H-T-9)}if(k.t<.5)continue;k.dn=1;let n=0;
     for(const o of f)if(!(o.z>8)&&Math.hypot(o.x-k.x,o.y-k.y)<o.r+CH.R){const h=o.k==='boss'?CH.b+G.n*CH.h:CH.d+G.n*CH.g;o.hp-=h;o.hit=.12;n++;txt(o.x+rnd(-5,5),o.y-12,''+Math.round(h),'#ffd45e',1);if(o.k!=='boss'&&!(o.sl>0)){const a=rnd(6.28);move(o,Math.cos(a)*5,Math.sin(a)*5,4.5,o.k==='disk')}}
