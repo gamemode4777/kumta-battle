@@ -793,14 +793,21 @@ function scare(p){if(!foes().length||G.fear>0)return;p.ult=0;if(p===G.p)meter();
   for(const e of G.en){e.aim=null;e.dash=e.wind=e.jump=e.z=0;e.vx=e.vy=0;e.t=Math.max(e.t,.6)}for(const v of G.ev)puff(v.x,v.y,['#b79cff','#fff'],4,40);G.ev=[];
   for(const[R,w,v]of[[60,4,150],[120,4,230],[190,5,330]])ring(p.x,p.y-4,R,w>4?'#ffffff':'#b79cff',w,v);puff(p.x,p.y-6,['#fff','#b79cff','#6b4bd0'],30,160);fl('#b79cff',.3,.4);shk(.45);
   say(CHARS[p.ch].name+': יש לכם מענה!',CHARS[p.ch].icon,2200);snd(95,.8,'sawtooth',.14,38);snd(60,1,'square',.1,30,.05);noise(.4,.12);tell('v','pantia');voice0('pantia')}
-/* Aviv wins at poker with a two high, and chips fall from the sky all over the room (G.ch: still to fall). A chip is money for everybody, like a coin; PK5 lists what they are worth: 15 all together */
-const PK5=[1,1,1,1,1,1,1,1,2,5];
+/* Aviv wins at poker with a two high, and chips fall from the sky all over the room (G.ch: still to fall). A chip is money for everybody, like a coin; PK5 lists what they are worth: 20 all together.
+   CH.aim of them come down on the enemies, each on one of them. A chip that lands takes CH.d from every ordinary enemy under it and CH.b from a boss (both grow a little with every room) */
+const PK5=[1,1,1,1,1,1,1,1,1,1,1,1,1,2,5],CH={aim:10,R:9,d:2,g:.06,b:1.5,h:.05};
 const hand=i=>{tell('h',i);const p=G.ps[i];if(p)p.hd=G.t+2};
-function poker(p){if(!foes().length)return;p.ult=0;if(p===G.p)meter();hand(G.ps.indexOf(p));G.ch.push(...PK5.slice().sort(()=>Math.random()-.5));G.cht=.45;
+function poker(p){if(!foes().length)return;p.ult=0;if(p===G.p)meter();hand(G.ps.indexOf(p));G.ch.push(...PK5.slice().sort(()=>Math.random()-.5).map((v,i)=>[v,i%3<2&&i<CH.aim*1.5]));G.cht=.4;
   ring(p.x,p.y,44,'#ffd45e',3,190);puff(p.x,p.y-10,['#ffd45e','#e2323f','#fff'],30,130);fl('#ffd45e',.16,.3);say(CHARS[p.ch].god?'פוקר! כסף לכולם!':'אביב לוקח על שתיים גבוה!',CARD.toDataURL(),2200);jingle([523,659,784,659,1047],.07)}
-function chips(dt){if(!G.ch.length||(G.cht-=dt)>0)return;G.cht=.11;let at=[W/2,H/2],m=-1e9;
+function chips(dt){const f=foes().filter(e=>!(e.born>0)&&e.hp>0);
+  for(const k of G.pk)if(k.kind==='chip'&&!k.dn){const e=k.e;if(e&&e.hp>0&&k.t<.5){k.x=clamp(e.x+k.ox,T+9,W-T-9);k.y=clamp(e.y+k.oy,T+9,H-T-9)}if(k.t<.5)continue;k.dn=1;let n=0;
+    for(const o of f)if(!(o.z>8)&&Math.hypot(o.x-k.x,o.y-k.y)<o.r+CH.R){const h=o.k==='boss'?CH.b+G.n*CH.h:CH.d+G.n*CH.g;o.hp-=h;o.hit=.12;n++;txt(o.x+rnd(-5,5),o.y-12,''+Math.round(h),'#ffd45e',1);if(o.k!=='boss'&&!(o.sl>0)){const a=rnd(6.28);move(o,Math.cos(a)*5,Math.sin(a)*5,4.5,o.k==='disk')}}
+    puff(k.x,k.y,[CHIP[k.v][0],'#fff','#ffd45e'],n?10:3,n?90:35);if(n){shk(.08);snd(760,.07,'square',.05,300);noise(.05,.05)}}
+  if(!G.ch.length||(G.cht-=dt)>0)return;G.cht=.09;const[v,aim]=G.ch.pop();
+  if(aim&&f.length){const on=e=>G.pk.reduce((n,k)=>n+(k.kind==='chip'&&!k.dn&&k.e===e?1:0),0)*(e.k==='boss'?0:1)+Math.random()*.5,e=f.map(e=>[on(e),e]).sort((a,b)=>a[0]-b[0])[0][1],q=e.k==='boss'?e.r*.7:3;drop('chip',e.x,e.y,v);const k=G.pk[G.pk.length-1];k.vx=k.vy=0;k.e=e;k.ox=rnd(-q,q);k.oy=rnd(-q,q);return}
+  let at=[W/2,H/2],m=-1e9;
   for(let i=0;i<40;i++){const x=rnd(T+14,W-T-14),y=rnd(T+14,H-T-14);if(hits(x,y,6))continue;const f=Math.min(70,...G.pk.filter(k=>k.kind==='chip').map(k=>Math.hypot(k.x-x,k.y-y)));if(f>m){m=f;at=[x,y]}if(f>=70)break}
-  drop('chip',at[0],at[1],G.ch.pop());const k=G.pk[G.pk.length-1];k.vx=k.vy=0;snd(rnd(1500,2100),.05,'square',.016,rnd(900,1200),.42)}
+  drop('chip',at[0],at[1],v);const k=G.pk[G.pk.length-1];k.vx=k.vy=0;snd(rnd(1500,2100),.05,'square',.016,rnd(900,1200),.42)}
 /* Ofir's good bacteria. They guard or attack, as Ofir chooses (see openFor).
    Guard: the chosen player gets a shield against one hit, that stays until he is hit (p.gd). Attack: GM.n go to the enemies, each one holds on to an enemy and bites every GM.step seconds, for GM.t seconds all together. When its enemy is gone it looks for another one.
    One of them takes GM.d from ordinary enemies or GM.b from a boss in its whole life (both grow a little with every room). It waits while a boss is covered by his shield. */
