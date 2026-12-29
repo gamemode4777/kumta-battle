@@ -404,7 +404,7 @@ EY=man({...SK,...fold,H:'#1a1513',h:'#413733',S:'#e3b08a',s:'#bd8662',L:'#f3cda9
 /* Aviv's poker: chips by what they are worth, and the card he always wins with */
  CHIP={1:['#e23a3f','#a01c26'],2:['#2f7fd6','#1b4f92'],5:['#26262e','#0f0f14']},CHIPS=Object.fromEntries(Object.entries(CHIP).map(([v,[c,d]])=>[v,make(['..wccw..','.cccccc.','wcwwwwcw','ccwggwcc','ccwggwcc','wcwwwwcw','.dccccd.','..wddw..'],{c,d,w:'#ffffff',g:v==='5'?'#ffd45e':c})])),
  CARD=make(['.wwwwwwwww.','wwwwwwwwwww','wwwrrrrrwww','wwrrwwwrrww','wwwwwwwrrww','wwwwwwrrwww','wwwwrrrwwww','wwwrrwwwwww','wwrrrrrrrww','wwwwwwwwwww','wwwrrwrrwww','wwwrrrrrwww','wwwwrrrwwww','wwwwwrwwwww','.wwwwwwwww.'],{w:'#ffffff',r:'#e2323f'}),
- JOKER=make(['.wwwwwwwwwwww.','wwwwwwyywwwwww','wwwwwwrbwwwwww','wwywwrrbbwwyww','wwrrwrrbbwbbww','wwwrrrrbbbbwww','wwwffffffffwww','wwwfkkffkkfwww','wwwfffnnfffwww','wwwmffffffmwww','wwwfmmmmmmfwww','wwwwffffffwwww','wwwryrrbbybwww','.wwwwwwwwwwww.'],{w:'#ffffff',y:'#ffc62e',r:'#e2323f',b:'#5a3fc0',f:'#ffd2a6',k:'#1b1712',n:'#ff4a55',m:'#b01f2c'}),
+ ACE=make(['.wwwwwwwwwww.','wwkwwwwwwwwww','wkwkwwwwwwwww','wkkkwwkwwwwww','wkwkwkkkwwwww','wwwwkkkkkwwww','wwwkkkkkkkwww','wwkkkkkkkkkww','wwkkkkkkkkkww','wwkkkwkwkkkww','wwwkwwkwwkwww','wwwwwkkkwwwww','wwwwwwwwwwwww','.wwwwwwwwwww.'],{w:'#ffffff',k:'#15131a'}),
  OF=man({...SK,H:'#1d1715',h:'#4d3f37',S:'#d99a76',s:'#b0714f',L:'#eeb994',Q:'#19110e',b:'#38261e',M:'#b7655c',E:'#4a2a18',N:'#8a7448',C:'#66502f',c:'#493820',l:'#86693f',Z:'#2c2114',V:'#37323c',G:'#6a5a34',g:'#4b3f24'},11),
 /* the good bacteria: small and round, with hairs that wave and a smile */
  GERM=[['#6fdc5a','#3fa33a','#c8f7b0'],['#ff8fc4','#d2558f','#ffd3e8'],['#5fd0f0','#2f95bb','#c9f3ff'],['#ffc94a','#d1911a','#fff0b0']].map(([g,d,l])=>[['..d..d..d..','...ggggg...','.dglggggg..','..glkggkgd.','.dgggggggg.','..ggwwwgdd.','...ggggd...','..d..d..d..'],['...d..d..d.','...ggggg...','..glgggggd.','.dglkggkgg.','..gggggggd.','.dggwwwgd..','...ggggd...','.d..d..d...']].map(a=>make(a,{g,d,l,k:'#1b1712',w:'#ffffff'}))),
@@ -463,7 +463,7 @@ const CHARS=[
   {id:'deutsch',god:1,role:'atk',also:'sup',third:'tech',name:'דויטש האלוהי',m:DE,ult:'הכול',ready:'הכוח האלוהי מוכן! לוחצים על הכתר',about:'שום דבר לא פוגע בו, והוא עושה את כל האולטים בבת אחת',icon:CROWN.toDataURL(),shot:'crown'},
   {id:'nehorai',role:'tech',also:'sup',name:'נהוראי',m:NE,ult:'היעלמות',ready:'אפשר להיעלם! לוחצים על העין',about:'נעלם מהאויבים, עם כל מי שבתוך העיגול שלו',icon:EYEX.toDataURL(),shot:'candy'},
   {id:'ofir',role:'atk',also:'sup',name:'אופיר',m:OF,ult:'חיידקים',ready:'החיידקים מוכנים! לוחצים על החיידק',about:'מביס אותם עם המיקרונוטריינטים שלו',icon:GERM[0][0].toDataURL(),shot:'fruit'},
-  {id:'aviv',role:'tech',name:'אביב',m:AV,ult:'מכה בפוקר',uk:'פוקר',ready:'מכה בפוקר מוכנה! לוחצים על הג׳וקר',about:'הדילר הטוב בעיר',icon:JOKER.toDataURL(),shot:'burger'}];
+  {id:'aviv',role:'tech',name:'אביב',m:AV,ult:'מכה בפוקר',uk:'פוקר',ready:'מכה בפוקר מוכנה! לוחצים על האס',about:'הדילר הטוב בעיר',icon:ACE.toDataURL(),shot:'burger'}];
 /* enemies: dog tag (diskit), ID card (hoger), Doh 1 report icon */
 const DP={c:'#e8edf0',m:'#aab4bb',L:'#dfe6ea',d:'#77838b',t:'#6a757d',k:'#15100d',r:'#e0403a'},
  DB=['..mmmmmmmm..','.mLLmmmmmmd.','.mLmmkkmmmd.','.mrrmmmmrrd.','.mkrrmmrrkd.','.mkkmmmmkkd.','.mmmmmmmmmd.','.mttttttmtd.','.mmmmmmmmmd.','.mtttmttttd.','..dddddddd..'],
