@@ -1307,7 +1307,7 @@ function frame(ts){requestAnimationFrame(frame);const dt=Math.min(.034,(ts-last)
 
 /* ---------- poster ---------- */
 /* the version people see at the bottom of the title and pause screens; raise it with every release */
-const VERSION='0.5';for(const e of document.querySelectorAll('.ver'))e.textContent='גרסה '+VERSION;
+const VERSION='0.6';for(const e of document.querySelectorAll('.ver'))e.textContent='גרסה '+VERSION;
 const pc=$('pos'),pg=pc.getContext('2d');let pt=-9,ps='';
 function poster(t){const e=$('hero'),w=Math.ceil(e.clientWidth/3),h=Math.ceil(e.clientHeight/3),k=w+'x'+h;if(k===ps&&(calm||t-pt<.08))return;pt=t;
   if(k!==ps){pc.width=w;pc.height=h;ps=k}
