@@ -571,7 +571,7 @@ const foes=()=>G.en.filter(e=>!(e.al>0)&&e.born<=0);
 let uq=-1;
 function meter(){const q=Math.floor(G.p.ult*100),C=CHARS[G.p.ch];if(q===uq)return;const was=uq;uq=q;$('ult').style.setProperty('--q',q);$('ult').classList.toggle('on',q>=100);
   if(q>=100&&was<100){jingle0([587,740,880],.04);if(!G.told){G.told=1;sayMe(C.ready,C.icon,2400)}}}
-function fireUlt(){if(mode!=='play'||!G||slide||G.intro>0)return;const[x,y]=vec('r',KA);if(NET?.on&&!NET.host){if(G.p.ult>=1)post({t:'u',x,y})}else useUlt(G.p,x,y)}
+function fireUlt(){if(mode!=='play'||!G||slide||G.intro>0)return;const[x,y]=vec('r',KA);if(NET?.on&&!NET.host){if(G.p.ult>=1)NET.u={k:(NET.u?.k||0)+1,x,y,till:Date.now()+1200}}else useUlt(G.p,x,y)}
 function useUlt(p,ax,ay){if(mode!=='play'||slide||G.intro>0||p.ult<1||p.down||p.car)return;({matan:glasses,israel:startCar,eran:callFlock,pantia:scare,franpas:callBoxes,eyal:throwOlives}[CHARS[p.ch].id]||throwSauce)(p,ax,ay)}
 /* Matan puts on his glasses: for SEE.t seconds he spits faster, every spit goes to the nearest enemy he can reach and turns after it.
    Hits in that time do not refill his own meter. */
@@ -1116,7 +1116,8 @@ function hear(m,g){const n=NET;if(!n||!m||typeof m!=='object')return;n.idle=0;if
     if(m.t==='again'){if(mode==='over')hostStart();return}if(!p||p.gone)return;
     if(m.t==='i'&&Number.isInteger(m.b)&&m.b!==p.pick&&m.b>=-2&&m.b<BERETS.length)dress(p,m.b);
     if(m.t==='i')p.net={w:m.w,x:num1(m.x,T+4,W-T-4),y:num1(m.y,T+4,H-T-4),mx:num1(m.mx,-1,1),my:num1(m.my,-1,1),ax:num1(m.ax,-1,1),ay:num1(m.ay,-1,1)};
-    if(m.t==='u')useUlt(p,num1(m.x,-1,1),num1(m.y,-1,1));return}
+    /* the press travels with every position message for a second, so a lost message does not lose it */
+    if(m.t==='i'&&Array.isArray(m.u)&&m.u[0]!==p.uk){p.uk=m.u[0];useUlt(p,num1(m.u[1],-1,1),num1(m.u[2],-1,1))}return}
   if(m.t==='go'){if(m.run!==n.run)begin(m);return}
   if(m.t==='over'){if(m.run!==n.run)return;if(n.again)post({t:'again'});if(!G||mode!=='play'&&mode!=='pause')return;play(m.q);G.score=m.sc;if(!G.n)G.n=1;end();return}
   if(m.t!=='s'||!Array.isArray(m.rm))return;
@@ -1146,7 +1147,7 @@ function netTick(dt){const n=NET;n.a+=dt;
       h:G.sh.map(s=>[nid(s),r1(s.x),r1(s.y),s.vx|0,s.vy|0,r1(s.r),s.c?1:0]),v:G.ev.map(s=>[nid(s),r1(s.x),r1(s.y),s.vx|0,s.vy|0,SK2.indexOf(s.k||'')]),
       k:G.pk.map(k=>[nid(k),PK.indexOf(k.kind),r1(k.x),r1(k.y),k.kind==='beret'?BERETS.indexOf(k.v):k.kind==='item'?ITEMS.indexOf(k.v):k.kind==='buff'?BUFFS.indexOf(k.v):0]),x:G.bx.map(b=>[nid(b),r1(b.x),r1(b.y),r2(b.t),r1(b.hp),b.hit>0]),z:G.ol.map(o=>[nid(o),r1(o.x),r1(o.y),r2(o.t),r1(o.x0),r1(o.y0)]),
       l:G.al.map(a=>[nid(a),r1(a.x),r1(a.y),r2(a.t),DIRS.indexOf(a.dir),a.fx,r2(a.walk%4),a.mi,BERETS.indexOf(a.b)]),c:G.ck.map(c=>[nid(c),r1(c.x),r1(c.y),c.fx])};n.q=[];for(const g of on)if(g.c.buf()<60000)sendTo(g.c,{...S,you:g.seat,b:g.b})}
-  else{if((n.idle+=dt)>10){lost();return}if(n.a<(n.conn.relay?.066:.033))return;n.a=0;const p=G.p,[ax,ay]=vec('r',KA);post({t:'i',b:G.p.pick,w:p.wz,x:r1(p.x),y:r1(p.y),mx:r2(p.mx),my:r2(p.my),ax:r2(ax),ay:r2(ay)})}}
+  else{if((n.idle+=dt)>10){lost();return}if(n.a<(n.conn.relay?.066:.033))return;n.a=0;const p=G.p,[ax,ay]=vec('r',KA);post({t:'i',u:n.u&&Date.now()<n.u.till?[n.u.k,r2(n.u.x),r2(n.u.y)]:0,b:G.p.pick,w:p.wz,x:r1(p.x),y:r1(p.y),mx:r2(p.mx),my:r2(p.my),ax:r2(ax),ay:r2(ay)})}}
 /* guest: match a list from the host to the things on screen; positions glide to tx,ty */
 function match(list,rows,ix,make){const by=new Map(list.map(o=>[o.id,o]));return rows.map(r=>{let o=by.get(r[0]);const x=r[ix],y=r[ix+1];if(!o){o=make(r);o.id=r[0];o.x=x;o.y=y}o.tx=x;o.ty=y;return[o,r]})}
 function sync(m){const was=G.p.hp+'|'+G.score;G.score=m.sc;G.clear=m.cl;G.up=m.up;
