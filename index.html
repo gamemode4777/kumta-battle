@@ -11,6 +11,12 @@
 <meta property="og:image" content="https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.3/cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#3c4a26">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="משחק הכומתות">
+<link rel="apple-touch-icon" id="ati" href="icon.png">
+<link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Handjet:wght@500;700;800&display=swap">
 <style>
 :root{--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);color-scheme:dark;--olive:#4d5d30;--olive-d:#364221;--olive-l:#6d8145;--sand:#f3dcab;--ink:#1d1a14;--red:#b8232f}
@@ -78,6 +84,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes band{from{scale:1 0}}@keyframes inl{from{translate:-130% 0}}@keyframes inr{from{translate:130% 0}}@keyframes bobt{from{translate:0 -4px}to{translate:0 5px}}
 
 /* panels */
+#hero .fs{position:absolute;z-index:1;top:calc(var(--t) + 12px);inset-inline-start:calc(var(--r) + 12px);display:grid;place-items:center;width:46px;height:44px;border-radius:8px;background:#2b1d14;box-shadow:inset 0 -4px #1a110b;color:#ffd45e;font-weight:700;font-size:21px}#hero .fs span{display:none}.fs[hidden]{display:none!important}.fs svg{width:20px;height:20px;fill:currentColor}#pause .fs{display:flex;align-items:center;gap:10px}
+#fsp{z-index:60;background:#364221;padding:calc(var(--t) + max(18px,4vh)) calc(18px + var(--r)) calc(26px + var(--b)) calc(18px + var(--l));gap:14px;color:#fff}#fsp>*{flex:none;max-width:560px}#fsp h2{font-size:42px;margin:0}#fsp p{margin:0;font-size:20px}
+#fsp ol{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;gap:8px;width:100%}#fsp li{counter-increment:n;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 14px;border-radius:8px;background:var(--olive);font-size:21px;line-height:1.15;text-align:start}#fsp li:before{content:counter(n);font-weight:800;font-size:34px;color:#ffd45e}#fsp li svg{width:20px;height:24px;fill:#ffd45e;vertical-align:-5px}
 @media(min-aspect-ratio:1/1){#hero h1 br{display:none}}
 .pan{position:absolute;inset:0;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;align-items:center;text-align:center}
 #menu{background:#e8a55e}
@@ -124,7 +133,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #lb li{display:flex;align-items:center;gap:9px;min-height:58px;padding:5px 10px;border-radius:8px;background:var(--olive);border-inline-start:7px solid var(--c);color:#fff;text-align:start;font-size:17px;line-height:1.05}
 #lb li.e{background:#0003;border-color:#0003;color:#c3cba9}#lb img{height:44px;image-rendering:pixelated}#lb b{display:block;font-size:23px;font-weight:800;overflow-wrap:anywhere}#jf .go{padding-inline:24px;font-size:28px}
 #cc{font-weight:800;font-size:96px;line-height:.9;letter-spacing:6px;color:#ffd45e;margin-bottom:12px;direction:ltr;user-select:text;-webkit-user-select:text}
-@media(max-height:520px) and (min-aspect-ratio:1/1){#hero{height:100%;min-height:300px}#hero h1{inset-inline:calc(var(--r) + 2%) auto;top:max(15%,var(--t) + 8px);width:min(31%,300px);font-size:clamp(42px,7vw,70px)}#hero h1 br{display:inline}#hero .acts{inset-inline:auto;left:calc(var(--l) + 4%);bottom:auto;top:max(30%,var(--t) + 68px);flex-direction:column}#hero .go{font-size:27px;padding:12px 22px 15px}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){#hero{height:100%;min-height:300px}#hero h1{inset-inline:calc(var(--r) + 2%) auto;top:max(12%,var(--t) + 8px);width:min(31%,300px);font-size:clamp(38px,min(7vw,15.5vh),70px)}#hero h1 br{display:inline}#hero .acts{inset-inline:auto;left:calc(var(--l) + 4%);bottom:auto;top:max(30%,var(--t) + 68px);flex-direction:column}#hero .go{font-size:27px;padding:12px 22px 15px}}
 .go{padding:12px 38px 15px;border-radius:8px;background:var(--red);color:#fff;font-weight:800;font-size:32px;line-height:1;box-shadow:inset 0 -6px #84141f,0 5px 0 #2b1d14;white-space:nowrap}
 .go:active{translate:0 4px;box-shadow:inset 0 -3px #84141f,0 1px 0 #2b1d14}
 .ver{position:absolute;inset:auto 0 0;z-index:1;padding:3px 0 calc(5px + var(--b));background:#1f2614;color:var(--sand);font-size:16px;line-height:1;text-align:center;pointer-events:none}#menu .low{padding-bottom:calc(58px + var(--b))}
@@ -164,6 +173,8 @@ h2{margin:0 0 10px;font-weight:800;font-size:30px;line-height:1.05;color:#fff}
 #pause{background:#1f2614ee;justify-content:center;gap:18px}
 #pause h2{font-size:48px;margin:0}
 #pause .alt{background:var(--olive)}
+@media(max-height:420px){#pause{flex-direction:row;flex-wrap:wrap;align-content:center}#pause h2{flex:0 0 100%}}
+#game:has(~#pause:not([hidden])) #toast{opacity:0}
 </style>
 </head>
 <body>
@@ -184,7 +195,7 @@ h2{margin:0 0 10px;font-weight:800;font-size:30px;line-height:1.05;color:#fff}
 </main>
 
 <section class="pan" id="menu">
-  <div id="hero"><canvas id="pos"></canvas><button id="bo" hidden><svg viewBox="0 0 11 11"><path d="M2 0h7v1h2v3h-1v1H8v1H7v2h2v3H2V8h2V6H3V5H1V4H0V1h2zM1 2v2h1V2zM9 2v2h1V2z"/></svg>שיאים</button><h1>משחק <br>הכומתות</h1><div class="acts"><button class="go" id="start">יאללה, מתחילים</button><button class="alt" id="co">עם חברים</button></div></div>
+  <div id="hero"><canvas id="pos"></canvas><button class="fs" hidden aria-label="מסך מלא"><svg viewBox="0 0 11 11"><path d="M0 0h4v2H2v2H0zM7 0h4v4H9V2H7zM0 7h2v2h2v2H0zM9 7h2v4H7V9h2z"/></svg><span>מסך מלא</span></button><button id="bo" hidden><svg viewBox="0 0 11 11"><path d="M2 0h7v1h2v3h-1v1H8v1H7v2h2v3H2V8h2V6H3V5H1V4H0V1h2zM1 2v2h1V2zM9 2v2h1V2z"/></svg>שיאים</button><h1>משחק <br>הכומתות</h1><div class="acts"><button class="go" id="start">יאללה, מתחילים</button><button class="alt" id="co">עם חברים</button></div></div>
   <div class="low">
     <h2>מי משחק?</h2><div class="chs"></div><div class="rls"></div>
     <p class="how">אגודל שמאל הולך, אגודל ימין יורק. כל יריקה שפוגעת ממלאת את המד, וכשהוא מלא לוחצים עליו: לכל דמות יש מתקפה מיוחדת משלה. מנקים את החדר, אוספים כומתות ויוצאים בדלת. בסוף כל חדר עולה מהרצפה עמדה שבה אפשר לבחור איזו מהכומתות של הסיבוב ללבוש. דלת חומה קלה יותר. דלת אדומה קשה יותר, אבל מקבלים בה עוד כומתה, והכומתות נדירות יותר. האויבים מפילים גם כסף, ומדי פעם נפתחות הנשקייה והחופליה, ושם קונים איתו שדרוגים לכל הסיבוב.</p>
@@ -227,7 +238,12 @@ h2{margin:0 0 10px;font-weight:800;font-size:30px;line-height:1.05;color:#fff}
   <div class="low"><h2 id="oh"></h2><div class="alb" id="oalb"></div></div>
 </section>
 
-<section class="pan" id="pause" hidden><h2 id="ph">הפסקת קפה</h2><button class="go" id="res">ממשיכים</button><button class="alt" id="quit">חזרה למסך הראשי</button><div class="ver"></div></section>
+<section class="pan" id="pause" hidden><h2 id="ph">הפסקת קפה</h2><button class="go" id="res">ממשיכים</button><button class="alt fs" hidden><svg viewBox="0 0 11 11"><path d="M0 0h4v2H2v2H0zM7 0h4v4H9V2H7zM0 7h2v2h2v2H0zM9 7h2v4H7V9h2z"/></svg><span>מסך מלא</span></button><button class="alt" id="quit">חזרה למסך הראשי</button><div class="ver"></div></section>
+
+<section class="pan" id="fsp" role="dialog" aria-labelledby="fsh" hidden><h2 id="fsh">מסך מלא באייפון</h2>
+  <p>באייפון, ספארי לא נותן למשחק להסתיר את השורות שלו. הדרך הבטוחה היא להוסיף את המשחק למסך הבית:</p>
+  <ol><li><span>לוחצים על כפתור השיתוף <svg viewBox="0 0 11 13"><path d="M5 0h1v1h1v1h1v1h1v1H7V3H6v6H5V3H4v1H2V3h1V2h1V1h1zM1 5h2v1H2v6h7V6H8V5h2v8H1z"/></svg> של ספארי</span></li><li><span>בוחרים "הוספה למסך הבית" ולוחצים על הוספה</span></li><li><span>פותחים את המשחק מהסמל החדש, והוא ממלא את כל המסך</span></li></ol>
+  <p id="fsk">הכומתות, השיא והשם שלך עוברים איתך.</p><button class="go" id="fsx">הבנתי</button></section>
 
 <script>
 const $=i=>document.getElementById(i),T=16,rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),
@@ -500,6 +516,9 @@ function tint(s,c,a){const k=c+a;let m=TI.get(s);if(!m)TI.set(s,m={});if(m[k])re
 
 /* ---------- saved on this device ---------- */
 let store={best:0,got:{},mute:false};
+/* a game on the home screen of an iPhone starts with empty storage: the address it was added with brings the collection along, once */
+const APP=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches||matchMedia('(display-mode:fullscreen)').matches&&!document.fullscreenElement;
+try{const q=new URLSearchParams(location.search).get('s');if(q&&navigator.standalone===true&&!localStorage['matan-berets']){const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(q.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(o.d&&typeof o.d==='object')localStorage['matan-berets']=JSON.stringify(o.d);if(/^[\w-]{4,40}$/.test(o.w||''))localStorage['matan-wid']=o.w}}catch(e){}
 try{store=Object.assign(store,JSON.parse(localStorage.getItem('matan-berets')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('matan-berets',JSON.stringify(store))}catch(e){}};
 
@@ -1239,7 +1258,7 @@ function frame(ts){requestAnimationFrame(frame);const dt=Math.min(.034,(ts-last)
 
 /* ---------- poster ---------- */
 /* the version people see at the bottom of the title and pause screens; raise it with every release */
-const VERSION='0.4';for(const e of document.querySelectorAll('.ver'))e.textContent='גרסה '+VERSION;
+const VERSION='0.5';for(const e of document.querySelectorAll('.ver'))e.textContent='גרסה '+VERSION;
 const pc=$('pos'),pg=pc.getContext('2d');let pt=-9,ps='';
 function poster(t){const e=$('hero'),w=Math.ceil(e.clientWidth/3),h=Math.ceil(e.clientHeight/3),k=w+'x'+h;if(k===ps&&(calm||t-pt<.08))return;pt=t;
   if(k!==ps){pc.width=w;pc.height=h;ps=k}
@@ -1530,6 +1549,15 @@ const hot=window.claude?.hot;
 hot?.snapshot?.(()=>G&&!NET&&(mode==='play'||mode==='pause')?{run:{n:G.n,score:G.score,hp:G.p.hp,got:G.got,up:G.up,cash:G.p.cash,sh:G.p.sh,wear:G.p.wear?.id||null,ult:G.p.ult,ch:G.p.ch}}:{});
 function boot(d){setCh(ch);if(d?.run){newRun(d.run);show('pause')}else{const j=new URLSearchParams(location.search).get('join'),go=()=>{if(j&&coopOK){history.replaceState(null,'',location.pathname);openCoop(j)}else show('menu')};
   if(DBON){sendBest();if(!store.name&&!store.noname){askName(go);return requestAnimationFrame(frame)}}go()}requestAnimationFrame(frame)}
+/* ---------- full screen: a real one where the browser has it, and otherwise the home screen, which is the only way on an iPhone ---------- */
+{const el=document.documentElement,go=el.requestFullscreen||el.webkitRequestFullscreen,on=()=>document.fullscreenElement||document.webkitFullscreenElement,B=[...document.querySelectorAll('.fs')],IP=/iPhone|iPod/.test(navigator.userAgent);let was=null;
+  const label=()=>B.forEach(b=>{const t=on()?'יציאה ממסך מלא':'מסך מלא';b.querySelector('span').textContent=t;b.setAttribute('aria-label',t)});
+  const HOMEPAGE='/Kumtot_Game/',help=()=>{$('fsp').hidden=false;$('fsp').scrollTop=0;try{const a=$('ati');a.href=new URL(a.getAttribute('href'),location.href).href;
+      if(/github\.io$/.test(location.hostname)&&was===null){const d=new TextEncoder().encode(JSON.stringify({d:store,w:WID}));was=location.href;history.replaceState(null,'',HOMEPAGE+'?s='+btoa(String.fromCharCode(...d)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''))}}catch(e){}},
+    shut=()=>{$('fsp').hidden=true;if(was!==null){try{history.replaceState(null,'',was)}catch(e){}was=null}};
+  /* not inside another app's frame, and not when the game already runs from the home screen */
+  if(self===top&&!APP&&(go||IP))B.forEach(b=>{b.hidden=false;b.onclick=()=>{if(on())return(document.exitFullscreen||document.webkitExitFullscreen).call(document);if(IP||!go)return help();try{Promise.resolve(go.call(el,{navigationUI:'hide'})).catch(help)}catch(e){help()}}});
+  $('fsx').onclick=shut;for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,()=>{label();if(G)turned()})}
 hot?.ready?hot.ready(boot):boot(hot?.data);
 </script>
 </body>
