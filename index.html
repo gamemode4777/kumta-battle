@@ -301,6 +301,8 @@ const AFACE=['...HHHHHHHH...','..HHhHHHHHHH..','.HHHHHHHHHHHH.','.HHHHHHHHHHHH.'
 /* Bar: short dark hair, heavy eyebrows, sleepy eyes, thin moustache and a small patch under the lip, stud earrings, green jacket, silver chain with a star */
 const KFACE=['...HHHHHHHH...','..HHhHHHhHHH..','.HHHHHHHHHHHH.','.hHHHHHHHHHHh.','.hSSSSSSSSSSh.','hSLLSSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','TSSSSSssSSSSST','sSSSSbbbbSSSSs','.SSSSMMMMSSSS.','..sSbSbbSbSs..'],
  star=(b,d)=>{const q=coat(b,d);if(d!=='up'){q[0]=q[0].replace('Z','C');q[1]=d==='side'?'..CClCCCTcCC..':'..CClCTTCcCC..'}return q};
+/* the Isuf beret folded under the left shoulder strap (Eyal, Bar): 1 orange, 2 sand, 3 brown, 4 the badge */
+const fold={1:'#c56c32',2:'#fbd48c',3:'#8f5426',4:'#e0302c'},strap=(rows,d)=>{const b=rows.map(q=>[...q]),L=d==='up'?[[0,0,'2122'],[0,1,'1221'],[1,2,'21']]:[[10,0,'2212'],[9,1,'21421'],[10,2,'1223']];for(const[x,y,t]of L)[...t].forEach((k,i)=>b[y][x+i]=k);return b.map(q=>q.join(''))};
 function man(SK,me){const MT={};
 for(const d of['down','up','side'])for(let f=0;f<3;f++){
   const h=(d==='up'?[HB,BACK,IBACK,EBACK,PBACK,RBACK,ABACK,BACK,PBACK]:[HF,FACE,IFACE,EFACE,PFACE,RFACE,AFACE,FACE,KFACE])[me|0].map(r=>[...r]),put=(x,y,s)=>[...s].forEach((k,i)=>h[y][x+i]=k);
@@ -323,15 +325,15 @@ for(const d of['down','up','side'])for(let f=0;f<3;f++){
   else if(me&&d==='side'){put(5,4,'HHHH');for(const[x,n]of[[4,3],[9,3]]){put(x+1,5,'FFF');for(const y of[6,7,8])put(x,y,'F');put(x+1,9,'FFF');put(x+1,5,'ff');put(x+1,6,'LLL');put(x+1,7,'WKK');put(x+1,8,'LKK')}for(const y of[6,7,8])put(13,y,'F');put(0,6,'FFFF');put(7,10,'SSSMM')}
   else if(d==='down'){for(const x of[2,9]){put(x,6,'WWW');put(x,7,'WKK');put(x,8,'WKK')}put(5,9,'M');put(8,9,'M');put(6,10,'MM')}
   if(!me&&d==='side'){for(const x of[5,11]){put(x,6,x>9?'WW':'WWW');put(x,7,x>9?'KK':'WKK');put(x,8,x>9?'KK':'WKK')}put(9,10,'MM')}
-  MT[d+f]=make([...h.map(r=>r.join('')),...(me===3?[d==='down'?BD[f][0].slice(0,6)+'UU'+BD[f][0].slice(8):BD[f][0],BD[f][1],BD[f][1].replace('YY','GG'),BD[f][2],BD[f][3],BD[f][4],...BD[f].slice(4)]:me===4&&d!=='up'?['...'+(d==='side'?'CCCCSNNC':'CCNSSNCC')+'...',...BD[f].slice(1)]:me===5?cord(BD[f],d):me===6?coat(BD[f],d):me===8?star(BD[f],d):BD[f])],SK)}
+  MT[d+f]=make([...h.map(r=>r.join('')),...(me===3?[d==='down'?BD[f][0].slice(0,6)+'UU'+BD[f][0].slice(8):BD[f][0],BD[f][1],BD[f][1].replace('YY','GG'),BD[f][2],BD[f][3],BD[f][4],...BD[f].slice(4)]:me===4&&d!=='up'?['...'+(d==='side'?'CCCCSNNC':'CCNSSNCC')+'...',...BD[f].slice(1)]:me===5?cord(BD[f],d):me===6?strap(coat(BD[f],d),d):me===8?strap(star(BD[f],d),d):BD[f])],SK)}
 return MT}
 const MG=man(SK,1),MT=man(SK,7),
  GLASS=make(['.ffff...ffff.','fLLWWfffLLWWf','fLWWLf.fLWWLf','fWWLLf.fWWLLf','fLLLLf.fLLLLf','.ffff...ffff.'],{f:'#dce6e9',L:'#7fc4e0',W:'#ffffff'}),IS=man({...SK,H:'#4a3424',h:'#6d5038',S:'#efc4a4',s:'#d19c7c',L:'#fcdcc4',b:'#7c4a28',D:'#5d351b',E:'#8ba394',M:'#cf7f74',G:'#77703a',g:'#575127',l:'#978e52'},2),
 ER=man({...SK,H:'#221b1a',h:'#4b3d38',S:'#dfa67c',s:'#b87d57',L:'#f0c09a',b:'#33251f',n:'#57535f',Q:'#1d1513',M:'#a4574a',U:'#a9bd7f',G:'#6f7340',g:'#50542c',l:'#8f9458'},3),
 PN=man({...SK,H:'#14100f',h:'#33272a',S:'#6e4530',s:'#4c2c1d',L:'#8d5c42',Q:'#170e0c',M:'#9c5548',N:'#e6ecf0',C:'#454c3a',G:'#646c50',g:'#474d38',l:'#828b69'},4),
 FP=man({...SK,H:'#2a1f1a',h:'#6b5344',S:'#e9b892',s:'#c88f6c',L:'#f8d5b4',Q:'#1c1310',b:'#7d5a45',M:'#a8433f',X:'#ff3b3b',x:'#d61a2a',G:'#66763a',g:'#4a5729',l:'#869752'},5),
-EY=man({...SK,H:'#1a1513',h:'#413733',S:'#e3b08a',s:'#bd8662',L:'#f3cda9',Q:'#171010',b:'#2b1e18',M:'#b8605a',N:'#ffd45e',C:'#47542b',c:'#333d1f',l:'#66743f',Z:'#15130f',G:'#7a7440',g:'#5a5630'},6),
- BARM=man({...SK,H:'#2a1d15',h:'#5a4636',S:'#ecb891',s:'#c48d69',L:'#fad5b3',Q:'#241810',b:'#6d4a35',M:'#cf7f74',N:'#e3e9ee',T:'#ffffff',C:'#5f6e3c',c:'#46532a',l:'#83935a',Z:'#2a2418',G:'#6d6733',g:'#4f4a24'},8),
+EY=man({...SK,...fold,H:'#1a1513',h:'#413733',S:'#e3b08a',s:'#bd8662',L:'#f3cda9',Q:'#171010',b:'#2b1e18',M:'#b8605a',N:'#ffd45e',C:'#47542b',c:'#333d1f',l:'#66743f',Z:'#15130f',G:'#7a7440',g:'#5a5630'},6),
+ BARM=man({...SK,...fold,H:'#2a1d15',h:'#5a4636',S:'#ecb891',s:'#c48d69',L:'#fad5b3',Q:'#241810',b:'#6d4a35',M:'#cf7f74',N:'#e3e9ee',T:'#ffffff',C:'#5f6e3c',c:'#46532a',l:'#83935a',Z:'#2a2418',G:'#6d6733',g:'#4f4a24'},8),
  BOOM=make(['..kkkkkkkk..','..k......k..','bbbbbbbbbbbb','bggbrryybggb','gwwgbbbbgwwg','gwkgkkkkgwkg','bggbkkkkbggb','bbbbbbbbbbbb'],{k:'#14181c',b:'#4a525a',g:'#8b9299',w:'#dfe6ea',r:'#ff4a55',y:'#ffd45e'}),
  NOTE=['#ffd45e','#ff8fcb','#7fe0ff','#9cf07a'].map(n=>make(['..nn.','..n.n','..n..','nnn..','nnn..'],{n})),
 /* Eyal: olive, steak */
