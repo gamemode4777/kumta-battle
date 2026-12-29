@@ -417,6 +417,8 @@ const DP={c:'#e8edf0',m:'#aab4bb',L:'#dfe6ea',d:'#77838b',t:'#6a757d',k:'#15100d
  PTC=['..yyyyyyyyyyyyy...','.YYYYYYYYYYYYYYY..','PPPPPPPPPPPPPPPPPP','PwwwwwPPPPPPPgPPPP','PwwwwwPPPPgggGgggP','pppppppppppgpGpgpp','pkkpppkkpppgpGpgpp','pWkkpkkWppgggGgggp','pWkWpWkWpgpppGpppg','ppppppppppggpGpggp','ppkkkkkppppgggggpp','pkWkWkWkpppppppppp','dddddddddddddddddd','.dddddddddddddddd.'],
  PTOR=[make([...PTC,'....bb.....bb.....','...bbb.....bbb....'],PTP),make([...PTC,'.....bb...bb......','......bb..bb......'],PTP)],
  HEART=make(['.rr..rr.','rwrrrrrr','rwrrrrrd','rrrrrrrd','.rrrrrd.','..rrrd..','...rd...'],{r:'#e2323f',d:'#a51a2a',w:'#ffc2c2'}),
+ CONC=make(['WWWWWWWWWWWWWW','WWWWWWWWWWWWWw','wwwwwwwwwwwwww','wwwwwwwwwkwwwd','wyykkyykkyykkd','wykkyykkyykkyd','wwwwwwwwwwwwwd','wwwkwwwwwwwwwd','wwwwkwwwwwwwwd','wwwwwwwwwwwwwd','dddddddddddddd','DDDDDDDDDDDDDD'],{w:'#a9aca6',W:'#d0d3cc',d:'#83867f',D:'#5f625c',k:'#5a5c57',y:'#e9b93c'}),
+ CACTUS=make(['.....GGg......','....GgGgg.....','....GgGgg.gg..','.Gg.GgGgg.Ggg.','GGg.GgGgg.Ggg.','GGg.GgGggGGgg.','GGggGgGgggggd.','.GggGgGgggdd..','..dgGgGggd....','....GgGgd.....','....GgGgd.....','..ssGgGgdss...','.ssssddddssss.'],{G:'#6fae55',g:'#3f7d3a',d:'#2a5a2a',s:'#c99a52'}),
  BAG=make(['....ssssss....','...sLLLssss...','...ssssssss...','...sssssssd...','....dddddd....','.sssssd.sssss.','sLLLsssdLLLsss','ssssssddssssss','ssssssddsssssd','.dddddd.ddddd.'],{s:'#b99a63',L:'#dcc18a',d:'#83683d'}),
  CRATE=make(['wwwwwwwwwwwwww','wnnnnnnnnnnnnd','wnwwwwwwwwwwnd','wndddddddddddd','wwwwwwwwwwwwww','wnnnnnnnnnnnnd','wnnkknkknknnnd','wnnnnnnnnnnnnd','wwwwwwwwwwwwww','wddddddddddddd','dddddddddddddd'],{w:'#7e9150',n:'#5f713a',d:'#435027',k:'#d9dcae'}),
  BARREL=make(['...yyyyyy...','.yyYYYYYYyy.','yyyyyyyyyyyy','rRrrrrrrrrdd','rRrrrrrrrrdd','wwwwwwwwwwww','rRrrkkkrrrdd','rRrrrkrrrrdd','wwwwwwwwwwww','rRrrrrrrrrdd','rRrrrrrrrrdd','.rrrrrrrrdd.'],{y:'#c9d0d6',Y:'#8b9299',r:'#c5402f',R:'#e8705c',d:'#8a2418',w:'#e9e2cf',k:'#ffe3c0'}),
@@ -534,11 +536,11 @@ const cv=$('cv'),cx=cv.getContext('2d');let cols=11,rows=13,W=176,H=208,bg=null;
 function avail(){const w=innerWidth,h=innerHeight,wide=w>h*1.15;$('game').classList.toggle('wide',wide);
   return wide?[w-300-28,h-52-22]:[w-24,h-60-200-16]}
 const dpx=(w,h)=>{const d=devicePixelRatio||1;return d<2&&Math.min(w,h)<560?2:d};
-/* every room is large: one step less zoom than fits 11 x 13 cells, and 13 x 17 with friends */
-function chooseSize(n){if(NET?.on){cols=13;rows=17;W=cols*T;H=rows*T;cv.width=W;cv.height=H;return fit()}
-  const[aw,ah]=avail(),d=dpx(aw,ah),z=Math.max(1,Math.floor(Math.min(aw,ah)*d/(11*T))),s=z>2?z-1:z,odd=n=>n%2?n:n-1;
-  cols=clamp(odd(Math.floor(aw*d/s/T)),9,aw>ah*1.15?19:15);rows=clamp(odd(Math.floor(ah*d/s/T)),9,aw>ah*1.15?15:17);W=cols*T;H=rows*T;cv.width=W;cv.height=H;fit()}
-function fit(){const[aw,ah]=avail(),d=dpx(aw,ah);let s=Math.min(aw/W,ah/H);const i=Math.floor(s*d);if(i>=1&&!(i<s*d*.86))s=i/d;cv.style.width=W*s+'px';cv.style.height=H*s+'px'}
+/* cells along the short side of the screen: 13 in ordinary rooms and 17 with a boss, so his room is clearly the larger one. The long side follows the screen; with friends the size is the same for all */
+function chooseSize(n){const boss=n%5===0,a=boss?17:13;if(NET?.on){cols=a;rows=boss?19:15}
+  else{const[aw,ah]=avail(),wide=aw>ah,q=wide?aw/ah:ah/aw,b=clamp(2*Math.round((a*q-1)/2)+1,a,a+(wide?6:4));cols=wide?b:a;rows=wide?a:b}
+  W=cols*T;H=rows*T;cv.width=W;cv.height=H;fit()}
+function fit(){const[aw,ah]=avail(),d=dpx(aw,ah);let s=Math.min(aw/W,ah/H);const i=Math.floor(s*d);if(i>=1&&G?.n%5!==0&&i>=s*d*.86)s=i/d;cv.style.width=W*s+'px';cv.style.height=H*s+'px'}
 
 /* ---------- rooms ---------- */
 const THEMES=[
@@ -602,9 +604,7 @@ function enter(n,from,hard){
   team.forEach((p,i)=>{const o=(i-co/2)*18;p.car=null;p.fast=0;p.wz++;p.rev=0;if(p.shine<=0)p.inv=Math.min(p.inv,1.1);
     if(from){const[x,y]=doorXY(from),v=DV[from];p.x=x-v[0]*17+v[1]*o;p.y=y-v[1]*17+(from==='up'?6:0)+v[0]*o}else{p.x=W/2+o;p.y=H/2}});
   const isBoss=n%5===0;
-  if(!isBoss){let k=n===1?2:rnd(3,cols*rows/22)|0;for(let i=0;i<60&&k>0;i++){const c=2+(rnd(cols-4)|0),r=2+(rnd(rows-4)|0);
-    if(c===cols>>1||r===rows>>1)continue;let bad=team.some(p=>Math.abs(c*T+8-p.x)<16&&Math.abs(r*T+8-p.y)<16);for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(G.ob.has((c+a)+','+(r+b)))bad=true;
-    if(!bad){G.ob.add(c+','+r);k--}}}
+  /* boss rooms stay open: there it is all about moving */G.ob=isBoss?new Set:cover(n,team);G.look=looks(G.ob,n);
   paintRoom();
   const spot=()=>{for(let i=0;i<80;i++){const c=1+(rnd(cols-2)|0),r=1+(rnd(rows-2)|0),x=c*T+8,y=r*T+8;if(!G.ob.has(c+','+r)&&team.every(p=>Math.hypot(x-p.x,y-p.y)>62))return[x,y]}return[W/2,T*2]};
   if(isBoss){const Q=lineup(n),m=Q.b.length;Q.b.forEach((i,j)=>{const B=BOSSES[i],e=add('boss',W/2+(j-(m-1)/2)*Math.min(58,(W-70)/m),from==='up'?H-58:56,Math.round((Q.hp||Math.max(110,B.hp))*Q.k*[1,1.6,2.2,2.8][co]));e.B=B;e.r=B.r;e.born=.35;e.sd=j%2?-1:1;e.t+=j*.7});G.boss=G.en[0];bossIntro(n)}
@@ -612,6 +612,18 @@ function enter(n,from,hard){
     if(n===1&&!G.said){G.said=1;{const o=SHOTS[CHARS[G.p.ch].shot];say(o&&here().length<2?(o.v||'זרקו')+' '+o.w+' על הדיסקיות!':'ירקו על הדיסקיות!',null,2600)}}else if(np&&!G.saidP){G.saidP=1;say('פטורים! כשהמגן שלהם דולק, זריקות לא פוגעות בהם',PTOR[0].toDataURL(),3400)}else if((n-1)%5===0)say(theme(n).n,null,1500)}
   const ds=(n===1?['left','right']:Object.keys(DV)).filter(d=>d!==from).sort(()=>Math.random()-.5).slice(0,(n+1)%5===0?1:2);
   G.doors=ds.map((d,i)=>({d,hard:i===1,boss:(n+1)%5===0}));G.rid=++RID;if(NET?.on)NET.q=NET.q.filter(q=>!'p r t dc bz bm'.split(' ').includes(q[0]));if(fresh.length)say(fresh.join(', ')+(fresh.length>1?' הצטרפו למשחק!':' במשחק!'),null,2200);hud()}
+/* cover: short walls, corners and single crates. The middle row and column, the surroundings of the doors and a ring along the wall stay free, and one free cell at least separates two pieces.
+   Most rooms are mirrored, so they look planned */
+const BITS=[[[0,0],[1,0]],[[0,0],[1,0],[2,0]],[[0,0],[0,1]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[0,1]],[[0,0],[1,0],[1,1]],[[0,0],[0,1],[1,1]],[[1,0],[0,1],[1,1]],[[0,0],[1,0],[2,0],[0,1]],[[0,0],[1,0],[2,0],[2,1]],[[1,0],[0,1],[1,1],[2,1]],[[0,0]],[[0,0]]];
+function cover(n,team){const S=new Set,C=cols-1,R=rows-1,mc=C/2,mr=R/2,ok=(c,r)=>{const x=Math.abs(c-mc),y=Math.abs(r-mr);return c>1&&r>1&&c<C-1&&r<R-1&&x>0&&y>0&&x+y>2&&!(x<3&&(r<3||r>R-3))&&!(y<3&&(c<3||c>C-3))&&!team.some(p=>Math.abs(c*T+8-p.x)<16&&Math.abs(r*T+8-p.y)<16)};
+  const want=Math.round((cols-2)*(rows-2)*(n===1?.06:rnd(.1,.16))),q=Math.random(),turn=q<.45?[[0,0],[1,0],[0,1],[1,1]]:q<.75?[[0,0],[1,1]]:[[0,0]];
+  for(let i=0;i<120&&S.size<want;i++){const c=2+(rnd(cols-4)|0),r=2+(rnd(rows-4)|0),b=pick(BITS),A=turn.map(([h,v])=>b.map(([x,y])=>[h?C-c-x:c+x,v?R-r-y:r+y]));
+    if(S.size+b.length*A.length>want+4||A.some(p=>p.some(([c,r])=>{if(!ok(c,r))return true;for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(S.has((c+a)+','+(r+b)))return true})))continue;
+    for(const p of A)for(const[c,r]of p)S.add(c+','+r)}
+  return S}
+/* which picture every piece gets: walls of one kind, single ones mixed. It depends only on the place, so all phones see the same */
+function looks(ob,n){const t=((n-1)/5|0)%4,A=[BAG,CONC,CRATE,CONC][t],B=[[CACTUS,CRATE,CACTUS],[BARREL,CRATE,BAG],[BARREL,BARREL,CRATE],[BAG,BARREL,CRATE]][t],L={};
+  for(const o of ob){const[c,r]=o.split(',').map(Number);L[o]=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>ob.has((c+a)+','+(r+b)))?A:B[(Math.abs(c-(cols-1)/2)*7+Math.abs(r-(rows-1)/2)*3)%3]}return L}
 function add(k,x,y,hp){const e={k,x,y,hp,max:hp,r:{disk:6,hoger:7,doh:7,ptor:8,boss:12}[k],vx:0,vy:0,t:rnd(.4,1.4),a:rnd(9),hit:0,born:k==='boss'?1.1:.6};G.en.push(e);return e}
 const solid=(x,y)=>x<T||y<T||x>=W-T||y>=H-T||G.ob.has((x/T|0)+','+(y/T|0));
 const hits=(x,y,r)=>solid(x-r,y-r)||solid(x+r,y-r)||solid(x-r,y+r)||solid(x+r,y+r);
@@ -620,7 +632,7 @@ function move(o,dx,dy,r,fly){let b=false;
   if(!hits(o.x+dx,o.y,r))o.x+=dx;else b=true;if(!hits(o.x,o.y+dy,r))o.y+=dy;else b=true;return b}
 /* the more points, the rarer: the weight is points^k and k never rises above -0.8. Berets with a `from` boss drop only from that boss. */
 function rollBeret(b=0){const k=Math.min(-.8,-1.6+Math.min(G.n,24)*.02+b*.4+(G.hard?.15:0)),ws=POOL.map(x=>Math.pow(x.pts,k));let r=rnd(ws.reduce((a,c)=>a+c));for(let i=0;i<ws.length;i++)if((r-=ws[i])<=0)return POOL[i];return POOL[0]}
-function drop(kind,x,y,v){G.pk.push({kind,x:clamp(x,T+9,W-T-9),y:clamp(y,T+9,H-T-9),v,t:0,vx:rnd(-30,30),vy:rnd(-30,30)})}
+function drop(kind,x,y,v){const k={kind,x:clamp(x,T+9,W-T-9),y:clamp(y,T+9,H-T-9),v,t:0,vx:rnd(-30,30),vy:rnd(-30,30)};freed(k,5);G.pk.push(k)}
 function puff(x,y,c,n=6,s=50){tell('p',x|0,y|0,c,n,s);for(let i=0;i<n;i++){const a=rnd(6.28),v=rnd(s*.3,s);G.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:rnd(.2,.45),c:Array.isArray(c)?pick(c):c})}}
 
 /* ---------- input ---------- */
@@ -813,7 +825,7 @@ function sauced(e,dt){
 
 /* the exemption (ptor), from room PT.from: circles at a distance with his shield up, and then only special moves hurt him. When it drops he throws three slips */
 const PT={from:11,hp:5,up:1.5,rest:[2.6,3.6],v:66};
-function exempt(e,dt,dx,dy,d,q){const f=d>98?1:d<66?-1:0,w=e.sd=e.sd||(Math.random()<.5?1:-1),v=30*q;e.vx=(dx/d*f-dy/d*w*.5)*v;e.vy=(dy/d*f+dx/d*w*.5)*v;if(move(e,e.vx*dt,e.vy*dt,4.5))e.sd=-w;
+function exempt(e,dt,dx,dy,d,q){const f=d>98?1:d<66?-1:0,w=e.sd=e.sd||(Math.random()<.5?1:-1),v=30*q;e.vx=(dx/d*f-dy/d*w*.5)*v;e.vy=(dy/d*f+dx/d*w*.5)*v;if(e.wt>0){e.wt-=dt;e.vx=Math.cos(e.wa)*v;e.vy=Math.sin(e.wa)*v}if(move(e,e.vx*dt,e.vy*dt,4.5)){e.sd=-w;e.wa=rnd(6.28);e.wt=rnd(.4,1)}
   if(e.t>0)return;if(!e.gd){e.gd=1;e.sh=e.t=PT.up;ring(e.x,e.y-4,18,'#ffcf4a',2,120);snd(520,.14,'triangle',.05,1040);return}
   e.gd=0;e.sh=0;e.t=rnd(...PT.rest);const a=Math.atan2(dy,dx);for(const o of[-.32,0,.32])G.ev.push({x:e.x+Math.cos(a+o)*6,y:e.y-4+Math.sin(a+o)*6,vx:Math.cos(a+o)*PT.v*q,vy:Math.sin(a+o)*PT.v*q,t:2.8,k:'pt'});snd(420,.14,'square',.035,190)}
 
@@ -833,7 +845,7 @@ function hazards(dt){for(const c of G.cr){c.t-=dt;if(c.t>.4)for(const p of alive
   if(G.fear<=0)for(const o of G.ey){o.x+=o.vx*dt;o.y+=o.vy*dt;if(o.x<T+7&&o.vx<0||o.x>W-T-7&&o.vx>0)o.vx*=-1;if(o.y<T+7&&o.vy<0||o.y>H-T-7&&o.vy>0)o.vy*=-1;
     for(const p of alive())if(Math.hypot(p.x-o.x,p.y-1-o.y)<9)hurt(p);
     for(const s of G.sh)if(s.t>0&&Math.hypot(s.x-o.x,s.y-o.y)<7+s.r){s.t=0;puff(s.x,s.y,['#fff','#ffd0c8'],5,60)}}}
-/* who waits in a boss room. One at a time up to 15, then together, and from 30 with a twist as well. After 50 the groups go round and get stronger.
+/* who waits in a boss room. One at a time up to 20, then together, and from 35 with a twist as well. After 55 the groups go round and get stronger.
    b: indexes in BOSSES, k: how much stronger their life is, tw: twists. It depends on n alone, so every phone knows it */
 /* who waits alone in rooms 5, 10, 15 and 20: [boss, life] */
 const SOLO=[[0,66],[2,78],[1,165],[3,220]];
@@ -986,7 +998,7 @@ function update(dt){
     if(e.k!=='boss')round(e,4.5);
     if(e.k==='boss'&&bossAI(e,dt,p,dx,dy,d))continue;
     if(!(Math.hypot(e.kx||0,e.ky||0)>60))for(const o of alive())if(Math.hypot(o.x-e.x,o.y-e.y)<e.r+4.5)hurt(o)}
-  if(G.nw){for(const[x,y,k]of G.nw)add(k||'disk',x,y,k?3:2);G.nw=null}
+  if(G.nw){for(const[x,y,k]of G.nw)freed(add(k||'disk',x,y,k?3:2),4.5);G.nw=null}
   for(const s of G.ev){s.x+=s.vx*dt;s.y+=s.vy*dt;s.t-=dt;if(solid(s.x,s.y+4)||G.bx.some(b=>landed(b)&&Math.hypot(b.x-s.x,b.y-3-s.y)<9))s.t=0;for(const p of alive())if(s.t>0&&Math.hypot(p.x-s.x,p.y-3-s.y)<(s.k==='br'?8:6.5)){s.t=0;hurt(p,s.k==='el'?.6:0)}if(s.t<=0)puff(s.x,s.y,s.k==='pt'?['#9a63e6','#fff']:s.k==='wh'?['#fff','#cfd6da']:s.k==='el'?['#59d8ff','#fff']:s.k==='br'?['#f0c65a','#a5713c']:['#ff5a3c','#ffe1a8'],4,40)}
   G.ev=G.ev.filter(s=>s.t>0);
   decay(dt);
@@ -1136,7 +1148,7 @@ function draw(){
   const L=[],p=G.p;
   for(const c of G.ck)L.push([c.y+2,()=>{const z=Math.abs(Math.sin(c.w*13))*4;shd(c.x,c.y+5,5);spr(cx,ROOS[Math.floor(c.w*14)%2],c.x,c.y+7-z,c.fx<0)}]);
   for(const a of G.al)L.push([a.y+3,()=>{shd(a.x,a.y+6,6);if(a.t<.6&&(a.t*14|0)%2)return;matan(cx,a.x,a.y+8,a.dir,a.fx,a.walk,a.b,a.m)}]);
-  for(const o of G.ob){const[c,r]=o.split(',').map(Number);L.push([r*T+T-1,()=>{shd(c*T+8,r*T+14,9);spr(cx,[BAG,CRATE,BARREL,CRATE][((G.n-1)/5|0)%4],c*T+8,r*T+T+1)}])}
+  for(const o of G.ob){const[c,r]=o.split(',').map(Number);L.push([r*T+T-1,()=>{shd(c*T+8,r*T+14,9);spr(cx,G.look?.[o]||CRATE,c*T+8,r*T+T+1)}])}
   for(const o of G.ol){if(o.t<0)continue;const k=Math.min(1,o.t/OL.fall),x=o.x0+(o.x-o.x0)*k,y=o.y0+(o.y-o.y0)*k,z=Math.sin(k*Math.PI)*30;L.push([y,()=>{shd(x,y+4,4);if(k<1){spr(cx,OLIVE,x,y+4-z);return}if(o.t>OL.life-2.5&&(o.t*8|0)%2)return;glow(x,y,13,'#d7e58a',.3+Math.sin(o.t*5)*.08);spr(cx,OLIVE,x,y+4+Math.sin(o.t*4+o.x)*1.3)}])}
   for(const b of G.bx)L.push([b.y+4,()=>{shd(b.x,b.y+6,Math.round(9*clamp(b.t/BOX.fall,.3,1)));if(b.t<0)return;const z=landed(b)?0:(1-b.t/BOX.fall)*110,j=b.hit>0&&!calm?Math.round(rnd(-1.4,1.4)):0;spr(cx,b.hit>0?tint(LOVE,'#ffffff',.6):LOVE,b.x+j,b.y+8-z);
     const X=Math.round(b.x)-9,Y=Math.round(b.y)-7;cx.fillStyle='#2b1808';if(b.hp<BOX.hp)for(const[x,y,w,h]of[[12,1,1,3],[11,4,1,2],[12,6,1,2],[4,13,1,-3],[5,10,1,-2],[4,8,2,-1],[13,8,2,1]])cx.fillRect(X+x,Y+y,w,h)}]);
@@ -1399,7 +1411,7 @@ const REP={v:voice0,s:snd0,z:noise0,j:jingle0,p:puff,r:ring,t:txt,k:shk,f:fl,ou:
 /* guest: follow the host into a room */
 function enterFar(rid,n,hard,from,doors,ob){let old=null;if(G.n&&from&&!calm)try{old=snapView()}catch(e){}
   G.n=n;chooseSize(n);
-  Object.assign(G,{rid,n,hard,from,doors,en:[],sh:[],ev:[],fx:[],pk:[],al:[],dc:[],ck:[],bx:[],ol:[],ey:[],cr:[],fear:0,st:null,sp:null,bm:null,rg:[],tx:[],bz:[],flash:null,intro:0,ob:new Set(ob),clear:false,t:0,boss:null});
+  Object.assign(G,{rid,n,hard,from,doors,en:[],sh:[],ev:[],fx:[],pk:[],al:[],dc:[],ck:[],bx:[],ol:[],ey:[],cr:[],fear:0,st:null,sp:null,bm:null,rg:[],tx:[],bz:[],flash:null,intro:0,ob:new Set(ob),look:looks(new Set(ob),n),clear:false,t:0,boss:null});
   $('intro').hidden=true;paintRoom();slide=old?{c:old,v:DV[OPP[from]],t:0}:null;if(n%5===0)bossIntro(n);hud()}
 const DIRS=['down','up','side'],EK=['disk','hoger','doh','boss','ptor'],PK=['beret','heart','item','buff','coin'],CD=['up','down','left','right'],SK2=['','el','br','wh','pt'],
  r1=v=>Math.round(v*10)/10,r2=v=>Math.round((v||0)*100)/100;
