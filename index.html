@@ -2,10 +2,10 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>מתן והכומתות</title>
-<meta name="claude:search" content="משחק פיקסלים בעברית לטלפון ולמחשב, בסגנון The Binding of Isaac. מתן, ישראל, ערן, פאנטיה, פרנפס או אייל, לבד או עד ארבעה שחקנים אונליין, עוברים מחדר לחדר, יורקים על דיסקיות, חוגרים ודוח 1, נוהגים בווסאח, שולחים תרנגולים, מפזרים זיתים או שמים משקפיים, ואוספים כומתות צבאיות: ככל שהכומתה נדירה יותר היא שווה יותר נקודות. A Hebrew pixel-art roguelite room shooter with touch joysticks, a special move for every character, boss fights and a beret collection album.">
+<title>משחק הכומתות</title>
+<meta name="claude:search" content="משחק פיקסלים בעברית לטלפון ולמחשב, בסגנון The Binding of Isaac. מתן, ישראל, ערן, פאנטיה, פרנפס, אייל או בר, לבד או עד ארבעה שחקנים אונליין, עוברים מחדר לחדר, יורקים על דיסקיות, חוגרים ודוח 1, נוהגים בווסאח, שולחים תרנגולים, מפזרים זיתים, שמים שירים או משקפיים, קונים שדרוגים, ואוספים כומתות צבאיות: ככל שהכומתה נדירה יותר היא שווה יותר נקודות. A Hebrew pixel-art roguelite room shooter with touch joysticks, a special move for every character, boss fights and a beret collection album.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta property="og:title" content="מתן והכומתות">
+<meta property="og:title" content="משחק הכומתות">
 <meta property="og:description" content="משחק איסוף הכומתות של קורס איסוף 2026. יורקים, מפעילים מתקפות מיוחדות ואוספים כומתות">
 <meta property="og:url" content="https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.3/">
 <meta property="og:image" content="https://gamemode4777.github.io/matan-veakumtot-Alpha-v0.3/cover.png">
@@ -124,6 +124,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-height:520px) and (min-aspect-ratio:1/1){#hero{height:100%;min-height:300px}#hero h1{inset-inline:4% auto;top:18%;width:min(34%,300px);font-size:clamp(48px,8.4vw,76px)}#hero h1 br{display:inline}#hero .acts{inset-inline:auto;left:4%;bottom:auto;top:30%;flex-direction:column}#hero .go{font-size:27px;padding:12px 22px 15px}}
 .go{padding:12px 38px 15px;border-radius:8px;background:var(--red);color:#fff;font-weight:800;font-size:32px;line-height:1;box-shadow:inset 0 -6px #84141f,0 5px 0 #2b1d14;white-space:nowrap}
 .go:active{translate:0 4px;box-shadow:inset 0 -3px #84141f,0 1px 0 #2b1d14}
+.ver{position:absolute;inset:auto 0 0;z-index:1;padding:3px 0 5px;background:#1f2614;color:var(--sand);font-size:16px;line-height:1;text-align:center;pointer-events:none}#menu .low{padding-bottom:58px}
 .low{flex:1 0 auto;width:100%;background:var(--olive-d);padding:22px 16px 34px}
 .low>*{max-width:760px;margin-inline:auto}
 .how{margin-block:0 22px;font-size:21px;color:#fff;max-width:36ch}
@@ -179,13 +180,15 @@ h2{margin:0 0 10px;font-weight:800;font-size:30px;line-height:1.05;color:#fff}
 </main>
 
 <section class="pan" id="menu">
-  <div id="hero"><canvas id="pos"></canvas><button id="bo" hidden><svg viewBox="0 0 11 11"><path d="M2 0h7v1h2v3h-1v1H8v1H7v2h2v3H2V8h2V6H3V5H1V4H0V1h2zM1 2v2h1V2zM9 2v2h1V2z"/></svg>שיאים</button><h1>מתן <br>והכומתות</h1><div class="acts"><button class="go" id="start">יאללה, מתחילים</button><button class="alt" id="co">עם חברים</button></div></div>
+  <div id="hero"><canvas id="pos"></canvas><button id="bo" hidden><svg viewBox="0 0 11 11"><path d="M2 0h7v1h2v3h-1v1H8v1H7v2h2v3H2V8h2V6H3V5H1V4H0V1h2zM1 2v2h1V2zM9 2v2h1V2z"/></svg>שיאים</button><h1>משחק <br>הכומתות</h1><div class="acts"><button class="go" id="start">יאללה, מתחילים</button><button class="alt" id="co">עם חברים</button></div></div>
   <div class="low">
     <h2>מי משחק?</h2><div class="chs"></div><div class="rls"></div>
     <p class="how">אגודל שמאל הולך, אגודל ימין יורק. כל יריקה שפוגעת ממלאת את המד, וכשהוא מלא לוחצים עליו: לכל דמות יש מתקפה מיוחדת משלה. מנקים את החדר, אוספים כומתות ויוצאים בדלת. בסוף כל חדר עולה מהרצפה עמדה שבה אפשר לבחור איזו מהכומתות של הסיבוב ללבוש. דלת אדומה קשה יותר, אבל הכומתות בה נדירות יותר. האויבים מפילים גם כסף, ומדי פעם נפתחות הנשקייה והחופליה, ושם קונים איתו שדרוגים לכל הסיבוב.</p>
     <h2 id="ah"></h2><div class="alb" id="alb"></div>
   </div>
 </section>
+
+<div class="ver" id="ver"></div>
 
 <section class="pan" id="coop" hidden>
   <h2>משחק עם חברים</h2>
@@ -220,7 +223,7 @@ h2{margin:0 0 10px;font-weight:800;font-size:30px;line-height:1.05;color:#fff}
   <div class="low"><h2 id="oh"></h2><div class="alb" id="oalb"></div></div>
 </section>
 
-<section class="pan" id="pause" hidden><h2 id="ph">הפסקת קפה</h2><button class="go" id="res">ממשיכים</button><button class="alt" id="quit">חזרה למסך הראשי</button></section>
+<section class="pan" id="pause" hidden><h2 id="ph">הפסקת קפה</h2><button class="go" id="res">ממשיכים</button><button class="alt" id="quit">חזרה למסך הראשי</button><div class="ver"></div></section>
 
 <script>
 const $=i=>document.getElementById(i),T=16,rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),
@@ -1045,6 +1048,8 @@ function frame(ts){requestAnimationFrame(frame);const dt=Math.min(.034,(ts-last)
   update(dt);if(mode==='play'&&G)draw()}
 
 /* ---------- poster ---------- */
+/* the version people see at the bottom of the title and pause screens; raise it with every release */
+const VERSION='0.4';for(const e of document.querySelectorAll('.ver'))e.textContent='גרסה '+VERSION;
 const pc=$('pos'),pg=pc.getContext('2d');let pt=-9,ps='';
 function poster(t){const e=$('hero'),w=Math.ceil(e.clientWidth/3),h=Math.ceil(e.clientHeight/3),k=w+'x'+h;if(k===ps&&(calm||t-pt<.08))return;pt=t;
   if(k!==ps){pc.width=w;pc.height=h;ps=k}
@@ -1058,14 +1063,16 @@ function poster(t){const e=$('hero'),w=Math.ceil(e.clientWidth/3),h=Math.ceil(e.
   tent(Math.round(w*.13),hz+8);tent(Math.round(w*.88),hz+5);
   dune('#d9985a','#eeb873',hz+9,5,33,3.2);dune('#e8b06b','#f6cb8a',hz+30,5,41,5);
   const cyc=Math.floor(t/1.3)%OPEN.length,base=Math.round(h*.8);
-  const low=innerHeight<=520&&innerWidth>innerHeight,hb=low?0:Math.ceil((e.querySelector('h1').getBoundingClientRect().bottom-e.getBoundingClientRect().top)/3),z=clamp(Math.floor((base-hb)/28),2,w>300?4:3),bob=Math.sin(t*3)>0?0:1;
+  const low=innerHeight<=520&&innerWidth>innerHeight,hb=low?0:Math.ceil((e.querySelector('h1').getBoundingClientRect().bottom-e.getBoundingClientRect().top)/3),z=low||w<330?2:clamp(Math.floor((base-hb)/28),2,4),bob=Math.sin(t*3)>0?0:1;
   OPEN.forEach((b,i)=>{const n=OPEN.length,a=Math.PI*(1.12+.76*i/(n-1)),rx=Math.min(w*.43,150),ry=clamp(base-52-hb,8,74),y=base-40+Math.sin(a)*ry+(calm?0:Math.sin(t*2+i)*2);if(low){spr(g,b.i,w*(i+.5)/n,h-5-(i%2)*9);return}spr(g,b.i,sx+Math.cos(a)*rx,y+(i%2?11:0))});
-  g.fillStyle='#a8713f';g.fillRect(sx-8*z,base-3,16*z,5);g.fillRect(sx-6*z,base-4,12*z,8);
-  const m=CHARS[ch].m.down0,b=OPEN[cyc].s;g.imageSmoothingEnabled=false;g.drawImage(m,sx-m.width*z/2,base-m.height*z+bob,m.width*z,m.height*z);g.drawImage(b,sx-b.width*z/2+z,base-(m.height-6+b.height)*z+bob,b.width*z,b.height*z)}
+  g.imageSmoothingEnabled=false;const one=!low&&w>=330,y2=one?Math.max(2,z-1):2,floor=(x,y,z)=>{g.fillStyle='#a8713f';g.fillRect(x-8*z,y-3,16*z,5);g.fillRect(x-6*z,y-4,12*z,8)},
+    SPOT=low?[[-19,-22],[19,-22],[-38,1],[38,1],[66,1],[94,1]]:one?[[-52,-3],[52,-3],[-100,-7],[100,-7],[-148,-3],[148,-3]]:[[-20,-24],[20,-24],[18-w/2,-20],[w/2-18,-20],[-w*.28,1],[w*.28,1]];
+  CHARS.filter((c,i)=>i!==ch).map((c,i)=>[c.m.down0,...SPOT[i%SPOT.length],i]).sort((a,b)=>a[2]-b[2]).forEach(([m,x,y,i])=>{const k=calm?0:Math.sin(t*2.6+i*1.7)>0?0:1;x=Math.round(sx+x);y=Math.round(base+y);floor(x,y,y2);g.drawImage(m,x-m.width*y2/2,y-m.height*y2+k,m.width*y2,m.height*y2)});
+  floor(sx,base+5,z);const m=CHARS[ch].m.down0,b=OPEN[cyc].s;g.drawImage(m,sx-m.width*z/2,base+5-m.height*z+bob,m.width*z,m.height*z);g.drawImage(b,sx-b.width*z/2+z,base+5-(m.height-6+b.height)*z+bob,b.width*z,b.height*z)}
 
 /* ---------- screens ---------- */
 function album(el,h,got,note){const n=BERETS.filter(b=>got[b.id]).length;h.textContent=note+' '+n+' מתוך '+BERETS.length;el.innerHTML=BERETS.map(b=>b.secret&&!store.got[b.id]?`<div class="q"><img src="${QM}" alt="">?<b>? נק׳</b></div>`:`<div class="${got[b.id]?'':'no'}"><img src="${b.u}" alt="">${b.name}<b>${b.pts} נק׳</b></div>`).join('')}
-function show(m){mode=m;$('pk').hidden=$('bp').hidden=$('shop').hidden=true;if(m==='menu'||m==='play')REJ=null;$('coop').hidden=m!=='coop';$('who').hidden=m!=='who';$('board').hidden=m!=='board';if(m==='menu'||m==='over')$('intro').hidden=true;freeSticks();$('menu').hidden=m!=='menu';$('game').hidden=m!=='play'&&m!=='pause';$('over').hidden=m!=='over';$('pause').hidden=m!=='pause';if(m==='menu')album($('alb'),$('ah'),store.got,'האוסף שלך:');if(m==='play'&&bg)fit()}
+function show(m){mode=m;$('ver').hidden=m!=='menu';$('pk').hidden=$('bp').hidden=$('shop').hidden=true;if(m==='menu'||m==='play')REJ=null;$('coop').hidden=m!=='coop';$('who').hidden=m!=='who';$('board').hidden=m!=='board';if(m==='menu'||m==='over')$('intro').hidden=true;freeSticks();$('menu').hidden=m!=='menu';$('game').hidden=m!=='play'&&m!=='pause';$('over').hidden=m!=='over';$('pause').hidden=m!=='pause';if(m==='menu')album($('alb'),$('ah'),store.got,'האוסף שלך:');if(m==='play'&&bg)fit()}
 const RANKS=[[0,'טירון'],[150,'חייל מן המניין'],[500,'סמל כומתות'],[1200,'אספן ותיק'],[2500,'מפקד המחסן'],[5000,'אלוף הכומתות'],[9000,'רמטכ״ל הכומתות']];
 let fin=null;
 function end(why){if(NET?.on&&NET.host){post({t:'over',run:NET.run,q:NET.q,sc:G.score});NET.q=[]}show('over');const r=RANKS.filter(a=>G.score>=a[0]).pop()[1];fin={score:G.score,n:G.n,r};rankRun(G.score,G.n);jingle0([392,330,262,196],.06);
@@ -1084,7 +1091,7 @@ for(const el of document.querySelectorAll('.rls'))el.innerHTML=Object.values(ROL
 for(const el of document.querySelectorAll('.chs')){el.innerHTML=CHARS.map((c,i)=>`<button data-i="${i}"><img src="${c.m.down0.toDataURL()}" alt=""><span><b>${c.name}</b>${c.about}</span>${[c.role,c.also].filter(Boolean).map((k,j)=>`<img class="rl${j?' r2':''}" src="${ROLES[k].u}" alt="${ROLES[k].name}">`).join('')}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)setCh(+b.dataset.i)}}
 function setCh(i){ch=store.ch=i;save();ps='';for(const b of document.querySelectorAll('.chs button'))b.setAttribute('aria-pressed',+b.dataset.i===i);if(NET?.host&&!NET.on)lobby();else if(NET?.lob&&!NET.on)post(hiMsg(NET))}
 $('snd').onclick=()=>{store.mute=!store.mute;save();$('snd').classList.toggle('off',store.mute)};$('snd').classList.toggle('off',store.mute);
-$('copy').onclick=()=>{const t=`עשיתי ${fin.score.toLocaleString('he-IL')} נקודות במשחק "מתן והכומתות" והגעתי לחדר ${fin.n}. הדרגה שלי: ${fin.r}. נראה אתכם!`;
+$('copy').onclick=()=>{const t=`עשיתי ${fin.score.toLocaleString('he-IL')} נקודות ב"משחק הכומתות" והגעתי לחדר ${fin.n}. הדרגה שלי: ${fin.r}. נראה אתכם!`;
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('copy').textContent='הועתק, אפשר להדביק',()=>$('copy').textContent='ההעתקה נחסמה בדפדפן')};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')setPause(true)});
 addEventListener('resize',()=>{if(G)fit()});
@@ -1273,8 +1280,8 @@ function guest(dt){const p=G.p,k=1-Math.exp(-dt*16),glide=o=>{o.x+=(o.tx-o.x)*k;
   if(G.bm&&(G.bm.t+=dt/.45)>=1)G.bm=null;decay(dt)}
 $('co').onclick=()=>{audio();openCoop()};$('cb').onclick=()=>{netClose();show('menu')};$('mk').onclick=()=>{audio();hostRoom()};$('cg').onclick=()=>{audio();hostStart()};
 $('jf').onsubmit=e=>{e.preventDefault();audio();const c=$('code').value.replace(/\D/g,'');if(c.length!==5){stat('הקוד הוא חמש ספרות');return}$('code').blur();joinRoom(c)};
-$('inv').onclick=async()=>{const url=(location.protocol==='file:'||location.host==='gamemode4777.github.io'?HOME:location.origin+location.pathname)+'?join='+NET?.code,t='בואו לשחק איתי במתן והכומתות:';
-  try{if(navigator.share)await navigator.share({title:'מתן והכומתות',text:t,url});else{await navigator.clipboard.writeText(t+' '+url);stat('הקישור הועתק, שולחים אותו לחברים')}}catch(e){if(e.name!=='AbortError')stat('ההעתקה נחסמה. שולחים לחברים את הקוד '+NET?.code)}};
+$('inv').onclick=async()=>{const url=(location.protocol==='file:'||location.host==='gamemode4777.github.io'?HOME:location.origin+location.pathname)+'?join='+NET?.code,t='בואו לשחק איתי במשחק הכומתות:';
+  try{if(navigator.share)await navigator.share({title:'משחק הכומתות',text:t,url});else{await navigator.clipboard.writeText(t+' '+url);stat('הקישור הועתק, שולחים אותו לחברים')}}catch(e){if(e.name!=='AbortError')stat('ההעתקה נחסמה. שולחים לחברים את הקוד '+NET?.code)}};
 /* phones cut the connection of a page in the background: sign in again when the player comes back */
 let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}const n=NET,P=n?.peer;if(!n||Date.now()-hidAt<2500)return;for(const l of n.links)l.kick();if(!P||n.on&&!n.host||P.destroyed)return;try{if(!P.disconnected)P.disconnect();P.reconnect()}catch(e){}});
 addEventListener('pagehide',()=>post({t:'bye'},true));
