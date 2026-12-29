@@ -534,10 +534,10 @@ const tell=(...a)=>{if(NET&&NET.on&&NET.host&&G)NET.q.push(a)},
 const cv=$('cv'),cx=cv.getContext('2d');let cols=19,rows=15,W=304,H=240,bg=null;
 /* a new room is long the way the screen is long, so it fills it; with friends it is the same for everybody. The camera follows the player, so a room goes on as it is when the phone turns. Boss rooms are larger and seen from further away */
 function chooseSize(n){const b=n%5===0,g=$('game'),w=g.clientWidth||innerWidth,h=g.clientHeight||innerHeight;[cols,rows]=NET?.on?b?[23,19]:[19,15]:w>h?b?[27,17]:[23,13]:b?[19,23]:[15,19];edge();
-  if(GAP&&!NET?.on){rows=b?15:11;const z=whole(h,rows*T);if(z)cols=clamp(2*Math.floor((w/z/T-1.5)/2)+1,17,b?31:27)}
+  if(GAP&&!NET?.on){rows=b?17:13;if(!whole(h,rows*T))rows-=2;const z=whole(h,rows*T);if(z)cols=clamp(2*Math.floor((w/z/T-1)/2)+1,17,b?35:29)}
   W=cols*T;H=rows*T;view()}
 /* the largest zoom that shows a room of this height in one piece, or 0 if that would be too small to play */
-const dots=()=>{const d=devicePixelRatio||1;return d<2&&Math.min(innerWidth,innerHeight)<560?2:d},whole=(h,H)=>{const q=dots(),z=Math.floor(h/(H+6)*q)/q;return z>=1.25?z:0};
+const dots=()=>{const d=devicePixelRatio||1;return d<2&&Math.min(innerWidth,innerHeight)<560?2:d},whole=(h,H)=>{const q=dots(),z=Math.floor(h/(H+6)*q)/q;return z>=1.2?z:0};
 /* the canvas covers the whole screen. VW x VH: how much of the world fits in it, ZM: css pixels for one pixel of the game (whole pixels of the screen),
    UI: how much the buttons cover at the top, at the bottom and at the sides; the camera can go that much past the room, so nothing hides under them */
 let VW=304,VH=240,ZM=2,UI={t:0,b:0,s:0},seen='';const OUT=260;
@@ -1265,10 +1265,12 @@ function poster(t){const e=$('hero'),w=Math.ceil(e.clientWidth/3),h=Math.ceil(e.
 function album(el,h,got,note){const n=BERETS.filter(b=>got[b.id]).length;h.textContent=note+' '+n+' מתוך '+BERETS.length;el.innerHTML=BERETS.map(b=>b.secret&&!store.got[b.id]?`<div class="q"><img src="${QM}" alt="">?<b>? נק׳</b></div>`:`<div data-b="${b.id}" class="${got[b.id]?'':'no'}"><img src="${b.u}" alt="">${b.name}<b>${b.pts} נק׳</b></div>`).join('')}
 /* some apps keep a phone page away from the sides of the screen. GAP is on while they do: then a screen has one flat colour that goes on past the page, and nothing in it touches the sides */
 let GAP=false;const TOUCH=matchMedia('(pointer:coarse)').matches;
-function edge(){const w=innerWidth,h=innerHeight,W0=Math.max(screen.width,screen.height);GAP=TOUCH&&w>h&&W0-w>8&&W0-w<260;const run=(mode==='play'||mode==='pause')&&G?.n,t=run&&theme(G.n),c=run?GAP?dim(t.bd,.42):t.bd:mode==='menu'?GAP?'#cc5238':'#c2473f':'#364221',B=document.body;
+function edge(){const w=innerWidth,h=innerHeight,W0=Math.max(screen.width,screen.height);GAP=TOUCH&&w>h&&W0-w>8&&W0-w<260;const run=(mode==='play'||mode==='pause')&&G?.n,t=run&&theme(G.n),c=run?GAP?wallc(t):t.bd:mode==='menu'?GAP?'#cc5238':'#c2473f':'#364221',B=document.body;
   B.style.background=c;B.style.setProperty('--pg',c);B.classList.toggle('flat',GAP);document.querySelector('meta[name=theme-color]').content=c}
+/* the colour that the wall has from far away */
+const wallc=t=>'#'+[1,3,5].map(i=>{const v=c=>parseInt(c.slice(i,i+2),16);return Math.round((v(t.b)*.58+v(t.bl)*.17+v(t.bd)*.25)*.72).toString(16).padStart(2,'0')}).join('');
 const dim=(c,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
-function around(){if(!GAP)return;cx.fillStyle=getComputedStyle(document.body).getPropertyValue('--pg');const x=-camx,y=-camy;cx.fillRect(0,0,VW,y);cx.fillRect(0,y+H,VW,VH);cx.fillRect(0,0,x,VH);cx.fillRect(x+W,0,VW,VH)}
+function around(){if(!GAP)return;const x=-camx,y=-camy;cx.fillStyle='#0002';cx.fillRect(x,y,W,T);cx.fillRect(x,y+H-T,W,T);cx.fillRect(x,y+T,T,H-2*T);cx.fillRect(x+W-T,y+T,T,H-2*T);cx.fillStyle=wallc(theme(G.n));cx.fillRect(0,0,VW,y);cx.fillRect(0,y+H,VW,VH);cx.fillRect(0,0,x,VH);cx.fillRect(x+W,0,VW,VH)}
 /* asking again for the whole screen after a turn: some phones forget it */
 let askT=[];function ask(){askT.forEach(clearTimeout);const m=document.querySelector('meta[name=viewport]'),full='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover';askT=[350,1100].map(t=>setTimeout(()=>{edge();if(!GAP)return;m.content=full.replace('cover','auto');requestAnimationFrame(()=>requestAnimationFrame(()=>{m.content=full}));setTimeout(edge,250)},t))}
 for(const n of['resize','orientationchange'])addEventListener(n,()=>{edge();if(TOUCH&&n==='orientationchange')ask()});if(TOUCH&&innerWidth>innerHeight)ask();
