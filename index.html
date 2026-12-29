@@ -443,17 +443,17 @@ const DP={c:'#e8edf0',m:'#aab4bb',L:'#dfe6ea',d:'#77838b',t:'#6a757d',k:'#15100d
   {id:'rate',name:'שוקו בשקית: יורק מהר יותר',s:make(['.bbbbbb.','bwwwwwwb','.wccccw.','.wcwwcw.','.wccccw.','bwwwwwwb','.bbbbbb.'],{b:'#3f8fd0',w:'#f4f4ee',c:'#6b3a1e'})},
   {id:'dmg',name:'קופסת לוף: יריקה חזקה יותר',s:make(['.gggggg.','gGGGGGGg','rrrrrrrr','rwwwwwwr','rwrrrrwr','rrrrrrrr','gGGGGGGg','.gggggg.'],{g:'#8b9299',G:'#c9d0d6',r:'#c5402f',w:'#ffe3c0'})},
   {id:'speed',name:'גרביים יבשות: הולך מהר יותר',s:make(['.ggg.ggg','.www.www','.ggg.ggg','.ggg.ggg','gggggggg','gggg.ggg','ggg..gg.'],{g:'#c9cfb8',w:'#5f7a35'})}];
-/* help for d seconds. sp: directions of every spit, m: how many times stronger, r: how much bigger, sh: nothing can hurt.
+/* help for d seconds. sp: directions of every spit, m: how many times stronger each spit is (several spits are weaker, so that together they add about 50-65%), r: how much bigger, sh: nothing can hurt.
    0-2 are the big ones (Franpas' crates, most of Eyal's olives), 3-5 the small ones (a few olives), 6 is the steak (all the olives) */
 const BUFFS=(()=>{const three=make(['...cc...','..cwcc..','..cccc..','...cc...','.cc..cc.','cwccwccc','cccccccc','.cc..cc.'],{c:'#59c8e8',w:'#ffffff'}),two=make(['.c....c.','ccc..ccc','cwcc.cwc','cccc.ccc','.cc...c.'],{c:'#59c8e8',w:'#ffffff'}),
   big=make(['...cc...','..cccc..','.cwcccc.','.wwcccc.','cwcccccc','cccccccc','.cccccc.','..cccc..'],{c:'#4fc46a',w:'#e6ffe9'}),sh=make(['yyyyyyyy','ybbwwbby','ybbwwbby','ywwwwwwy','ybbwwbby','.ybwwby.','..ybby..','...yy...'],{y:'#ffd45e',b:'#3f73c8',w:'#ffffff'});return[
-  {name:'יריקה משולשת ל־12 שניות!',d:12,c:'#59d8ff',s:three,sp:[0,-.26,.26]},
+  {name:'יריקה משולשת ל־12 שניות!',d:12,c:'#59d8ff',s:three,sp:[0,-.26,.26],m:.55},
   {name:'יריקה ענקית ל־12 שניות!',d:12,c:'#7dff8a',s:big,m:3,r:2.5},
   {name:'מגן ל־8 שניות!',d:8,c:'#ffd45e',s:sh,sh:1},
-  {name:'יריקה כפולה ל־6 שניות',d:6,c:'#59d8ff',s:two,sp:[-.09,.09]},
+  {name:'יריקה כפולה ל־6 שניות',d:6,c:'#59d8ff',s:two,sp:[-.09,.09],m:.75},
   {name:'יריקה חזקה ל־6 שניות',d:6,c:'#7dff8a',s:big,m:1.7,r:1.2},
   {name:'מגן ל־4 שניות',d:4,c:'#ffd45e',s:sh,sh:1},
-  {name:'סטייק! כל הלבבות, ויריקה ענקית ומשולשת ל־15 שניות!',d:15,c:'#ff7a4a',s:STEAK,sp:[0,-.26,.26],m:3,r:2.5}]})(),rank=k=>k>5?3:k<3?2:1;
+  {name:'סטייק! כל הלבבות, ויריקה ענקית ומשולשת ל־15 שניות!',d:15,c:'#ff7a4a',s:STEAK,sp:[0,-.26,.26],m:1.5,r:2.5}]})(),rank=k=>k>5?3:k<3?2:1;
 /* ---------- money and the two shops that open after every boss ----------
    Every coin gives COINV to every player, and each player buys for himself; what is bought stays until the run ends.
    price grows by step with every level, max levels each. at: 0 armory (weapon), 1 infirmary (body) */
@@ -1021,7 +1021,7 @@ function update(dt){
   const hos=foes().length>0; /* spit passes through enemies who switched sides, unless only they are left */
   for(const s of G.sh)if(s.hm){const e=lock(s.x,s.y,s.hs);if(e){const v=Math.hypot(s.vx,s.vy),a=Math.atan2(s.vy,s.vx),w=Math.atan2(e.y-s.y,e.x-s.x)-a,k=clamp(Math.atan2(Math.sin(w),Math.cos(w)),-SEE.turn*dt,SEE.turn*dt);s.vx=Math.cos(a+k)*v;s.vy=Math.sin(a+k)*v}}
   for(const s of G.sh){s.x+=s.vx*dt;s.y+=s.vy*dt;s.t-=dt;if(Math.random()<.45)G.fx.push({x:s.x-1,y:s.y-1,vx:s.vx*.1,vy:s.vy*.1-(SHOTS[s.c]?.up?8:0),t:s.c?.3:.16,c:s.c?pick(SHOTS[s.c].trail):'#ffffff'});if(solid(s.x,s.y+4))s.t=0;
-    if(s.t>0)for(const b of G.bx)if(landed(b)&&Math.hypot(b.x-s.x,b.y-3-s.y)<s.r+7){s.t=0;hitBox(b,s.d||(1+s.dm*.32)*(s.m||1)*(s.w||1));break}
+    if(s.t>0)for(const b of G.bx)if(landed(b)&&Math.hypot(b.x-s.x,b.y-3-s.y)<s.r+7){s.t=0;hitBox(b,s.d||Math.max(1,(1+s.dm*.32)*(s.m||1)*(s.w||1)));break}
     if(s.t>0)for(const e of G.en)if(e.born<=0&&!(hos&&e.al>0)&&Math.hypot(e.x-s.x,e.y-s.y-2)<e.r+s.r+1.5&&!s.hs?.has(e)){if(e.k==='ptor'&&e.sh>0){s.t=0;puff(s.x,s.y,['#ffcf4a','#fff'],4,60);snd(1500,.04,'square',.02,1100);break}const one=!s.hs;let sw=s.w||1;if(s.pi>0){s.pi--;(s.hs=s.hs||new Set()).add(e);s.w=sw*.6}else s.t=0;e.hp-=s.d||(1+s.dm*.32)*(s.m||1)*sw;if(one&&!s.d&&!s.nc&&!(e.sh>0||e.up>0)&&G.ps[s.o]&&!(G.ps[s.o].fast>0))G.ps[s.o].ult=Math.min(1,G.ps[s.o].ult+.045/(s.sl||1)*(CHARS[G.ps[s.o].ch].id==='pantia'?SCARE.fill:1)*(1+.07*lvl(G.ps[s.o],'charge'))*Math.pow(.94,G.up.rate+lvl(G.ps[s.o],'rate')));e.hit=.1;if(e.k!=='boss'&&!(e.sl>0)){const l=Math.hypot(s.vx,s.vy)||1;move(e,s.vx/l*4,s.vy/l*4,4.5,e.k==='disk')}snd(170,.06,'square',.04,90);break}
     if(s.t<=0)puff(s.x,s.y,s.c?SHOTS[s.c].burst:['#cfeef5','#9ad3e2','#ffffff'],5,45)}
   G.sh=G.sh.filter(s=>s.t>0);
