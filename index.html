@@ -369,13 +369,16 @@ const ROLES={
   tech:{name:'טכני',u:make(['.....bb..','....bb...','....bb..b','....bbbbb','...bBbbb.','..bBb....','.bBb.....','bBb......','bb.......'],{b:'#8fb6d6',B:'#eaf6ff'}).toDataURL()}};
 /* what flies instead of spit (shot in CHARS). They look different and hit exactly the same; nothing here heals.
    w: name on the button, burst: colours when it hits, trail: behind it, turn: spin | disc | aim | none, v: the verb if it is not thrown, i: another picture for the button, up: the trail rises like smoke, b: colours of the button */
-const STAP=make(['.yyyyyyyy..','yyYYYYYYyyw','yy.....kyyw','kk....k.yyw','.kkkkk..kkw'],{y:'#f2a92c',Y:'#ffd27a',k:'#3a3f44',w:'#dfe6ea'}),SHOTS={
+/* the staple gun: chrome, with a long lever on top and a yellow grip. STAP is in Bar's hand, STAPB on his button */
+const STC={s:'#c3ccd2',S:'#93a0a9',l:'#f4f8fa',d:'#5d6972',y:'#ffb21c',Y:'#d98a0c'},
+ STAP=make(['ll.........','.lsss......','...Ssss.ss.','.....SsslsS','..sslllllsS','.ssyyyyyssS','ssy....yssS','SSyYYYYYSSd'],STC),
+ STAPB=make(['lll...........','.llss.........','...lsss.......','.....Ssss..ss.','.......SssslsS','....d..ddlslsS','..sslllllllssS','.dssyyyyyyslsS','.ssy......yssS','ssSy......yssS','sSSyYYYYYYYsdS','SSSSSdSSSdSSSd'],STC),SHOTS={
   butt:{w:'בדלים',s:make(['oOowwwwr','OoowWwgr'],{o:'#e0913c',O:'#b96a22',w:'#f6f1e4',W:'#d9d0bc',g:'#8b8680',r:'#ff4a1f'}),glow:'#ff7a2a',trail:['#c9c5be','#8f8b85','#ff8a3c'],up:1,burst:['#ff7a2a','#ffd08a','#8f8b85','#5a5651'],turn:'spin',b:['#c9772e','#8f4f18'],snd:[1500,500,420,260]},
   egg:{w:'ביצים',s:make(['..ww..','.wWww.','wWwwww','wwwwww','wwwwwd','.wwdd.'],{w:'#fff3e0',W:'#ffffff',d:'#dcb98f'}),glow:'#ffe9a8',trail:['#fff3e0','#ffffff'],burst:['#ffc62e','#ffc62e','#ffe07a','#ffffff','#f3e2c8'],turn:'spin',b:['#d99a2b','#9a6a14'],snd:[700,980,300,420]},
   heart:{w:'לבבות',s:make(['.pp.pp.','pWpppPp','pWppppP','.ppppP.','..ppP..','...P...'],{p:'#ff7fc0',P:'#e0489a',W:'#ffe3f2'}),glow:'#ff8fcb',trail:['#ffb6dd','#ff7fc0'],up:1,burst:['#ff7fc0','#ffb6dd','#ffffff','#e0489a'],turn:'none',b:['#e0559f','#9c2f6a'],snd:[880,1320,660,880]},
   falafel:{w:'פלאפלים',s:make(['.bbbb.','bBbgbb','bBbbbb','bgbbgd','bbbbdd','.bddd.'],{b:'#a5672c',B:'#d39a55',g:'#6f9a35',d:'#6e3f17'}),glow:'#e0a050',trail:['#d39a55','#8a5524'],burst:['#a5672c','#d39a55','#6f9a35','#8fbf4a','#6e3f17'],turn:'spin',b:['#a5672c','#6e3f17'],snd:[260,150,390,240]},
   injera:{w:'אינג׳רות',s:make(['...iiiii...','.iiIioiiIi.','iIioiiIiioi','iioiIiioiIi','iIiiioiIiid','.iioIiiiod.','...ddddd...'],{i:'#d8b48c',I:'#f0d9b8',o:'#a97f58',d:'#a97f58'}),glow:'#f0d9b8',trail:['#f0d9b8','#d8b48c'],burst:['#d8b48c','#f0d9b8','#a97f58'],turn:'disc',b:['#b08355','#7a5632'],snd:[360,620,240,330]},
-  pin:{w:'סיכות',v:'ירו',s:make(['wwwww','W....','W....','WWWWW'],{w:'#ffffff',W:'#b9c6cf'}),i:STAP,glow:'#cfe4f2',trail:['#dfe9ef','#9fb0bb'],burst:['#ffffff','#b9c6cf','#ffd45e'],turn:'aim',b:['#7d95a3','#4d606c'],snd:[2400,600,190,80]}},
+  pin:{w:'סיכות',v:'ירו',s:make(['wwwww','W....','W....','WWWWW'],{w:'#ffffff',W:'#b9c6cf'}),i:STAPB,glow:'#cfe4f2',trail:['#dfe9ef','#9fb0bb'],burst:['#ffffff','#b9c6cf','#ffd45e'],turn:'aim',b:['#c2433a','#7d2320'],snd:[2400,600,190,80]}},
  SHOT=['',...Object.keys(SHOTS)];
 /* playable characters: name, sprites, kind (role), and the special move (ult) */
 const CHARS=[
@@ -469,6 +472,8 @@ for(const[i,a,b,w,pts]of[[0,'#6bff7d','#1fc25a',2,[[20,20],[19,21],[18,22],[17,2
 /* the sergeant's green Bakum beret, folded under his shoulder strap */
 {const F=['...kkkkkk....','.kkllGgcckk..','klllcGgccckk.','kllccGgcccddk','kcpccyycccddk','.kbbbGgbbbbk.','..kkkkkkkkk..'],C={k:'#1b1712',l:'#a9bb84',c:'#7f9356',d:'#58673a',a:'#3d4a26',b:'#15130f',p:'#ffd45e',G:'#61803a',g:'#425a26',y:'#ffd45e'};
   for(const c of BOSSES[1].s){const g=c.getContext('2d');F.forEach((q,y)=>[...q].forEach((k,x)=>{if(k!=='.'){g.fillStyle=C[k];g.fillRect(1+x,24+y,1,1)}}))}}
+/* the commander: two white stripes on each sleeve */
+for(const c of BOSSES[0].s){const g=c.getContext('2d');for(const[x,k]of[[3,'#ffffff'],[23,'#e3e8df']])for(const y of[23,25]){g.fillStyle=k;g.fillRect(x,y,3,1)}}
 const WH=new Map([...DISK,...HOGER,...DOH,...BOSSES.flatMap(b=>b.s)].map(s=>[s,white(s)]));
 
 const TI=new Map();
@@ -1018,7 +1023,7 @@ function drawPlayer(p,now){const x=Math.round(p.x),y=Math.round(p.y),M=p.gl>0&&C
     for(let i=0;i<(p.mb>2?3:2);i++){const t=calm?.4+i*.2:(j*.9+i/3)%1;spr(cx,i?NOTE[(Math.floor(j)+i)%4]:C,x+(i-1)*11+Math.round(Math.sin(j*5+i*2)*2),y-14-t*16)}
     const Y=y+(p.gl>0||p.fast>0?15:10)+(p.bf?5:0);cx.fillStyle='#1b1712';cx.fillRect(x-10,Y,20,4);cx.fillStyle='#ff8fcb';cx.fillRect(x-9,Y+1,Math.round(18*clamp(p.mu/SONG.t,0,1)),2)}
   if(p.bf&&BUFFS[p.bf.k]){const b=BUFFS[p.bf.k],Y=y+(p.fast>0||p.gl>0?15:10);glow(x,y-3,16,b.c,.3);cx.fillStyle='#1b1712';cx.fillRect(x-10,Y,20,4);cx.fillStyle=b.c;cx.fillRect(x-9,Y+1,Math.round(18*clamp(p.bf.t/b.d,0,1)),2)}
-  const gun=()=>{if(CHARS[p.ch].shot!=='pin')return;const k=p.face>.17?2:0,d=p.dir;cx.save();cx.translate(x+(d==='side'?p.fx*(9-k):d==='up'?6:-5),y+(d==='side'?2:d==='up'?-4+k:5-k));if(d==='side')cx.scale(p.fx<0?-1:1,1);else cx.rotate(d==='up'?-Math.PI/2:Math.PI/2);cx.drawImage(STAP,-(STAP.width>>1),-(STAP.height>>1));cx.restore()};
+  const gun=()=>{if(CHARS[p.ch].shot!=='pin')return;const k=p.face>.17?2:0,d=p.dir;cx.save();cx.translate(x+(d==='side'?p.fx*(12-k):d==='up'?6:-5),y+(d==='side'?3:d==='up'?-4+k:5-k));if(d==='side')cx.scale(p.fx<0?-1:1,1);else cx.rotate(d==='up'?-Math.PI/2:Math.PI/2);cx.drawImage(STAP,-(STAP.width>>1),-(STAP.height>>1));cx.restore()};
   if(p.dir==='up')gun();matan(cx,p.x,p.y+8,p.dir,p.fx,p.walk,p.wear,M);if(p.dir!=='up')gun();
   if(p.bf?.k===6&&p.bf.t>BUFFS[6].d-2.6)spr(cx,STEAK,x,y-M.down0.height+4-Math.min(1,(BUFFS[6].d-p.bf.t)*4)*8+Math.sin(now*6)*1.5);
   if(co){const t=y-4-M.down0.height;if(me){const b=Math.round(Math.sin(now*4));cx.fillStyle='#1b1712';for(let i=0;i<5;i++)cx.fillRect(x-5+i,t-3+b+i,11-i*2,2);cx.fillStyle=col;for(let i=0;i<4;i++)cx.fillRect(x-3+i,t-2+b+i,7-i*2,1)}else BLOOD(x-Math.floor(p.hp*2.5),t,p.hp)}}
