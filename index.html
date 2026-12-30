@@ -579,7 +579,7 @@ const COINV=5,COIN=make(['..yyyy..','.yYYYYo.','yYYkkYyo','yYYkkYyo','yYYkkYyo',
   {id:'heal',at:1,name:'ריפוי חירום',about:'ממלא עכשיו את כל הלבבות',price:45,step:0,max:0,s:CR},
   {id:'kit',at:1,name:'ערכת החייאה',about:'כשנגמרים הלבבות קמים לבד, פעם אחת',price:110,step:0,max:1,s:make(['..wwww..','.w....w.','rrrrrrrr','rrrwwrrr','rrwwwwrr','rrrwwrrr','rrrrrrrr'],{r:'#c5303a',w:'#ffffff'})},
   {id:'heart',at:1,name:'לב נוסף',about:'עוד לב, מלא, לכל הסיבוב',price:90,step:70,max:2,s:HEART},
-  {id:'speed',at:1,name:'כושר',about:'רצים מהר יותר',price:45,step:30,max:3,s:make(['...www..','..www...','.wwrw...','www.rr..','.ww.rrr.','.rrrrrrr','.wwwwwww'],{w:'#ffffff',r:'#3f8fd0'})},
+  {id:'speed',at:1,name:'גלחץ',about:'מרכך את הנעליים ומאפשר ריצה מהירה יותר',price:45,step:30,max:3,s:make(['.kkkk..y','.kWkk.yy','.kWkk..y','.kkkk...','.kWkkkk.','.kkkkWWk','.kkkkkkk','.nnn.nnn'],{k:'#4b525c',W:'#ffffff',n:'#8a5a34',y:'#ffd45e'})},
   {id:'skin',at:1,name:'עור עבה',about:'לפעמים פגיעה לא מורידה לב',price:75,step:50,max:3,s:BUFFS[2].s},
   {id:'charge',at:1,name:'אנרגיה',about:'המתקפה המיוחדת נטענת קצת יותר מהר',price:75,step:50,max:3,s:make(['..gggg..','.kkkkkk.','.kggggk.','.kggggk.','.kGGGGk.','.kGGGGk.','.kkkkkk.'],{k:'#dce6e9',g:'#3c4a4f',G:'#39c267'})}],
  GI=Object.fromEntries(GOODS.map((o,i)=>[o.id,i])),lvl=(p,k)=>p.sh[GI[k]]||0,cost=(p,i)=>GOODS[i].price+GOODS[i].step*(p.sh[i]||0),hearts=p=>G.max+lvl(p,'heart');
