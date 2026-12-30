@@ -463,7 +463,7 @@ const STC={s:'#c3ccd2',S:'#93a0a9',l:'#f4f8fa',d:'#5d6972',y:'#ffb21c',Y:'#d98a0
   butt:{w:'בדלים',s:make(['oOowwwwr','OoowWwgr'],{o:'#e0913c',O:'#b96a22',w:'#f6f1e4',W:'#d9d0bc',g:'#8b8680',r:'#ff4a1f'}),glow:'#ff7a2a',trail:['#c9c5be','#8f8b85','#ff8a3c'],up:1,burst:['#ff7a2a','#ffd08a','#8f8b85','#5a5651'],turn:'spin',b:['#c9772e','#8f4f18'],snd:[1500,500,420,260]},
   egg:{w:'ביצים',s:make(['..ww..','.wWww.','wWwwww','wwwwww','wwwwwd','.wwdd.'],{w:'#fff3e0',W:'#ffffff',d:'#dcb98f'}),glow:'#ffe9a8',trail:['#fff3e0','#ffffff'],burst:['#ffc62e','#ffc62e','#ffe07a','#ffffff','#f3e2c8'],turn:'spin',b:['#d99a2b','#9a6a14'],snd:[700,980,300,420]},
   heart:{w:'לבבות',s:make(['.pp.pp.','pWpppPp','pWppppP','.ppppP.','..ppP..','...P...'],{p:'#ff7fc0',P:'#e0489a',W:'#ffe3f2'}),glow:'#ff8fcb',trail:['#ffb6dd','#ff7fc0'],up:1,burst:['#ff7fc0','#ffb6dd','#ffffff','#e0489a'],turn:'none',b:['#e0559f','#9c2f6a'],snd:[880,1320,660,880]},
-  falafel:{w:'פלאפלים',s:make(['.bbbb.','bBbgbb','bBbbbb','bgbbgd','bbbbdd','.bddd.'],{b:'#a5672c',B:'#d39a55',g:'#6f9a35',d:'#6e3f17'}),glow:'#e0a050',trail:['#d39a55','#8a5524'],burst:['#a5672c','#d39a55','#6f9a35','#8fbf4a','#6e3f17'],turn:'spin',b:['#a5672c','#6e3f17'],snd:[260,150,390,240]},
+  stone:{w:'אבנים',s:make(['...lll..','.llLLgg.','lLLLgggg','lLggdggd','.ggggLgd','.gdggdd.','..dddd..'],{l:'#e6e4dc',L:'#c3c1b8',g:'#97958d',d:'#605e58'}),glow:'#b9b6ab',trail:['#c9c2b0','#97958d'],burst:['#e6e4dc','#c3c1b8','#97958d','#605e58','#c9b48a'],turn:'spin',b:['#85837b','#4b4943'],snd:[210,90,520,170]},
   injera:{w:'אינג׳רות',s:make(['...iiiii...','.iiIioiiIi.','iIioiiIiioi','iioiIiioiIi','iIiiioiIiid','.iioIiiiod.','...ddddd...'],{i:'#d8b48c',I:'#f0d9b8',o:'#a97f58',d:'#a97f58'}),glow:'#f0d9b8',trail:['#f0d9b8','#d8b48c'],burst:['#d8b48c','#f0d9b8','#a97f58'],turn:'disc',b:['#b08355','#7a5632'],snd:[360,620,240,330]},
   pin:{w:'סיכות',s:make(['wwwww','W....','W....','WWWWW'],{w:'#ffffff',W:'#b9c6cf'}),i:STAPB,glow:'#cfe4f2',trail:['#dfe9ef','#9fb0bb'],burst:['#ffffff','#b9c6cf','#ffd45e'],turn:'aim',b:['#c2433a','#7d2320'],snd:[2400,600,190,80]},
   burger:{w:'המבורגרים',s:make(['..bbbb..','.bBbwbb.','bBwbbbwb','gGgggGgg','pppppppp','ryyryyyr','bbbbbbbd','.bbbbdd.'],{b:'#e0953f',B:'#ffcf85',w:'#fff3d6',g:'#6fb83a',G:'#a5e06a',p:'#6b3719',y:'#ffc93c',r:'#e2382e',d:'#b56a22'}),glow:'#ffc36a',trail:['#ffcf85','#e0953f'],burst:['#e0953f','#ffcf85','#6fb83a','#e2382e','#ffc93c','#6b3719'],turn:'spin',b:['#d1762b','#8a4716'],snd:[330,190,300,170]},
@@ -483,7 +483,7 @@ const STC={s:'#c3ccd2',S:'#93a0a9',l:'#f4f8fa',d:'#5d6972',y:'#ffb21c',Y:'#d98a0
 /* playable characters. The picture on cards: face(c). name, sprites, kind (role), and the special move (ult) */
 const CHARS=[
   {id:'matan',role:'atk',name:'מתן',m:MT,m2:MG,ult:'משקפיים',ready:'המשקפיים מוכנים! לוחצים עליהם',about:'שם משקפיים, רואה טוב, וכל יריקה פוגעת',icon:GLASS.toDataURL()},
-  {id:'israel',shot:'falafel',role:'atk',name:'ישראל',m:IS,ult:'ווסאח',ready:'הלקסוס מוכנה! לוחצים על הרכב',about:'נוהג בלקסוס בווסאח ודורס את כולם',icon:CARF.toDataURL()},
+  {id:'israel',shot:'stone',role:'atk',name:'ישראל',m:IS,ult:'ווסאח',ready:'הלקסוס מוכנה! לוחצים על הרכב',about:'נוהג בלקסוס בווסאח ודורס את כולם',icon:CARF.toDataURL()},
   {id:'eran',shot:'egg',role:'atk',name:'ערן',m:ER,ult:'תרנגולים',ready:'התרנגולים מוכנים! לוחצים על התרנגול',about:'מתקפת תרנגולים על כל החדר',icon:ROOS[0].toDataURL()},
   {id:'pantia',shot:'injera',role:'tech',name:'פאנטיה',m:PN,ult:'מענה',ready:'יש לכם מענה! לוחצים על הבועה',about:'נותן לכולם מענים והם קופאים מפחד',icon:make(SHOUT,{w:'#ffffff',r:'#d8281f'}).toDataURL()},
   {id:'franpas',shot:'heart',role:'sup',name:'פרנפס',m:FP,ult:'ארגזים',ready:'הארגזים מוכנים! לוחצים על הארגז',about:'אוהב בארגזים',icon:LOVE.toDataURL()},
@@ -720,7 +720,7 @@ function enter(n,from,hard){
   const spot=()=>{for(let i=0;i<80;i++){const c=1+(rnd(cols-2)|0),r=1+(rnd(rows-2)|0),x=c*T+8,y=r*T+8;if(!G.ob.has(c+','+r)&&team.every(p=>Math.hypot(x-p.x,y-p.y)>62))return[x,y]}return[W/2,T*2]};
   if(G.vs);else if(isBoss){const Q=lineup(n),m=Q.b.length;Q.b.forEach((i,j)=>{const B=BOSSES[i],e=add('boss',W/2+(j-(m-1)/2)*Math.min(58,(W-70)/m),from==='up'?H-58:56,Math.round((Q.hp||Math.max(110,B.hp))*Q.k*[1,1.6,2.2,2.8][co]));e.B=B;e.r=B.r;e.born=.35;e.sd=j%2?-1:1;e.t+=j*.7});G.boss=G.en[0];bossIntro(n)}
   else{const m=[1,1.5,1.9,2.2][co],cnt=Math.min([13,16,18,20][co],Math.round((2+(n*.57|0))*m))+(hard?Math.round(2*m):0);let pt=n<PT.from?0:n===PT.from?1:rnd(1)<.7?1+(rnd(Math.min(3,1+(n-PT.from)/7))|0):0;const np=pt;/* one of them counts as two enemies */for(let i=pt;i<cnt;i++){const k=pt-->0?'ptor':n<2?'disk':pick(n<3?['disk','hoger']:['disk','hoger','doh']);add(k,...spot(),Math.round(({disk:2,hoger:3,doh:4,ptor:PT.hp}[k]+n*.19-.2)*[1,1,1.2,1.4][co]))}
-    if(n===1&&!G.said){G.said=1;{const o=SHOTS[CHARS[G.p.ch].shot];say(o&&here().length<2?'ירו'+' '+(o.n||o.w)+' על הדיסקיות!':here().length<2?'ירקו על הדיסקיות!':'ירו על הדיסקיות!',null,2600)}}else if(np&&!G.saidP){G.saidP=1;say('פטורים! כשהמגן שלהם דולק, יריות לא פוגעות בהם',PTOR[0].toDataURL(),3400)}else if((n-1)%5===0)say(theme(n).n,null,1500)}
+    if(n===1&&!G.said){G.said=1;{const o=SHOTS[CHARS[G.p.ch].shot];say(o&&here().length<2?(o===SHOTS.stone?'זרקו':'ירו')+' '+(o.n||o.w)+' על הדיסקיות!':here().length<2?'ירקו על הדיסקיות!':'ירו על הדיסקיות!',null,2600)}}else if(np&&!G.saidP){G.saidP=1;say('פטורים! כשהמגן שלהם דולק, יריות לא פוגעות בהם',PTOR[0].toDataURL(),3400)}else if((n-1)%5===0)say(theme(n).n,null,1500)}
   const ds=G.vs?[]:(n===1?['left','right']:Object.keys(DV)).filter(d=>d!==from).sort(()=>Math.random()-.5).slice(0,(n+1)%5===0?1:2);
   G.doors=ds.map((d,i)=>({d,hard:i===1,boss:(n+1)%5===0}));G.rid=++RID;if(NET?.on)for(const o of[NET,...NET.gs])o.q=(o.q||[]).filter(q=>!'p r t dc bz bm'.split(' ').includes(q[0]));if(fresh.length)say(fresh.join(', ')+(fresh.length>1?' הצטרפו למשחק!':' במשחק!'),null,2200);hud()}
 /* cover: short walls, corners and single crates. The middle row and column, the surroundings of the doors and a ring along the wall stay free, and one free cell at least separates two pieces.
@@ -1628,7 +1628,7 @@ for(const n of['resize','orientationchange'])addEventListener(n,()=>{if(G)turned
    The host simulates everything and sends up to 20 snapshots a second. A guest walks on their own phone and sends position and aim.
    Guests talk only to the host. NET.gs on the host lists them: {sid, c: connection, ch, nm, on: plays now, seat: place in G.ps}.
    Whoever knocks in the middle of a game waits, and comes in with the next room. */
-const VER=17,MAXP=4,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/Kumtot_Game/',coopOK=!window.claude&&!!window.RTCPeerConnection;
+const VER=18,MAXP=4,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/Kumtot_Game/',coopOK=!window.claude&&!!window.RTCPeerConnection;
 let libP=null;
 const lib=()=>window.Peer?Promise.resolve():libP=libP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=ok;s.onerror=()=>{libP=null;s.remove();no()};document.head.append(s)}),
  stat=t=>$('cs').textContent=t,
