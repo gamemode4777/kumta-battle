@@ -1411,13 +1411,13 @@ function comeBack(p){p.rt=0;const m=G.ps.find(q=>q!==p&&q.tm===p.tm&&!q.down);if
 function sdOut(){const V=G.vs,L=G.ps.filter(p=>!p.down&&p.hp<=0);if(!L.length)return;
   for(const p of L){Object.assign(p,{hp:0,down:true,kf:0,car:null,stun:0,gl:0,mu:0,sg:0,iv:0,bf:null,fast:0,wp:null,gd:0});const k=p.lb>=0&&G.t-p.lat<7&&foeOf(p,G.ps[p.lb])?p.lb:-1;p.wb=k;AT=p;puff(p.x,p.y-4,['#e2323f','#fff'],34,130);ring(p.x,p.y,50,'#fff',3,190);snd(140,.25,'sawtooth',.07,40);
     const n=Math.min(6,1+Math.ceil((p.cu||0)*.6));for(let i=0;i<n;i++)drop('cube',p.x+rnd(-10,10),p.y+rnd(-10,10));p.cu=Math.floor((p.cu||0)/2);AT=null;
-    if(k>=0){const q=G.ps[k];q.ki=(q.ki||0)+1;say(who(q)+' הפיל את '+who(p),CHARS[q.ch].icon,1600);if(q===G.p){jingle0([659,880,1175],.06)}}else say(who(p)+' נשאר בזון',null,1600);
+    if(k>=0){const q=G.ps[k];q.ki=(q.ki||0)+1;say(who(q)+' הרג את '+who(p),CHARS[q.ch].icon,1600);if(q===G.p){jingle0([659,880,1175],.06)}}else say(who(p)+' נשאר בזון',null,1600);
     if(V.sd===2&&G.ps.some(q=>q!==p&&q.tm===p.tm&&!q.down))p.rt=SD.back}
   const now=left1();for(const p of G.ps)if(p.down&&!p.pl&&!G.ps.some(q=>q.tm===p.tm&&!q.down)){p.rt=0;p.pl=V.sd===2?now+1:now+1}
   if(L.includes(G.p))ouch();
   if(now<=1){V.st='end';V.t=SD.end;const w=G.ps.find(p=>!p.down);if(w){for(const p of G.ps)if(p.tm===w.tm)p.pl=1;say(V.sd===2?'הזוג של '+who(w)+' ניצח!':who(w)+' ניצח!',null,3000);jingle([523,659,784,1047,1319],.07)}else for(const p of L)p.pl=1}
   hud()}
-function sdHud(){const e=$('score'),n=left1();e.innerHTML='<span class="lf">נשארו</span> '+n;$('rm').textContent=G.p.ki?'הפלות: '+G.p.ki:G.vs.sd===2?'זוגות':'סולו';$('cash').textContent=G.p.cu||0;if($('ci').src!==CUBEU)$('ci').src=CUBEU}
+function sdHud(){const e=$('score'),n=left1();e.innerHTML='<span class="lf">נשארו</span> '+n;$('rm').textContent=G.p.ki?'הריגות: '+G.p.ki:G.vs.sd===2?'זוגות':'סולו';$('cash').textContent=G.p.cu||0;if($('ci').src!==CUBEU)$('ci').src=CUBEU}
 let sdS='';
 function sdUI(dt){const V=G.vs,c=$('cnt'),p=G.p,s=$('spc');if(NET?.on&&!NET.host){V.t-=dt;if(p.rt>0)p.rt=Math.max(.1,p.rt-dt)}
   const k=[V.st,left1(),p.ki,p.cu,hearts(p),Math.floor(p.hp*4)]+'';if(k!==sdS){sdS=k;hud()}
@@ -1425,9 +1425,9 @@ function sdUI(dt){const V=G.vs,c=$('cnt'),p=G.p,s=$('spc');if(NET?.on&&!NET.host
   const w=p.down&&V.st!=='go'?p.rt>0?`חוזרים בעוד ${Math.ceil(p.rt)}`:p.pl>1?`מקום ${p.pl}<small>צופים ב${who(whom())}</small>`:'':'';if(s.hidden===!!w)s.hidden=!w;if(w&&s.innerHTML!==w){s.textContent='';const[a,b]=w.split('<small>');s.append(a);if(b){const q=document.createElement('small');q.textContent=b.replace('</small>','');s.append(q)}s.dataset.w=w}}
 function endSd(why){const V=G.vs,me=G.p,n=V.sd===2?5:10;for(const p of G.ps)p.pl=p.pl||0;const w=[G.ps.map(p=>p.pl),G.ps.map(p=>p.ki||0)];
   if(NET?.on&&NET.host){post({t:'over',run:NET.run,q:NET.q,sc:0,w});NET.q=[]}show('over');const o=$('over'),won=me.pl===1;o.classList.add('duel','sd');o.classList.toggle('won',won);
-  fin={score:0,n:1,r:'',w,vs:`${won?'ניצחתי':me.pl?'יצאתי במקום '+me.pl+' מתוך '+n:'שיחקתי'} בשואודאון ב"משחק הכומתות"${me.ki?', עם '+me.ki+' הפלות':''}. מי נגדי?`};
-  $('rank').textContent=won?'ניצחון!':me.pl?'מקום '+me.pl:'המשחק נעצר';$('fs').textContent='';$('fb').textContent=(why?why+' ':'')+(me.pl?`מתוך ${n}${V.sd===2?' זוגות':''}. `:'')+(me.ki?'הפלות: '+me.ki:'');
-  const l=$('sdr');l.textContent='';G.ps.map((p,i)=>[p,i]).sort((a,b)=>(a[0].pl||.5)-(b[0].pl||.5)||a[0].tm-b[0].tm).forEach(([p,i])=>{const e=document.createElement('li'),a=document.createElement('i'),m=new Image(),d=document.createElement('div'),b=document.createElement('b');a.textContent=p.pl||'-';m.src=face(CHARS[p.ch]).toDataURL();m.alt='';b.textContent=who(p);b.dir='auto';d.append(b,[p===me?'זה אני':p.bot||p.ai?'בוט':'',p.pl?'':'עוד היה בקרב',p.ki?'הפלות: '+p.ki:''].filter(Boolean).join(', '));if(p===me)e.className='me';else if(p.tm===me.tm)e.className='mt';e.append(a,m,d);l.append(e)});
+  fin={score:0,n:1,r:'',w,vs:`${won?'ניצחתי':me.pl?'יצאתי במקום '+me.pl+' מתוך '+n:'שיחקתי'} בשואודאון ב"משחק הכומתות"${me.ki?', עם '+me.ki+' הריגות':''}. מי נגדי?`};
+  $('rank').textContent=won?'ניצחון!':me.pl?'מקום '+me.pl:'המשחק נעצר';$('fs').textContent='';$('fb').textContent=(why?why+' ':'')+(me.pl?`מתוך ${n}${V.sd===2?' זוגות':''}. `:'')+(me.ki?'הריגות: '+me.ki:'');
+  const l=$('sdr');l.textContent='';G.ps.map((p,i)=>[p,i]).sort((a,b)=>(a[0].pl||.5)-(b[0].pl||.5)||a[0].tm-b[0].tm).forEach(([p,i])=>{const e=document.createElement('li'),a=document.createElement('i'),m=new Image(),d=document.createElement('div'),b=document.createElement('b');a.textContent=p.pl||'-';m.src=face(CHARS[p.ch]).toDataURL();m.alt='';b.textContent=who(p);b.dir='auto';d.append(b,[p===me?'זה אני':p.bot||p.ai?'בוט':'',p.pl?'':'עוד היה בקרב',p.ki?'הריגות: '+p.ki:''].filter(Boolean).join(', '));if(p===me)e.className='me';else if(p.tm===me.tm)e.className='mt';e.append(a,m,d);l.append(e)});
   const g=$('oc').getContext('2d');g.clearRect(0,0,20,24);matan(g,10,24,'down',1,0,null,CHARS[me.ch].m);$('again').textContent='עוד משחק';$('copy').textContent='העתקת התוצאה';$('over').scrollTop=0;jingle0(won?[523,659,784,1047,1319]:[392,330,262,196],.07);G=null}
 /* ten places: people first, and bots with characters that nobody took */
 function crew(L,lv){const used=new Set(L.filter(Boolean).map(a=>a[0])),free=CHARS.map((c,i)=>i).filter(i=>!CHARS[i].god&&!used.has(i)).sort(()=>Math.random()-.5),any=CHARS.map((c,i)=>i).filter(i=>!CHARS[i].god);
