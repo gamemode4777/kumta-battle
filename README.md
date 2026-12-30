@@ -1,4 +1,4 @@
-# matan-veakumtot-Alpha-v0.3
+# kumta-battle
 
 # קרב הכומתות
 
