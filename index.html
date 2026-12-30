@@ -241,7 +241,7 @@ h2{margin:0 0 10px;font-weight:800;font-size:30px;line-height:1.05;color:#fff}
 <section class="pan" id="coop" hidden>
   <h2 id="ct">משחק עם חברים</h2>
   <p id="vh" hidden>לפני כל סיבוב קונים שדרוגים ובוס שנלחם לצידכם. באמצע הקרב נופלים נשקים מהשמיים, והזון נסגר. מי שמנצח ראשון ב־4 סיבובים לוקח את הקרב.</p>
-  <div id="sdo" hidden><div id="sdm"><button data-v="s1">סולו</button><button data-v="s2">זוגות</button></div><b>קושי הבוטים</b><div id="sdl"><button data-l="0">קל</button><button data-l="1">בינוני</button><button data-l="2">קשה</button></div></div>
+  <div id="sdo" hidden><div id="sdm"><button data-v="s1">סולו</button><button data-v="s2">זוגות</button><button data-v="s3">טריו</button></div><b>קושי הבוטים</b><div id="sdl"><button data-l="0">קל</button><button data-l="1">בינוני</button><button data-l="2">קשה</button></div></div>
   <div class="chs"></div><div class="rls"></div>
   <p id="pvn"><b></b><i class="ab"></i><i class="pv"></i></p>
   <div id="cj">
@@ -597,7 +597,8 @@ const STC={s:'#c3ccd2',S:'#93a0a9',l:'#f4f8fa',d:'#5d6972',y:'#ffb21c',Y:'#d98a0
  PIECE=[['#fff3d6','#ecd0a0','#bd9158'],['#a3582e','#74381a','#3f1c0d']].map(([c,d,l],i)=>{const k='shesh'+(i||'');
   SHOTS[k]={w:'שש בש',n:'חיילי שש בש',s:make(['..ccccc..','.cdddddc.','cddllldd'+'d','cdldddldd','cdldcdldd','cdldddldd','cddllldd'+'d','.ddddddd.','..ddddd..'],{c,d,l}),glow:c,trail:[c,d],burst:[c,d,l,c],turn:'spin',b:['#a3582e','#5e2c14'],snd:[900,500,1300,420]};return k}),
  MIX={candy:CANDY,shesh:PIECE,fruit:FRUIT,sauce:WETS},mixed=k=>MIX[k]?pick(MIX[k]):k,
- SHOT=['',...Object.keys(SHOTS)],HELD={pin:STAP,ak:AK,uzi:UZI};
+ SHOT=['',...Object.keys(SHOTS)],HELD={pin:STAP,ak:AK,uzi:UZI,
+  knife:make(['hHoHhkbbbb.','.dddhkBBBBb','hHoHhk.....'],{h:'#aab2bb',H:'#e9eef2',o:'#3a3f47',d:'#6f7781',k:'#4d545d',b:'#c9d1d8',B:'#ffffff'})};
 /* playable characters. The picture on cards: face(c). name, sprites, kind (role), and the special move (ult) */
 const CHARS=[
   {id:'matan',role:'atk',name:'מתן',m:MT,m2:MG,ult:'משקפיים',ready:'המשקפיים מוכנים! לוחצים עליהם',about:'שם משקפיים ומקבל איימבוט',icon:GLASS.toDataURL()},
@@ -848,7 +849,7 @@ const found=()=>BERETS.filter(b=>G.got.includes(b.id)),
  BARE={s:null},worn=(p,i)=>CHARS[p.ch].god?i===-2?null:BERETS[i]||BARE:i===-2?p.top:BERETS[i]||null,dress=(p,i=p.pick)=>{p.pick=i;p.wear=worn(p,i)};
 /* starts a run: alone, or as the phone that runs the shared game */
 function newRun(r){
-  const sd=NET?.on?sdOf(NET.vs):sdOf(duel),ps=NET?.on?NET.chs.map((c,i)=>Object.assign(mkp(c),{nm:NET.nms[i]},NET.bts?.[i]?{bot:{l:botLv}}:{})):sd?crew([[ch,'']]).map(a=>Object.assign(mkp(a.ch),a.bt?{bot:{l:botLv}}:{})):[mkp(CHARS[r?.ch]?r.ch:ch)];
+  const sd=NET?.on?sdOf(NET.vs):sdOf(duel),ps=NET?.on?NET.chs.map((c,i)=>Object.assign(mkp(c),{nm:NET.nms[i]},NET.bts?.[i]?{bot:{l:botLv}}:{})):sd?crew([[ch,'']],sd).map(a=>Object.assign(mkp(a.ch),a.bt?{bot:{l:botLv}}:{})):[mkp(CHARS[r?.ch]?r.ch:ch)];
   const vs=NET?.on?NET.vs:duel==='bot'||!!sd;if(vs&&ps.length<2)ps.push(Object.assign(mkp(pick(CHARS.map((c,i)=>i).filter(i=>i!==ps[0].ch&&!CHARS[i].god))),{bot:{l:botLv}}));
   if(r)Object.assign(ps[0],{hp:r.hp||4,ult:r.ult||0,cash:r.cash||0,sh:r.sh||[],top:BERETS.find(b=>b.id===r.wear)||null});dress(ps[0]);
   G={top:r?.top||0,hi:r?.hi||0,sv:r?.sv||0,n:0,hc:[],gm:[],bb:[],dv:[],cf:0,pz:[],ch:[],gho:null,score:r?.score||0,max:4,got:r?.got||[],up:r?.up||{rate:0,dmg:0,speed:0},ps,p:ps[0],vs:vs?{w:[0,0],r:0,st:'shop',t:0,rd:[0,0],fo:-1,sd}:null};if(sd)G.gb=1;if(NET)NET.q=[];
@@ -1023,7 +1024,7 @@ function drawBig(b,now){const M=DE,x=Math.round(b.x),y=Math.round(b.y),t=b.t,R=G
    and the special moves of Avi and Pantia fill up by `fill`. The enemies understand nothing: they wander about for cf seconds (a boss cb) and do nobody any harm; not in one against one. p.am: time left, p.ak: 1 or 2, G.cf: the enemies' time */
 const AM={t:9,vs:4,h:[1,2],vh:[.5,1],d:[1.3,1.7],vd:[1.1,1.2],run:[1.1,1.2],rate:1.25,fill:.5,cf:4,cb:1.4},grasp=p=>['avi','pantia','akalu'].includes(CHARS[p.ch].id),
  amd=p=>p.am>0?(G.vs?AM.vd:AM.d)[p.ak-1]||1:1,amr=p=>p.am>0?AM.run[p.ak-1]||1:1,lost4=e=>G.cf>(e.k==='boss'?AM.cf-AM.cb:0);
-function amharic(p){if(!foes().length)return;p.ult=0;if(p===G.p)meter();const L=(G.vs?.sd?mates(p):G.vs?[p]:alive()).filter(q=>!q.down&&!q.gone);
+function amharic(p){if(!foes().length&&!(G.vs?.sd>1&&mates(p).some(q=>q.hp<hearts(q))))return;p.ult=0;if(p===G.p)meter();const L=(G.vs?.sd?mates(p):G.vs?[p]:alive()).filter(q=>!q.down&&!q.gone);
   for(const q of L){const k=grasp(q)?2:1;q.hp=Math.max(q.hp,Math.min(hearts(q),q.hp+(G.vs?AM.vh:AM.h)[k-1]));q.am=G.vs?AM.vs:AM.t;q.ak=k;if(q!==p&&k>1&&CHARS[q.ch].id!=='akalu')q.ult=Math.min(1,q.ult+AM.fill);ring(q.x,q.y-4,k>1?38:26,k>1?'#ffd45e':'#7ee08a',3,170);puff(q.x,q.y-6,['#3aa655','#ffd45e','#e2423a'],k*14,100)}
   if(!G.vs)G.cf=AM.cf;hud();meter();for(const[R,c]of[[60,'#3aa655'],[110,'#ffd45e'],[160,'#e2423a']])ring(p.x,p.y-6,R,c,4,240);shk(.12);say(who(p)+(G.vs?' מדבר אמהרית!':' מדבר אמהרית! האויבים לא מבינים כלום'),AMI.toDataURL(),2400);jingle([392,523,587,784,880,784],.085)}
 /* his words fly out of him, and stand above the heads of those who understand */
@@ -1533,7 +1534,7 @@ function endVs(why,left){const V=G.vs,n=G.ps.indexOf(G.p),q=G.ps[1-n],a=V.w[n],b
   const g=$('oc').getContext('2d');g.clearRect(0,0,20,24);matan(g,10,24,'down',1,0,null,CHARS[G.p.ch].m);$('again').textContent=NET?.on&&(!NET.host||NET.gs.length)?'עוד קרב':NET?.on?'קרב נגד המחשב':'עוד קרב';$('copy').textContent='העתקת התוצאה';$('over').scrollTop=0;jingle0(won?[523,659,784,1047,1319]:[392,330,262,196],.07);G=null}
 /* the button on the first screen decides what the room is for; a guest hears it from the host */
 const VHT=$('vh').textContent;
-function mode1(v){duel=v;const sd=sdOf(v);$('ct').textContent=sd?'שואודאון':v?'אחד נגד אחד':'משחק עם חברים';$('vh').hidden=!v;$('vh').textContent=sd?'עשרה על מפה ענקית, והאחרון שנשאר מנצח. שוברים ארגזים ואוספים כומתות כוח, מתחבאים בשיחים ובורחים מהזון. בזוגות, מי שנופל חוזר כל עוד השותף שלו עומד.':VHT;$('vb').hidden=v!==true;$('sdo').hidden=$('sdg').hidden=!sd;$('coop').classList.toggle('sd',!!sd);$('mk').className=sd?'alt':'go';$('mk').textContent=sd?'פתיחת חדר לחברים':'פתיחת חדר';opts()}
+function mode1(v){duel=v;const sd=sdOf(v);$('ct').textContent=sd?'שואודאון':v?'אחד נגד אחד':'משחק עם חברים';$('vh').hidden=!v;$('vh').textContent=sd?(sd===3?'ארבע שלישיות על מפה ענקית, והאחרונה שנשארת מנצחת.':sd===2?'חמישה זוגות על מפה ענקית, והאחרון שנשאר מנצח.':'עשרה על מפה ענקית, והאחרון שנשאר מנצח.')+' שוברים ארגזים ואוספים כומתות כוח, מתחבאים בשיחים ובורחים מהזון.'+(sd===3?' מי שנופל חוזר, כל עוד מישהו מהשלישייה עומד.':sd===2?' מי שנופל חוזר, כל עוד השותף שלו עומד.':''):VHT;$('vb').hidden=v!==true;$('sdo').hidden=$('sdg').hidden=!sd;$('coop').classList.toggle('sd',!!sd);$('mk').className=sd?'alt':'go';$('mk').textContent=sd?'פתיחת חדר לחברים':'פתיחת חדר';opts()}
 function opts(){for(const b of $('sdm').children)b.setAttribute('aria-pressed',b.dataset.v===duel);for(const b of $('sdl').children)b.setAttribute('aria-pressed',+b.dataset.l===botLv);notes()}
 /* ----- the phone as an opponent ----- */
 /* v: how fast it walks, e: how wrong it aims, f: how often it shoots, a: how well it aims ahead, d: how well it steps aside, u: how quickly it uses its special move,
@@ -1569,19 +1570,20 @@ function robot(p,i,dt){if(G.vs.sd)return brain(p,i,dt);const b=p.bot,Q=lvOf(p),q
    Whoever stands in a bush is seen only by his own team, by an enemy who is SD.see away, and for a moment after he shoots or is hit (p.rv).
    A box holds a power beret: each one adds SD.life hearts and SD.pow damage. Whoever is quiet for SD.calm seconds heals */
 const SD={size:61,cubes:12,fear:105,aim:150,go:3.2,end:3.4,max:150,wait:16,small:112,r:52,box:1.25,see:38,far:140,life:.5,pow:.09,calm:3.2,heal:.6,back:12,hear:215,view:310},
- sdOf=v=>v==='s1'?1:v==='s2'?2:0,VSN=[false,true,'s1','s2'],vsNo=v=>Math.max(0,VSN.indexOf(v)),
+ /* sd: how many are in a team. sdN: players in the match, sdT: teams */
+ sdOf=v=>v==='s1'?1:v==='s2'?2:v==='s3'?3:0,sdN=sd=>sd===3?12:10,sdT=sd=>sdN(sd)/sd,SDW=['','סולו','זוגות','טריו'],VSN=[false,true,'s1','s2','s3'],vsNo=v=>Math.max(0,VSN.indexOf(v)),
  rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},
  cell=(x,y)=>(y/T|0)*cols+(x/T|0),inBush=p=>!!G.bu&&G.bu[cell(p.x,p.y+2)]===1,mates=p=>G.ps.filter(q=>!q.down&&!q.gone&&(q===p||q.tm===p.tm)),
  foeOf=(p,q)=>!!p&&!!q&&q!==p&&q.tm!==p.tm,limit=()=>G.vs.sd?SD.max:VS.max;
 /* the colour of a player on this phone. In a showdown: me green, my partner blue, everybody else red */
 function pcol(i){if(!G.vs?.sd)return PC[(i%4+4)%4];const q=G.ps[i];return q===G.p?'#8dff6a':q&&q.tm===G.p.tm?'#59d8ff':'#ff5a4a'}
 /* whom this phone follows: its own player, and once he is out his partner, or whoever took him out */
-function whom(p=G.p){if(!G.vs?.sd||!p.down)return p;const m=G.ps.find(q=>q!==p&&q.tm===p.tm&&!q.down);if(m)return m;let k=G.ps[p.wb],n=0;while(k&&k.down&&n++<10)k=G.ps[k.wb];return k&&!k.down?k:G.ps.find(q=>!q.down)||p}
+function whom(p=G.p){if(!G.vs?.sd||!p.down)return p;const m=G.ps.find(q=>q!==p&&q.tm===p.tm&&!q.down);if(m)return m;let k=G.ps[p.wb],n=0;while(k&&k.down&&n++<12)k=G.ps[k.wb];return k&&!k.down?k:G.ps.find(q=>!q.down)||p}
 function spotted(q,p){if(!foeOf(p,q))return true;if(q.iv>0)return false;return!inBush(q)||q.rv>0||q.kf>0||q.nt>0||!!q.car||G.ps.some(o=>!o.down&&(o===p||o.tm===p.tm)&&Math.hypot(o.x-q.x,o.y-q.y)<SD.see)}
 /* where every place starts: on a circle, in pairs two next to each other */
 /* what a special move can aim at: enemies who are close and not hidden */
 function inSight(){const p=G.ps[side]||G.p;return rivals().filter(e=>Math.abs(e.x-p.x)<SD.aim&&Math.abs(e.y-p.y)<SD.aim&&(!e.pl||spotted(e.pl,p)))}
-function starts(sd){const m=(SD.size-1)/2,n=sd===2?5:10,L=[];for(let i=0;i<n;i++){const a=-Math.PI/2+(i+.5)/n*6.2832,c=Math.round(m+Math.cos(a)*24),r=Math.round(m+Math.sin(a)*24);if(sd===2)L.push([c-1,r],[c+1,r]);else L.push([c,r])}return L}
+function starts(sd){const m=(SD.size-1)/2,n=sdT(sd),L=[];for(let i=0;i<n;i++){const a=-Math.PI/2+(i+.5)/n*6.2832,c=Math.round(m+Math.cos(a)*24),r=Math.round(m+Math.sin(a)*24);if(sd===3)L.push([c-1,r],[c+1,r],[c,r+(r<m?2:-2)]);else if(sd===2)L.push([c-1,r],[c+1,r]);else L.push([c,r])}return L}
 /* one quarter of the map is built and mirrored to the other three. Walls never touch each other, so there is a way to everywhere */
 function arena(seed){const R=rng(seed),n=SD.size,C=n-1,at=(c,r)=>r*n+c,W0=new Uint8Array(n*n),B=new Uint8Array(n*n),S=starts(G.vs.sd),F=(c,r)=>[[c,r],[C-c,r],[c,C-r],[C-c,C-r]],int=(a,b)=>a+Math.floor(R()*(b-a+1)),
    far=(c,r,d)=>F(c,r).every(([a,b])=>S.every(([x,y])=>Math.max(Math.abs(a-x),Math.abs(b-y))>d)),pick1=L=>L[Math.floor(R()*L.length)];
@@ -1601,7 +1603,7 @@ function brk(k){if(!G.ob.delete(k)||!G.vs?.sd)return;G.vs.br.push(k);G.cb.delete
 function boxed(s,d){const k=(s.x/T|0)+','+((s.y+4)/T|0),h=G.cb.get(k);if(h===undefined)return;const l=h-d;snd(210,.06,'square',.05,120);puff(s.x,s.y,['#ffd45e','#7e9150'],4,60);if(l<=0)brk(k);else G.cb.set(k,l)}
 /* a guest builds the same map from the number, and takes away what is already broken */
 function farMap(a){for(const k of a.slice(1)){G.ob.delete(k);G.cb.delete(k)}}
-function places(){const V=G.vs,sd=V.sd,S=starts(sd),o=sd===2?2*(V.seed%5):V.seed%10;G.ps.forEach((p,i)=>{const[c,r]=S[(i+o)%10],x=c*T+8,y=r*T+8;Object.assign(p,{x,y,tm:sd===2?i>>1:i,dir:Math.abs(x-W/2)>Math.abs(y-H/2)?'side':y<H/2?'down':'up',fx:x<W/2?1:-1,hp:G.max,down:false,inv:0,shine:0,stun:0,gl:0,mu:0,mb:1,sg:0,bf:null,gd:0,iv:0,cd:0,fast:0,kx:0,ky:0,ht:0,oc:null,wp:null,zt:0,png:0,nt:0,nl:0,am:0,ak:0,kf:0,kk:0,cu:0,ki:0,pl:0,rt:0,rv:0,qt:0,lb:-1,lat:-99,wb:-1})})}
+function places(){const V=G.vs,sd=V.sd,S=starts(sd),n=sdN(sd),o=sd*(V.seed%sdT(sd));G.ps.forEach((p,i)=>{const[c,r]=S[(i+o)%n],x=c*T+8,y=r*T+8;Object.assign(p,{x,y,tm:Math.floor(i/sd),dir:Math.abs(x-W/2)>Math.abs(y-H/2)?'side':y<H/2?'down':'up',fx:x<W/2?1:-1,hp:G.max,down:false,inv:0,shine:0,stun:0,gl:0,mu:0,mb:1,sg:0,bf:null,gd:0,iv:0,cd:0,fast:0,kx:0,ky:0,ht:0,oc:null,wp:null,zt:0,png:0,nt:0,nl:0,am:0,ak:0,kf:0,kk:0,cu:0,ki:0,pl:0,rt:0,rv:0,qt:0,lb:-1,lat:-99,wb:-1})})}
 /* sounds and flashes come from a place (AT), and a phone hears only what is close to the player it follows */
 let AT=null;const close1=p=>{if(!G.vs?.sd)return true;const w=whom();return Math.hypot(p.x-w.x,p.y-w.y)<SD.hear},ear=()=>{if(!AT||!G?.vs?.sd)return true;const w=whom();return Math.hypot(AT.x-w.x,AT.y-w.y)<SD.hear},shout=k=>{tell('v',k);if(ear())voice0(k)};
 /* every piece of cover as [column, row, picture], read once and not in every frame */
@@ -1610,7 +1612,7 @@ function cells(){if(G.obn!==G.ob||G.obz!==G.ob.size){G.obn=G.ob;G.obz=G.ob.size;
 function mini(){if(G.vs.st==='end')return;const p=whom(),z=42/W,X=VW-46-(VW>VH?Math.round(UI.s*.35):0),Y=VW>VH?Math.round(UI.t*1.1)+3:UI.t+5;cx.globalAlpha=.78;cx.fillStyle='#1b1712';cx.fillRect(X-1,Y-1,44,44);cx.fillStyle='#8a7a55';cx.fillRect(X,Y,42,42);cx.save();cx.beginPath();cx.rect(X,Y,42,42);cx.clip();const[x,y,R,R0]=zone();if(R<R0&&G.vs.st==='fight'){cx.fillStyle='#6a35d9';cx.beginPath();cx.rect(X,Y,42,42);if(R>0)cx.arc(X+x*z,Y+y*z,R*z,0,6.2832);cx.fill('evenodd')}const[a,b,q]=zone(25);if(G.vs.st==='fight'&&q<R){cx.strokeStyle='#fff';cx.lineWidth=1;cx.beginPath();cx.arc(X+a*z,Y+b*z,Math.max(1,q*z),0,6.2832);cx.stroke()}cx.restore();cx.globalAlpha=1;
   for(const o of G.ps)if(!o.down&&!foeOf(p,o)){cx.fillStyle='#1b1712';cx.fillRect(Math.round(X+o.x*z)-2,Math.round(Y+o.y*z)-2,5,5);cx.fillStyle=o===p?'#8dff6a':'#59d8ff';cx.fillRect(Math.round(X+o.x*z)-1,Math.round(Y+o.y*z)-1,3,3)}}
 function sdStart(){const V=G.vs;V.r=1;V.st='go';V.t=SD.go;V.seed=1+Math.floor(Math.random()*1e6);enter(2,null,false);places();const c=W/2;V.z=[Math.round(c+rnd(-110,110)),Math.round(c+rnd(-110,110))];G.stop=0;hud()}
-const teamsIn=()=>new Set(G.ps.filter(p=>!p.down).map(p=>p.tm)).size,left1=()=>G.vs.sd===2?teamsIn():G.ps.filter(p=>!p.down).length;
+const teamsIn=()=>new Set(G.ps.filter(p=>!p.down).map(p=>p.tm)).size,left1=teamsIn;
 /* true while nothing moves */
 function sdMatch(dt){const V=G.vs;V.t-=dt;for(const p of G.ps)p.ht=Math.max(0,(p.ht||0)-dt);
   if(V.st==='go'){decay(dt);if(V.t>0)return true;V.st='fight';V.t=SD.max;V.zs=0;jingle([659,880],.06);return false}
@@ -1628,26 +1630,26 @@ function sdOut(){const V=G.vs,L=G.ps.filter(p=>!p.down&&p.hp<=0);if(!L.length)re
   for(const p of L){Object.assign(p,{hp:0,down:true,kf:0,car:null,stun:0,gl:0,mu:0,sg:0,iv:0,bf:null,fast:0,wp:null,gd:0});const k=p.lb>=0&&G.t-p.lat<7&&foeOf(p,G.ps[p.lb])?p.lb:-1;p.wb=k;AT=p;puff(p.x,p.y-4,['#e2323f','#fff'],34,130);ring(p.x,p.y,50,'#fff',3,190);snd(140,.25,'sawtooth',.07,40);
     const n=Math.min(6,1+Math.ceil((p.cu||0)*.6));for(let i=0;i<n;i++)drop('cube',p.x+rnd(-10,10),p.y+rnd(-10,10));p.cu=Math.floor((p.cu||0)/2);AT=null;
     if(k>=0){const q=G.ps[k];q.ki=(q.ki||0)+1;say(who(q)+' הרג את '+who(p),CHARS[q.ch].icon,1600);if(q===G.p){jingle0([659,880,1175],.06)}}else say(who(p)+' נשאר בזון',null,1600);
-    if(V.sd===2&&G.ps.some(q=>q!==p&&q.tm===p.tm&&!q.down))p.rt=SD.back}
-  const now=left1();for(const p of G.ps)if(p.down&&!p.pl&&!G.ps.some(q=>q.tm===p.tm&&!q.down)){p.rt=0;p.pl=V.sd===2?now+1:now+1}
+    if(V.sd>1&&G.ps.some(q=>q!==p&&q.tm===p.tm&&!q.down))p.rt=SD.back}
+  const now=left1();for(const p of G.ps)if(p.down&&!p.pl&&!G.ps.some(q=>q.tm===p.tm&&!q.down)){p.rt=0;p.pl=now+1}
   if(L.includes(G.p))ouch();
-  if(now<=1){V.st='end';V.t=SD.end;const w=G.ps.find(p=>!p.down);if(w){for(const p of G.ps)if(p.tm===w.tm)p.pl=1;say(V.sd===2?'הזוג של '+who(w)+' ניצח!':who(w)+' ניצח!',null,3000);jingle([523,659,784,1047,1319],.07)}else for(const p of L)p.pl=1}
+  if(now<=1){V.st='end';V.t=SD.end;const w=G.ps.find(p=>!p.down);if(w){for(const p of G.ps)if(p.tm===w.tm)p.pl=1;say(V.sd===3?'השלישייה של '+who(w)+' ניצחה!':V.sd===2?'הזוג של '+who(w)+' ניצח!':who(w)+' ניצח!',null,3000);jingle([523,659,784,1047,1319],.07)}else for(const p of L)p.pl=1}
   hud()}
-function sdHud(){const e=$('score'),n=left1();e.innerHTML='<span class="lf">נשארו</span> '+n;$('rm').textContent=G.p.ki?'הריגות: '+G.p.ki:G.vs.sd===2?'זוגות':'סולו';$('cash').textContent=G.p.cu||0;if($('ci').src!==CUBEU)$('ci').src=CUBEU}
+function sdHud(){const e=$('score'),n=left1();e.innerHTML='<span class="lf">נשארו</span> '+n;$('rm').textContent=G.p.ki?'הריגות: '+G.p.ki:SDW[G.vs.sd];$('cash').textContent=G.p.cu||0;if($('ci').src!==CUBEU)$('ci').src=CUBEU}
 let sdS='';
 function sdUI(dt){const V=G.vs,c=$('cnt'),p=G.p,s=$('spc');if(NET?.on&&!NET.host){V.t-=dt;if(p.rt>0)p.rt=Math.max(.1,p.rt-dt)}
   const k=[V.st,left1(),p.ki,p.cu,hearts(p),Math.floor(p.hp*4)]+'';if(k!==sdS){sdS=k;hud()}
-  const h=V.st==='go'?V.t>.8?`שואודאון<small>${V.sd===2?'חמישה זוגות, זוג אחד מנצח':'האחרון שנשאר מנצח'}</small>`:'קרב!':'';if(c.hidden===!!h)c.hidden=!h;if(h&&c.innerHTML!==h)c.innerHTML=h;
+  const h=V.st==='go'?V.t>.8?`שואודאון<small>${V.sd===3?'ארבע שלישיות, אחת מנצחת':V.sd===2?'חמישה זוגות, זוג אחד מנצח':'האחרון שנשאר מנצח'}</small>`:'קרב!':'';if(c.hidden===!!h)c.hidden=!h;if(h&&c.innerHTML!==h)c.innerHTML=h;
   const w=p.down&&V.st!=='go'?p.rt>0?`חוזרים בעוד ${Math.ceil(p.rt)}`:p.pl>1?`מקום ${p.pl}<small>צופים ב${who(whom())}</small>`:'':'';if(s.hidden===!!w)s.hidden=!w;if(w&&s.innerHTML!==w){s.textContent='';const[a,b]=w.split('<small>');s.append(a);if(b){const q=document.createElement('small');q.textContent=b.replace('</small>','');s.append(q)}s.dataset.w=w}}
-function endSd(why){const V=G.vs,me=G.p,n=V.sd===2?5:10;for(const p of G.ps)p.pl=p.pl||0;const w=[G.ps.map(p=>p.pl),G.ps.map(p=>p.ki||0)];
+function endSd(why){const V=G.vs,me=G.p,n=sdT(V.sd);for(const p of G.ps)p.pl=p.pl||0;const w=[G.ps.map(p=>p.pl),G.ps.map(p=>p.ki||0)];
   if(NET?.on&&NET.host){post({t:'over',run:NET.run,q:NET.q,sc:0,w});NET.q=[]}show('over');const o=$('over'),won=me.pl===1;o.classList.add('duel','sd');o.classList.toggle('won',won);
   fin={score:0,n:1,r:'',w,vs:`${won?'ניצחתי':me.pl?'יצאתי במקום '+me.pl+' מתוך '+n:'שיחקתי'} בשואודאון ב"משחק הכומתות"${me.ki?', עם '+me.ki+' הריגות':''}. מי נגדי?`};
-  $('rank').textContent=won?'ניצחון!':me.pl?'מקום '+me.pl:'המשחק נעצר';$('fs').textContent='';$('fb').textContent=(why?why+' ':'')+(me.pl?`מתוך ${n}${V.sd===2?' זוגות':''}. `:'')+(me.ki?'הריגות: '+me.ki:'');
+  $('rank').textContent=won?'ניצחון!':me.pl?'מקום '+me.pl:'המשחק נעצר';$('fs').textContent='';$('fb').textContent=(why?why+' ':'')+(me.pl?`מתוך ${n}${V.sd===3?' שלישיות':V.sd===2?' זוגות':''}. `:'')+(me.ki?'הריגות: '+me.ki:'');
   const l=$('sdr');l.textContent='';G.ps.map((p,i)=>[p,i]).sort((a,b)=>(a[0].pl||.5)-(b[0].pl||.5)||a[0].tm-b[0].tm).forEach(([p,i])=>{const e=document.createElement('li'),a=document.createElement('i'),m=new Image(),d=document.createElement('div'),b=document.createElement('b');a.textContent=p.pl||'-';m.src=face(CHARS[p.ch]).toDataURL();m.alt='';b.textContent=who(p);b.dir='auto';d.append(b,[p===me?'זה אני':p.bot||p.ai?'בוט':'',p.pl?'':'עוד היה בקרב',p.ki?'הריגות: '+p.ki:''].filter(Boolean).join(', '));if(p===me)e.className='me';else if(p.tm===me.tm)e.className='mt';e.append(a,m,d);l.append(e)});
   const g=$('oc').getContext('2d');g.clearRect(0,0,20,24);matan(g,10,24,'down',1,0,null,CHARS[me.ch].m);$('again').textContent='עוד משחק';$('copy').textContent='העתקת התוצאה';$('over').scrollTop=0;jingle0(won?[523,659,784,1047,1319]:[392,330,262,196],.07);G=null}
-/* ten places: people first, and bots with characters that nobody took */
-function crew(L,lv){const used=new Set(L.filter(Boolean).map(a=>a[0])),free=CHARS.map((c,i)=>i).filter(i=>!CHARS[i].god&&!used.has(i)).sort(()=>Math.random()-.5),any=CHARS.map((c,i)=>i).filter(i=>!CHARS[i].god);
-  return Array.from({length:10},(_,i)=>L[i]?{ch:L[i][0],nm:L[i][1],bt:0}:{ch:free.length?free.pop():pick(any),nm:'',bt:1})}
+/* ten places, or twelve in threes: people first, and bots with characters that nobody took */
+function crew(L,sd){const used=new Set(L.filter(Boolean).map(a=>a[0])),free=CHARS.map((c,i)=>i).filter(i=>!CHARS[i].god&&!used.has(i)).sort(()=>Math.random()-.5),any=CHARS.map((c,i)=>i).filter(i=>!CHARS[i].god);
+  return Array.from({length:sdN(sd)},(_,i)=>L[i]?{ch:L[i][0],nm:L[i][1],bt:0}:{ch:free.length?free.pop():pick(any),nm:'',bt:1})}
 /* ----- a bot in a showdown ----- */
 /* the way from here to there around the walls: the furthest of the next cells that can be reached in a straight line */
 const PQ=new Int32Array(SD.size*SD.size),PF=new Int32Array(SD.size*SD.size);
@@ -1661,7 +1663,7 @@ function think(p,i){const b=p.bot,Q=lvOf(p),L=SLV[b.l??1],pw=o=>o.hp*(1+SD.pow*(
   b.q=q;if(q){b.lq=[q.x,q.y];b.lt=2.6}const low=p.hp<hearts(p)*.36,[zx,zy,zr]=zone(7),inZ=(x,y,k=16)=>Math.hypot(x-zx,y-zy)<zr-k;
   const go=(md,x,y)=>{b.m=md;b.g=[x,y];b.w=lineOK(p.x,p.y,x,y)?[[x,y]]:route(p,x,y)};
   if(!inZ(p.x,p.y,14)){const k=Math.max(0,zr*.55)/(Math.hypot(p.x-zx,p.y-zy)||1);let x=zx+(p.x-zx)*k,y=zy+(p.y-zy)*k;return go('zone',x,y)}
-  const mate=G.vs.sd===2&&G.ps.find(o=>o!==p&&o.tm===p.tm&&!o.down);
+  const mate=G.vs.sd>1&&mates(p).filter(o=>o!==p).sort((a,c)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(c.x-p.x,c.y-p.y))[0];
   if(q&&(low&&pw(q)>pw(p)*.7||pw(q)>pw(p)*2.1)&&Math.random()<Q.d+.15){/* away from him, best into a bush */
     let at=null,c0=1e9;for(let k=0;k<26;k++){const a=rnd(6.283),R=rnd(50,130),x=p.x+Math.cos(a)*R,y=p.y+Math.sin(a)*R;if(x<T+8||y<T+8||x>W-T-8||y>H-T-8||hits(x,y,5)||!inZ(x,y))continue;const c=-Math.hypot(x-q.x,y-q.y)-(G.bu[cell(x,y)]?45:0);if(c<c0){c0=c;at=[x,y]}}if(at)return go('flee',...at)}
   if(q)return go('fight',q.x,q.y);
@@ -2106,13 +2108,13 @@ let ch=CHARS[store.ch]&&!CHARS[store.ch].god?store.ch:0;
 for(const el of document.querySelectorAll('.rls'))el.innerHTML=Object.values(ROLES).map(o=>`<span><img src="${o.u}" alt="">${o.name}</span>`).join('');
 let blessed=false; /* true after the ten taps, until the page is closed */
 const face=c=>{if(!c.m.hat)return c.m.down0;if(c.pic)return c.pic;const o=c.pic=document.createElement('canvas');o.width=20;o.height=28;matan(o.getContext('2d'),10,28,'down',1,0,null,c.m);return o};
-/* what is different when players fight each other, written on the cards there and under them in the room. m: 1 one against one, 2 showdown alone, 3 showdown in pairs. No text: nothing changes.
+/* what is different when players fight each other, written on the cards there and under them in the room. m: 1 one against one, 2 showdown alone, 3 showdown in pairs, 4 in threes. No text: nothing changes.
    A character in PVPO has nothing left of the usual description, so only this is shown */
 const PVP={matan:()=>`האיימבוט ${VS.gl} שניות במקום ${SEE.t}`,israel:()=>`הנסיעה ${Math.round(VS.car)} שניות במקום ${CAR.t}`,eran:m=>m>1?'התרנגולים תוקפים רק את מי שהוא רואה':'',
- pantia:m=>`הקיפאון ${VS.stun} שניות במקום ${FEAR}${m>1?', ורק למי שקרוב':''}`,franpas:m=>'לב מהארגז מרפא רק חצי לב'+(m>2?', וגם השותף יכול לפתוח ארגזים':''),eyal:m=>(m<3?'הזיתים רק בשבילו. ':'')+'הסטייק מרפא לב אחד ולא הכול',
+ pantia:m=>`הקיפאון ${VS.stun} שניות במקום ${FEAR}${m>1?', ורק למי שקרוב':''}`,franpas:m=>'לב מהארגז מרפא רק חצי לב'+(m>3?', וגם השותפים יכולים לפתוח ארגזים':m>2?', וגם השותף יכול לפתוח ארגזים':''),eyal:m=>(m<3?'הזיתים רק בשבילו. ':'')+'הסטייק מרפא לב אחד ולא הכול',
  bar:m=>[m>1?'השירים מעיפים רק את מי שקרוב':'',m<3?'הקצב רק בשבילו':''].filter(Boolean).join('. '),nehorai:m=>`ההיעלמות ${VS.hide} שניות במקום ${HIDE.t}${m<3?', ורק בשבילו':''}`,
  ofir:m=>m<3?'החיידקים שומרים רק עליו, או תוקפים':'',aviv:m=>m>1?'הז׳יטונים מרפאים במקום לתת כסף':'',liran:()=>'אי אפשר להקריב את כל הלבבות',hiham:()=>`קונג פו ${KF.vs} שניות במקום ${Math.round(KF.t)}, ואפשר לפגוע בו`,
- ryan:m=>m<3?'הפיצה מרפאת רק אותו, ופחות מלב':'הפיצה מרפאת אותו ואת השותף, ופחות מלב',nitzan:m=>`מחזיר את עצמו${m>2?' ואת השותף':''} ${RW.t===4?'ארבע':RW.t} שניות אחורה, למקום וללבבות שהיו ${m>2?'להם':'לו'}. בלי הצלה ממוות`,uri:m=>`פותח סביבו בית כנסת קטן ל־${Math.round(HV.t*2)/2} שניות: יריות מבחוץ לא נכנסות, ${m>2?'והוא והשותף מתרפאים בפנים':'והוא מתרפא בפנים'}`,
+ ryan:m=>m<3?'הפיצה מרפאת רק אותו, ופחות מלב':`הפיצה מרפאת אותו ואת ${m>3?'השותפים':'השותף'}, ופחות מלב`,nitzan:m=>`מחזיר את עצמו${m>3?' ואת השותפים':m>2?' ואת השותף':''} ${RW.t===4?'ארבע':RW.t} שניות אחורה, למקום וללבבות שהיו ${m>2?'להם':'לו'}. בלי הצלה ממוות`,uri:m=>`פותח סביבו בית כנסת קטן ל־${Math.round(HV.t*2)/2} שניות: יריות מבחוץ לא נכנסות, ${m>3?'והוא והשותפים מתרפאים בפנים':m>2?'והוא והשותף מתרפאים בפנים':'והוא מתרפא בפנים'}`,
  rotem:()=>`הפינג פונג ${PNG.vs} שניות במקום ${PNG.t}`,
  asif:()=>`בונה ${NIN.vs} שניות, והקירות חוסמים רק חלק מהפגיעות`,
  akalu:m=>m<3?'מתחזק ומתרפא לבד, והיריבים לא מתבלבלים':'היריבים לא מתבלבלים'},PVPO=['nitzan','uri'];
@@ -2136,7 +2138,7 @@ for(const n of['resize','orientationchange'])addEventListener(n,()=>{if(G)turned
    The host simulates everything and sends up to 20 snapshots a second. A guest walks on their own phone and sends position and aim.
    Guests talk only to the host. NET.gs on the host lists them: {sid, c: connection, ch, nm, on: plays now, seat: place in G.ps}.
    Whoever knocks in the middle of a game waits, and comes in with the next room. */
-const VER=20,MAXP=4,seats=n=>sdOf(n.vs)?10:n.vs?2:MAXP,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/Kumtot_Game/',coopOK=!window.claude&&!!window.RTCPeerConnection;
+const VER=21,MAXP=4,seats=n=>sdOf(n.vs)?sdN(sdOf(n.vs)):n.vs?2:MAXP,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/Kumtot_Game/',coopOK=!window.claude&&!!window.RTCPeerConnection;
 let libP=null;
 const lib=()=>window.Peer?Promise.resolve():libP=libP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=ok;s.onerror=()=>{libP=null;s.remove();no()};document.head.append(s)}),
  stat=t=>$('cs').textContent=t,
@@ -2183,11 +2185,11 @@ function greet(n,c,m){ /* a guest knocks, and keeps knocking until the game star
 const goMsg=(n,g)=>({t:'go',vs:vsNo(n.vs),run:n.run,chs:n.chs,nms:n.nms,you:g.seat,b:g.b});
 /* host: tell the waiting guests who is in the room, and show it here too */
 function lobby(){const n=NET;if(!n?.host)return;const L=[[ch,myName()],...n.gs.map(g=>[g.ch,g.nm])];n.gs.forEach((g,i)=>{if(!g.on)sendTo(g.c,{t:'lob',ps:L,you:i+1,wait:n.on,vs:vsNo(n.vs),l:botLv})});
-  if(n.on||!n.up)return;const sd=sdOf(n.vs),k=n.gs.length;paintLobby(L,0);$('cg').disabled=!n.gs.length&&!sd;stat(sd?k>=9?'החדר מלא, אפשר להתחיל!':(k?(10-k-1)+' בוטים ישלימו את החסרים. ':'מחכים לחברים. את מי שחסר משלימים בוטים. ')+(sd===2&&k>1?'לוחצים על חבר כדי שיהיה בזוג שלך.':''):n.vs?n.gs.length?'היריב כאן, אפשר להתחיל!':'מחכים ליריב. אפשר לצאת לרגע לשלוח את הקישור ולחזור לכאן.':n.gs.length>=MAXP-1?'כולם כאן, אפשר להתחיל!':n.gs.length?'אפשר להתחיל, או לחכות לעוד חברים.':'מחכים לחברים. אפשר לצאת לרגע לשלוח את הקישור ולחזור לכאן.')}
+  if(n.on||!n.up)return;const sd=sdOf(n.vs),k=n.gs.length;paintLobby(L,0);$('cg').disabled=!n.gs.length&&!sd;stat(sd?k>=seats(n)-1?'החדר מלא, אפשר להתחיל!':(k?(seats(n)-k-1===1?'בוט אחד ישלים את מי שחסר. ':seats(n)-k-1+' בוטים ישלימו את החסרים. '):'מחכים לחברים. את מי שחסר משלימים בוטים. ')+(sd>1&&k>=sd?`לוחצים על חבר כדי שיהיה ${sd>2?'בשלישייה':'בזוג'} שלך.`:''):n.vs?n.gs.length?'היריב כאן, אפשר להתחיל!':'מחכים ליריב. אפשר לצאת לרגע לשלוח את הקישור ולחזור לכאן.':n.gs.length>=MAXP-1?'כולם כאן, אפשר להתחיל!':n.gs.length?'אפשר להתחיל, או לחכות לעוד חברים.':'מחכים לחברים. אפשר לצאת לרגע לשלוח את הקישור ולחזור לכאן.')}
 let lobSig='';
 function paintLobby(L,you){$('coop').classList.add('lob');const k=JSON.stringify([L,you,duel,!!NET?.host]);if(k===lobSig&&$('lb').childElementCount)return;lobSig=k;const u=$('lb');u.textContent='';
-  const sd=sdOf(duel),N=seats({vs:duel});for(let i=0;i<N;i++){const li=document.createElement('li'),a=L[i],C=a&&(CHARS[a[0]]||CHARS[0]);if(!a){li.className='e';li.textContent=sd?'בוט':duel?'מחכים ליריב':'מקום פנוי';if(sd===2)li.style.borderColor=SDC[i>>1]}
-    else{const m=new Image(),d=document.createElement('div'),b=document.createElement('b'),nm=cleanName(String(a[1]||''));li.style.setProperty('--c',sd===2?SDC[i>>1]:sd?SDC[i%5]:PC[i]);if(sd===2&&NET?.host&&i>1){li.className='pk';li.onclick=()=>{const g=NET?.gs;if(!g||g.length<i)return;[g[0],g[i-1]]=[g[i-1],g[0]];lobSig='';lobby()}}m.src=face(C).toDataURL();m.alt='';b.textContent=nm||C.name;b.dir='auto';d.append(b,[nm&&nm!==C.name?C.name:'',i===you?'זה אני':''].filter(Boolean).join(', '));li.append(m,d)}
+  const sd=sdOf(duel),N=seats({vs:duel});for(let i=0;i<N;i++){const li=document.createElement('li'),a=L[i],C=a&&(CHARS[a[0]]||CHARS[0]);if(!a){li.className='e';li.textContent=sd?'בוט':duel?'מחכים ליריב':'מקום פנוי';if(sd>1)li.style.borderColor=SDC[Math.floor(i/sd)]}
+    else{const m=new Image(),d=document.createElement('div'),b=document.createElement('b'),nm=cleanName(String(a[1]||''));li.style.setProperty('--c',sd?SDC[Math.floor(i/sd)%5]:PC[i]);if(sd>1&&NET?.host&&i>=sd){li.className='pk';li.onclick=()=>{const g=NET?.gs;if(!g||g.length<i)return;const x=g[i-1];g[i-1]=g[sd-2];for(let j=sd-2;j>0;j--)g[j]=g[j-1];g[0]=x;lobSig='';lobby()}}m.src=face(C).toDataURL();m.alt='';b.textContent=nm||C.name;b.dir='auto';d.append(b,[nm&&nm!==C.name?C.name:'',i===you?'זה אני':''].filter(Boolean).join(', '));li.append(m,d)}
     u.append(li)}}
 /* host, on the way into a room: whoever was waiting comes in, into the place of somebody who left if there is one */
 function seatNew(){const n=NET,L=[];if(!n.host||!G.n)return L;for(const g of n.gs)if(!g.on){let i=G.ps.findIndex(p=>p.gone);if(i<0)i=G.ps.length;if(i>=MAXP)break;
@@ -2212,7 +2214,7 @@ function joinRoom(code){const n=newNet(false);n.code=code;n.sid=Math.random().to
   const back=t=>{if(NET===n){netClose();$('coop').classList.remove('far','lob');$('cw').hidden=true;$('cj').hidden=false;stat(t)}},hi=()=>hiMsg(n);
   const got=(m,c)=>{if(NET!==n||!m)return;if(n.on){if(c!==n.conn&&!c.relay&&n.conn?.relay)n.conn=c;if(c===n.conn)hear(m);return}
     if(m.t==='full')return back('החדר מלא.');if(m.t==='old')return back('יש לכם גרסאות שונות של המשחק. כולם צריכים לרענן את העמוד.');
-    if(m.t==='lob'&&Array.isArray(m.ps)){n.conn=c;n.lob=Date.now();$('coop').classList.add('far');$('cw').hidden=false;{const v=VSN[m.vs]||false,sd=sdOf(v);if(duel!==v)mode1(v);paintLobby(m.ps,m.you);stat((sd?`${sd===2?'זוגות':'סולו'}, הבוטים ברמה: ${(LV[m.l]||LV[1]).name}. `:'')+(m.wait?sd?'הקרב כבר התחיל. נכנסים לקרב הבא.':'המשחק כבר התחיל. נכנסים אליו בחדר הבא.':'הצטרפת! מחכים שמי שפתח את החדר יתחיל.'))}return}
+    if(m.t==='lob'&&Array.isArray(m.ps)){n.conn=c;n.lob=Date.now();$('coop').classList.add('far');$('cw').hidden=false;{const v=VSN[m.vs]||false,sd=sdOf(v);if(duel!==v)mode1(v);paintLobby(m.ps,m.you);stat((sd?`${SDW[sd]}, הבוטים ברמה: ${(LV[m.l]||LV[1]).name}. `:'')+(m.wait?sd?'הקרב כבר התחיל. נכנסים לקרב הבא.':'המשחק כבר התחיל. נכנסים אליו בחדר הבא.':'הצטרפת! מחכים שמי שפתח את החדר יתחיל.'))}return}
     if(m.t==='bye'&&c===n.conn)return back('החדר נסגר.');
     if(m.t==='go'||m.t==='s'){n.conn=c;clearTimeout(n.tr);hear(m)}};
   const backup=()=>{if(NET!==n||n.on||n.links.length)return;n.links=RELAYS.map(u=>{let c;const l=relay(u,TP+code+'/g/'+n.sid,l=>{c=c||via(l,TP+code+'/h',n.sid);if(!n.on)c.send(hi())},p=>{if(p?.s===n.sid)got(p.m,c)});l.hi=()=>{if(l.open&&!n.on)c?.send(hi())};return l})};
@@ -2228,11 +2230,11 @@ function joinRoom(code){const n=newNet(false);n.code=code;n.sid=Math.random().to
     if(P&&!P.destroyed){if(P.disconnected){try{P.reconnect()}catch(e){}}else if(!c||!c.open&&Date.now()-c.at>15000)dial()}
     if(t>25000&&!late){late=true;stat('עדיין לא מוצאים את חדר '+code+'. בודקים את הקוד, ושהחבר נמצא במסך המשחק. ממשיכים לנסות...')}else if(t>8000&&!late)stat('מחכים שהחבר יהיה במסך המשחק...')};n.tr=setTimeout(beat,2500)}
 function hostStart(){const n=NET;if(!n?.host)return;const sd=sdOf(n.vs);if(!n.gs.length&&!sd)return;if(n.vs&&[ch,...n.gs.map(g=>g.ch)].some(c=>CHARS[c].god)){(mode==='over'?t=>$('fr').textContent=t:stat)('דויטש האלוהי חזק מדי לקרב הזה. בוחרים דמות אחרת.');return}n.on=true;n.q=[];n.a=0;n.run=(n.run||0)+1;n.gs.forEach((g,i)=>Object.assign(g,{seat:i+1,on:true,b:0,idle:0,q:[],lg:[],rm:null}));
-  n.chs=[ch,...n.gs.map(g=>g.ch)];n.nms=[myName(),...n.gs.map(g=>g.nm)];n.bts=null;if(sd){const C=crew(n.chs.map((c,i)=>[c,n.nms[i]]));n.chs=C.map(a=>a.ch);n.nms=C.map(a=>a.nm);n.bts=C.map(a=>a.bt)}for(const g of n.gs)sendTo(g.c,goMsg(n,g));newRun()}
+  n.chs=[ch,...n.gs.map(g=>g.ch)];n.nms=[myName(),...n.gs.map(g=>g.nm)];n.bts=null;if(sd){const C=crew(n.chs.map((c,i)=>[c,n.nms[i]]),sd);n.chs=C.map(a=>a.ch);n.nms=C.map(a=>a.nm);n.bts=C.map(a=>a.bt)}for(const g of n.gs)sendTo(g.c,goMsg(n,g));newRun()}
 const mkps=m=>m.chs.map((c,i)=>Object.assign(mkp(CHARS[c]?c:0),{nm:m.nms?.[i]||''}));
 /* guest: a new run has started */
 function begin(m){const n=NET;n.on=true;n.run=m.run;n.last=0;n.again=false;n.mine=undefined;clearTimeout(n.tr);const q=mkps(m);n.seat=m.you;if(!q[m.you])return;
-  const sd=Array.isArray(m.vs)?m.vs[7]||0:sdOf(VSN[m.vs]);duel=sd?VSN[sd+1]:!!m.vs;if(sd)q.forEach((p,i)=>p.tm=sd===2?i>>1:i);G={gb:sd?1:0,vs:m.vs?{w:[0,0],r:0,st:'shop',t:0,rd:[0,0],fo:-1,sd}:null,n:0,hc:[],gm:[],bb:[],dv:[],cf:0,pz:[],ch:[],gho:null,gl:m.b||0,score:0,max:4,got:[],up:{rate:0,dmg:0,speed:0},ps:q,p:q[m.you],en:[],sh:[],ev:[],fx:[],pk:[],al:[],dc:[],ck:[],bx:[],ol:[],ey:[],cr:[],hc:[],gm:[],bb:[],dv:[],cf:0,pz:[],ch:[],gho:null,su:0,sf:0,hv:[],fear:0,st:null,sp:null,bm:null,rg:[],tx:[],bz:[],flash:null,stop:0,intro:0,ob:new Set(),doors:[],clear:false,t:0,boss:null};
+  const sd=Array.isArray(m.vs)?m.vs[7]||0:sdOf(VSN[m.vs]);duel=sd?VSN[sd+1]:!!m.vs;if(sd)q.forEach((p,i)=>p.tm=Math.floor(i/sd));G={gb:sd?1:0,vs:m.vs?{w:[0,0],r:0,st:'shop',t:0,rd:[0,0],fo:-1,sd}:null,n:0,hc:[],gm:[],bb:[],dv:[],cf:0,pz:[],ch:[],gho:null,gl:m.b||0,score:0,max:4,got:[],up:{rate:0,dmg:0,speed:0},ps:q,p:q[m.you],en:[],sh:[],ev:[],fx:[],pk:[],al:[],dc:[],ck:[],bx:[],ol:[],ey:[],cr:[],hc:[],gm:[],bb:[],dv:[],cf:0,pz:[],ch:[],gho:null,su:0,sf:0,hv:[],fear:0,st:null,sp:null,bm:null,rg:[],tx:[],bz:[],flash:null,stop:0,intro:0,ob:new Set(),doors:[],clear:false,t:0,boss:null};
   $('intro').hidden=true;slide=null;setUlt();show('play')}
 /* host: repeat the screens that have no snapshots */
 setInterval(()=>{const n=NET;if(!n?.host)return;const old=n.gs.filter(g=>!g.on&&Date.now()-g.at>13000);if(old.length)n.gs=n.gs.filter(g=>!old.includes(g));lobby();if(!n.on)return;if(mode==='over'&&fin)post({t:'over',run:n.run,sc:fin.score,w:fin.w});else if(mode==='pause')post({t:'pause',v:true,nm:n.pn})},700);
@@ -2305,7 +2307,7 @@ function sync(m){const sig=()=>G.p.hp+'|'+G.score+'|'+G.p.cash+'|'+G.p.sh.join('
   m.p.forEach((r,i)=>{if(!G.ps[i]||G.ps[i]!==G.p&&(m.chs&&G.ps[i].ch!==m.chs[i]||G.ps[i].gone&&!r[16]))G.ps[i]=mkps(m)[i];const p=G.ps[i],me=p===G.p,warp=r[14]!==p.wz,car=r[10]>=0?p.car||{d:CD[r[10]],vx:DV[CD[r[10]]][0]*CAR.v*.7,vy:DV[CD[r[10]]][1]*CAR.v*.7}:null;if(car){car.t=r[17];if(!me)car.d=CD[r[10]]}
     if(warp||me&&r[8]&&!p.down){p.x=r[0];p.y=r[1]}p.tx=r[0];p.ty=r[1];p.wz=r[14];
     if(!me||r[8]){p.dir=DIRS[r[2]];p.fx=r[3];p.walk=r[4]}
-    p.hp=r[5];p.inv=r[6];p.ult=r[7];p.down=r[8];p.rev=r[9];p.car=car;p.shine=r[11];p.stun=r[12];p.wear=r[13]===-2?BARE:BERETS[r[13]]||null;p.fast=r[15];p.gone=r[16];p.bf=r[18]?{k:r[18][0],t:r[18][1]}:null;p.gl=r[19];p.cash=r[20]||0;p.sh=r[21]?[...r[21]].map(Number):[];p.mu=r[22]?r[22][0]:0;p.mb=r[22]?r[22][1]:1;p.so=(r[23]||0)-1;p.iv=r[24]||0;p.gd=r[25]||0;p.ht=r[26]?.08:0;p.bo=(r[27]||0)-1;p.wp=r[28]?{k:r[28][0],t:r[28][1]}:null;p.kf=r[29]?r[29][0]:0;p.kk=r[29]?r[29][1]:0;p.png=r[29]?r[29][2]:0;p.nt=r[29]?r[29][3]:0;p.nl=r[29]?r[29][4]:0;p.am=r[29]?r[29][5]:0;p.ak=r[29]?r[29][6]:0;if(r[30]){[p.cu,p.ki,p.pl]=r[30];p.rt=r[30][3]>0?p.rt>0&&Math.abs(p.rt-r[30][3])<1?p.rt:r[30][3]:0;p.rv=r[30][4]?.2:0;p.ai=r[30][5];p.wb=r[30][6]-1;p.tm=G.vs.sd===2?i>>1:i}if(p.kk>0){p.dir='side';p.fx=r[3];p.face=.25}});G.gm=match(G.gm,m.gm||[],1,r=>({k:r[3],w:rnd(9)})).map(([o,r])=>{o.on=r[4];return o});G.hv=(m.hv||[]).map(([x,y,t,i])=>({x,y,t,p:G.ps[i]||G.p}));G.hc=(m.hc||[]).map(([x,y,t])=>({x,y,t}));G.gho=m.gh?{x:m.gh[0],y:m.gh[1]}:null;if(m.sp&&!G.sp)G.sp={t:0};G.fear=m.fe;if(m.st&&!G.st)G.st={x:m.st[0],y:m.st[1],t:0};
+    p.hp=r[5];p.inv=r[6];p.ult=r[7];p.down=r[8];p.rev=r[9];p.car=car;p.shine=r[11];p.stun=r[12];p.wear=r[13]===-2?BARE:BERETS[r[13]]||null;p.fast=r[15];p.gone=r[16];p.bf=r[18]?{k:r[18][0],t:r[18][1]}:null;p.gl=r[19];p.cash=r[20]||0;p.sh=r[21]?[...r[21]].map(Number):[];p.mu=r[22]?r[22][0]:0;p.mb=r[22]?r[22][1]:1;p.so=(r[23]||0)-1;p.iv=r[24]||0;p.gd=r[25]||0;p.ht=r[26]?.08:0;p.bo=(r[27]||0)-1;p.wp=r[28]?{k:r[28][0],t:r[28][1]}:null;p.kf=r[29]?r[29][0]:0;p.kk=r[29]?r[29][1]:0;p.png=r[29]?r[29][2]:0;p.nt=r[29]?r[29][3]:0;p.nl=r[29]?r[29][4]:0;p.am=r[29]?r[29][5]:0;p.ak=r[29]?r[29][6]:0;if(r[30]){[p.cu,p.ki,p.pl]=r[30];p.rt=r[30][3]>0?p.rt>0&&Math.abs(p.rt-r[30][3])<1?p.rt:r[30][3]:0;p.rv=r[30][4]?.2:0;p.ai=r[30][5];p.wb=r[30][6]-1;p.tm=Math.floor(i/G.vs.sd)}if(p.kk>0){p.dir='side';p.fx=r[3];p.face=.25}});G.gm=match(G.gm,m.gm||[],1,r=>({k:r[3],w:rnd(9)})).map(([o,r])=>{o.on=r[4];return o});G.hv=(m.hv||[]).map(([x,y,t,i])=>({x,y,t,p:G.ps[i]||G.p}));G.hc=(m.hc||[]).map(([x,y,t])=>({x,y,t}));G.gho=m.gh?{x:m.gh[0],y:m.gh[1]}:null;if(m.sp&&!G.sp)G.sp={t:0};G.fear=m.fe;if(m.st&&!G.st)G.st={x:m.st[0],y:m.st[1],t:0};
   G.en=match(G.en,m.e,2,r=>{const k=EK[r[1]],b=k==='boss',B=BOSSES[r[22]];return{k,a:rnd(9),B:b?B:null,r:b?B.r:{disk:6,hoger:7,doh:7,ptor:8}[k]}}).map(([e,r])=>{[,,,,e.hp,e.max,e.born,e.hit,e.fz,e.sl,e.al,e.z,e.wind,e.jump,e.ga]=r;e.hit=e.hit?.06:0;e.aim=r[15]?{t:r[15][0],a:r[15][1],fan:r[15][2],ls:r[15][3],on:r[15][4],w:r[15][5]||0,h:r[15][6]}:null;e.vx=r[16]?1:0;e.own=r[23]??-1;if(e.k==='ptor')e.sh=r[21];if(e.k==='boss'){e.fm=r[17];e.ph=r[18];e.tp=r[19];e.up=r[20];e.sh=r[21];e.r=fo(e).r;if(Math.hypot(e.tx-e.x,e.ty-e.y)>44){e.x=e.tx;e.y=e.ty}}return e});
   G.boss=G.en.find(e=>e.k==='boss')||null;
   const shot=([s,r])=>{s.vx=r[3];s.vy=r[4];return s};
@@ -2337,7 +2339,7 @@ function guest(dt){const p=G.p,k=1-Math.exp(-dt*16),glide=o=>{o.x+=(o.tx-o.x)*k;
 $('co').onclick=()=>{audio();mode1(false);openCoop()};$('vs').onclick=()=>{audio();mode1(true);openCoop()};$('sd').onclick=()=>{audio();mode1(sdOf(duel)?duel:'s1');openCoop()};
 $('sdg').onclick=()=>{audio();if(CHARS[ch].god){stat('דויטש האלוהי חזק מדי לשואודאון. בוחרים דמות אחרת.');return}netClose();newRun()};
 /* whoever opened the room can still change the kind and the bots while everybody waits */
-const setOpt=()=>{opts();if(NET?.host&&!NET.on){NET.vs=duel;lobSig='';lobby()}};for(const b of $('sdm').children)b.onclick=()=>{duel=b.dataset.v;setOpt()};for(const b of $('sdl').children)b.onclick=()=>{botLv=+b.dataset.l;setOpt()};for(const e of $('vb').querySelectorAll('button'))e.onclick=()=>{audio();botLv=+e.dataset.l;if(CHARS[ch].god){stat('דויטש האלוהי חזק מדי לאחד נגד אחד. בוחרים דמות אחרת.');return}duel='bot';netClose();newRun()};$('cb').onclick=()=>{netClose();show('menu')};$('mk').onclick=()=>{audio();hostRoom()};$('cg').onclick=()=>{audio();hostStart()};
+const setOpt=()=>{opts();if(NET?.host&&!NET.on){NET.vs=duel;lobSig='';lobby()}};for(const b of $('sdm').children)b.onclick=()=>{mode1(b.dataset.v);setOpt()};for(const b of $('sdl').children)b.onclick=()=>{botLv=+b.dataset.l;setOpt()};for(const e of $('vb').querySelectorAll('button'))e.onclick=()=>{audio();botLv=+e.dataset.l;if(CHARS[ch].god){stat('דויטש האלוהי חזק מדי לאחד נגד אחד. בוחרים דמות אחרת.');return}duel='bot';netClose();newRun()};$('cb').onclick=()=>{netClose();show('menu')};$('mk').onclick=()=>{audio();hostRoom()};$('cg').onclick=()=>{audio();hostStart()};
 vsCards();$('jf').onsubmit=e=>{e.preventDefault();audio();const c=$('code').value.replace(/\D/g,'');if(c.length!==5){stat('הקוד הוא חמש ספרות');return}$('code').blur();joinRoom(c)};
 $('inv').onclick=async()=>{const url=(location.protocol==='file:'||location.host==='gamemode4777.github.io'?HOME:location.origin+location.pathname)+'?join='+NET?.code,t='בואו לשחק איתי במשחק הכומתות:';
   try{if(navigator.share)await navigator.share({title:'משחק הכומתות',text:t,url});else{await navigator.clipboard.writeText(t+' '+url);stat('הקישור הועתק, שולחים אותו לחברים')}}catch(e){if(e.name!=='AbortError')stat('ההעתקה נחסמה. שולחים לחברים את הקוד '+NET?.code)}};
