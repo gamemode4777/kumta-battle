@@ -371,76 +371,68 @@ const PFACE=['...HHHHHHHH...','..HHhHHHhHHH..','..HHHHHHHHHH..','.hHHHHHHHHHHh.'
 /* Franpas: shaved sides, thick eyebrows, thin moustache and a short beard along the jaw, big smile */
 const RFACE=['....HHHHHH....','..HHHHHHHHHH..','.hHHHHHHHHHHh.','.hHHHHHHHHHHh.','hhSSLLLSSSSShh','hSSLLSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','bSSSbbbbbbSSSb','bbSSMWWWWMSSbb','.bbbbMMMMbbbb.'],
  RBACK=['....HHHHHH....','..HHHHHHHHHH..','.hHHHHHHHHHHh.','.hHHHHHHHHHHh.','hhHHHHHHHHHHhh','hhhHHHHHHHHhhh','ShhhHHHHHHhhhS','SShhhhhhhhhhSS','sSShhhhhhhhSSs','sSSSssssssSSSs','.sSSSSSSSSSSs.','..ssssssssss..'];
-/* Eyal: short dark hair, thick eyebrows, moustache and goatee with clean cheeks, dark army coat with a zipper, gold chain */
+/* Eyal: short dark hair, thick eyebrows, moustache and goatee with clean cheeks */
 const AFACE=['...HHHHHHHH...','..HHhHHHHHHH..','.HHHHHHHHHHHH.','.HHHHHHHHHHHH.','.hSSSSSSSSSSh.','hSLLSSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','sSSSbbbbbbSSSs','.SSSbMMMMbSSS.','..sSbbbbbbSs..'],
- ABACK=['...HHHHHHHH...','..HHhHHHHHHH..','.HHHHHHHHHHHH.','.HHHHHHHHHHHH.','.HHHHHHHHHHHH.','hHHHHHHHHHHHHh','ShHHHHHHHHHHhS','ShhHHHHHHHHhhS','sShhhhhhhhhhSs','sSSSssssssSSSs','.sSSSSSSSSSSs.','..ssssssssss..'],
- coat=(b,d)=>[d==='up'?'...ClCCCCCC...':d==='side'?'...CClCCNCC...':'...CCSNNSCC...',d==='up'?'..CClCCCCCcC..':d==='side'?'..CClCCCZCcC..':'..CClCCZCCcC..',d==='up'?'..SCCCCCCccS..':d==='side'?'..SCCCCCZccS..':'..SCCCCZCccS..',...b.slice(3)];
-/* Bar: short dark hair, heavy eyebrows, sleepy eyes, thin moustache and a small patch under the lip, stud earrings, green jacket, silver chain with a star */
-const KFACE=['...HHHHHHHH...','..HHhHHHhHHH..','.HHHHHHHHHHHH.','.hHHHHHHHHHHh.','.hSSSSSSSSSSh.','hSLLSSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','TSSSSSssSSSSST','sSSSSbbbbSSSSs','.SSSSMMMMSSSS.','..sSbSbbSbSs..'],
- star=(b,d)=>{const q=coat(b,d);if(d!=='up'){q[0]=q[0].replace('Z','C');q[1]=d==='side'?'..CClCCCTcCC..':'..CClCTTCcCC..'}return q};
+ ABACK=['...HHHHHHHH...','..HHhHHHHHHH..','.HHHHHHHHHHHH.','.HHHHHHHHHHHH.','.HHHHHHHHHHHH.','hHHHHHHHHHHHHh','ShHHHHHHHHHHhS','ShhHHHHHHHHhhS','sShhhhhhhhhhSs','sSSSssssssSSSs','.sSSSSSSSSSSs.','..ssssssssss..'];
+/* Bar: short dark hair, heavy eyebrows, sleepy eyes, thin moustache and a small patch under the lip, stud earrings */
+const KFACE=['...HHHHHHHH...','..HHhHHHhHHH..','.HHHHHHHHHHHH.','.hHHHHHHHHHHh.','.hSSSSSSSSSSh.','hSLLSSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','TSSSSSssSSSSST','sSSSSbbbbSSSSs','.SSSSMMMMSSSS.','..sSbSbbSbSs..'];
 /* the Isuf beret folded under the left shoulder strap (Eyal, Bar): 1 orange, 2 sand, 3 brown, 4 the badge */
 const fold={1:'#c56c32',2:'#fbd48c',3:'#8f5426',4:'#e0302c'},strap=(rows,d)=>{const b=rows.map(q=>[...q]),L=d==='up'?[[0,0,'2122'],[0,1,'1221'],[1,2,'21']]:[[10,0,'2212'],[9,1,'21421'],[10,2,'1223']];for(const[x,y,t]of L)[...t].forEach((k,i)=>b[y][x+i]=k);return b.map(q=>q.join(''))};
 /* Deutsch: short dark hair, thick eyebrows, wide open eyes, thin moustache and a short beard along the jaw, silver chain. He always wears his pink paper crown */
 const DFACE=['...HHHHHHHH...','..HHhHHHhHHH..','.HHHHHHHHHHHH.','.hHHHHHHHHHHh.','.hSSSSSSSSSSh.','hSLLSSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','bSSSbbssbbSSSb','bbSSSMMMMSSSbb','.bbbbbbbbbbbb.'],
  CROWN=make(['......pp......','.p...pppp...p.','.pp.pppppp.pp.','.qppppbbppppp.','.qpppbppbpppp.','.qpppbppbppPp.','.qppppbbppPPp.','.PPPPPPPPPPPP.'],{p:'#ff9fb6',q:'#ffc4d2',P:'#e27a96',b:'#4a4fa8'});
-/* Nehorai: short brown hair, rosy cheeks, thin gold glasses, black kippah, brown dress uniform over a white shirt */
+/* Nehorai: short brown hair, rosy cheeks, thin gold glasses, black kippah */
 const NFACE=['...HHHHHHHH...','..HHhHHHhHHH..','.HHHhHHHHHhHH.','.hHHHHHHHHHHh.','.hSHSSSSSSHSh.','hSLLSSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','sPPSSSSSSSSPPs','.SPSSMWWMSSPS.','..sSSSMMSSSs..'],
- NBACK=['...ZZZZZZZZ...','..HZzZZZZZZH..','.HHZZZZZZZZHH.','.HHHZZZZZZHHH.','.HHHHHHHHHHHH.','hHHHHHHHHHHHHh','ShHHHHHHHHHHhS','ShhHHHHHHHHhhS','sShhhhhhhhhhSs','sSSSssssssSSSs','.sSSSSSSSSSSs.','..ssssssssss..'],
- dressU=(b,d)=>d==='up'?b:[d==='side'?'...GlGGSNSG...':'...GGSNNSGG...',d==='side'?'..GGlGGNGGgG..':'..GGlGNNGGgG..',d==='side'?'..SGGGYGGggS..':'..SGYGgGYggS..',...b.slice(3)];
-/* Ofir: buzz cut, high forehead, thick eyebrows, moustache and a beard along the jaw, brown winter coat with a dark sling across it */
-const OFACE=['....HHHHHH....','..HHHHHHHHHH..','.hHHHHHHHHHHh.','.hHHSSSSSSHHh.','hhSSLLLSSSSShh','hSSLLSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','bSSSSbbbbSSSSb','bbSSbMMMMbSSbb','.bbbbbbbbbbbb.'],
- sling=(b,d)=>{const q=coat(b,d).map(o=>[...o]);for(const[x,y]of d==='up'?[[4,0],[6,1],[8,2]]:[[8,1],[6,2],[4,3]])q[y][x]=q[y][x+1]='V';return q.map(o=>o.join(''))};
-/* Aviv: short black hair with faded sides, thick eyebrows, moustache, a small beard on the chin and stubble along the jaw, wide smile, gold chain, dark green army coat */
+ NBACK=['...ZZZZZZZZ...','..HZzZZZZZZH..','.HHZZZZZZZZHH.','.HHHZZZZZZHHH.','.HHHHHHHHHHHH.','hHHHHHHHHHHHHh','ShHHHHHHHHHHhS','ShhHHHHHHHHhhS','sShhhhhhhhhhSs','sSSSssssssSSSs','.sSSSSSSSSSSs.','..ssssssssss..'];
+/* Ofir: buzz cut, high forehead, thick eyebrows, moustache and a beard along the jaw */
+const OFACE=['....HHHHHH....','..HHHHHHHHHH..','.hHHHHHHHHHHh.','.hHHSSSSSSHHh.','hhSSLLLSSSSShh','hSSLLSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','bSSSSbbbbSSSSb','bbSSbMMMMbSSbb','.bbbbbbbbbbbb.'];
+/* Aviv: short black hair with faded sides, thick eyebrows, moustache, a small beard on the chin and stubble along the jaw, wide smile */
 const VFACE=['...HHHHHHHH...','..HHHhHHHHHH..','.HHHHHHHHHHHH.','.hHHHHHHHHHHh.','.hhSSSSSSSShh.','hSLLSSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','uSSSbbbbbbSSSu','uuSSMWWWWMSSuu','.uuusbbbbsuuu.'];
-/* Liran: straight brown hair combed down over the forehead, fair skin, angry eyebrows, thin light moustache and a few hairs on the chin, olive army coat over a fleece collar */
+/* Liran: straight brown hair combed down over the forehead, fair skin, angry eyebrows, thin light moustache and a few hairs on the chin */
 const LFACE=['...HHHHHHHH...','..HHhHHHHhHH..','.HHhHHhHHhHHH.','.HHhHHhHHHHHH.','.hHHHHhHHHHSh.','hSSHSHHSHSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','sPSSbbbbbbSSPs','.SSSSMMMMSSSS.','..sSSSbbSSSs..'],
- LBACK=['...HHHHHHHH...','..HHHhHHhHHH..','.HHHHhHHhHHHH.','.HHhHHHHHHhHH.','.hHhHHHHHHhHh.','hHHHHHHHHHHHHh','ShHHHHhHHHHHhS','ShhHHHHHHHHhhS','sShhhhhhhhhhSs','sSSSssssssSSSs','.sSSSSSSSSSSs.','..ssssssssss..'],
- fleece=(b,d)=>{const q=coat(b,d);q[0]=d==='up'?'...CNNNNNNC...':d==='side'?'...CCNNNNNN...':'...CNNNNNNC...';return q};
+ LBACK=['...HHHHHHHH...','..HHHhHHhHHH..','.HHHHhHHhHHHH.','.HHhHHHHHHhHH.','.hHhHHHHHHhHh.','hHHHHHHHHHHHHh','ShHHHHhHHHHHhS','ShhHHHHHHHHhhS','sShhhhhhhhhhSs','sSSSssssssSSSs','.sSSSSSSSSSSs.','..ssssssssss..'];
 /* Hiham: the tallest of all (tall() makes his body and legs longer), shaved head, thick black eyebrows, full moustache and a short beard, olive army coat.
    In his special move he wears a red headband, and he has one more picture: a flying kick */
 const HFACE=['....HHHHHH....','..HHhHHhHHHH..','.HHhHHhHHhHHH.','.hHHHhHHHHHHh.','.hSSLLSSSSSSh.','hSSLLSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','bSSSSSssSSSSSb','bbSSbbbbbbSSbb','.bbSbMMMMbSbb.','..bbbbbbbbbb..'],
  tall=(b,m='..CClCCCCcCC..')=>[b[0],b[1],m,m,b[2],b[3],'...GGG..GGg...','...GGG..GGg...',...b.slice(4)],
  KICK=['.........CClCCCCcCCCSS........','..........CClCCCCcCC..........','.........SCClCCCCcCS..........','.........SBBBBYBBBGGGGGGGGBBB.','...........GGGGGGGGGGGGGGGGBBB','...........GGGGg...........BB.','..........GGGg................','.........GGGg.................','..........BBBB................','............BB................'];
-/* Ryan: thick black hair, thick eyebrows, half closed eyes, moustache, small beard along the jaw, big smile, dark winter coat with a fur collar */
-/* Nitzan: thick dark brown hair cut straight, light eyes, a clean face with rosy cheeks and a smile, olive army jacket */
-/* Uri: black hair cut very short under a small black kippah with a silver edge, thick black eyebrows, a moustache that meets the beard on the chin, olive uniform with a chain */
+/* Ryan: thick black hair, thick eyebrows, half closed eyes, moustache, small beard along the jaw, big smile */
+/* Nitzan: thick dark brown hair cut straight, light eyes, a clean face with rosy cheeks and a smile */
+/* Uri: black hair cut very short under a small black kippah with a silver edge, thick black eyebrows, a moustache that meets the beard on the chin */
 const UFACE=['....ZZZZZZ....','..HHzZzzZzHH..','.HHHHHHHHHHHH.','.HHHHHHHHHHHH.','.hHSSSSSSSSHh.','hSLLSSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','sSSSbbbbbbSSSs','bSSbbMMMMbbSSb','.bbsbbbbbbsbb.'],
- UBACK=['....HHHHHH....','..HHzzzzzzHH..','.HHzZZZZZZzHH.','.HHzZZZZZZzHH.','.HHzZZZZZZzHH.','hHHHzzzzzzHHHh','ShHHHHHHHHHHhS','ShhHHHHHHHHhhS','sShhhhhhhhhhSs','sSSSssssssSSSs','.sSSSSSSSSSSs.','..ssssssssss..'],
- label=(b,d)=>{const q=coat(b,d).map(o=>[...o]);if(d==='down'){q[0][5]=q[0][8]='i'}if(d==='side'){q[0][7]='i'}return q.map(o=>o.join(''))};
+ UBACK=['....HHHHHH....','..HHzzzzzzHH..','.HHzZZZZZZzHH.','.HHzZZZZZZzHH.','.HHzZZZZZZzHH.','hHHHzzzzzzHHHh','ShHHHHHHHHHHhS','ShhHHHHHHHHhhS','sShhhhhhhhhhSs','sSSSssssssSSSs','.sSSSSSSSSSSs.','..ssssssssss..'];
 /* Rotem: short black hair with a straight fringe, thin rectangular glasses, light stubble and a half smile, olive uniform */
 const PFACE2=['...HHHHHHHH...','..HHhHHHhHHH..','.HHHHhHHHHhHH.','.HHHHHHHHHHHH.','.HHHSHHHHSHHH.','hSLLSSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','bSSSSSSSSSSSSb','bbSSSMWWMSSSbb','.bbbbbbbbbbbb.'];
-/* Asif: short black hair with a small jagged fringe, very thick eyebrows, a thin moustache and a trimmed beard along the jaw, olive uniform with a silver chain */
-const ASF=['...HHHHHHHH...','..HHhHHHhHHH..','.HHHHhHHHHhHH.','.HHHHHHHHHHHH.','.HHsHHSHHsHHH.','hhSLLSSSSSSShh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','bSSSSbbbbSSSSb','bbSSSMMMMSSSbb','.bbbbbbbbbbbb.'],
- chain=(b,d)=>{const q=label(b,d).map(o=>[...o]);if(d==='down'){q[0][5]=q[0][8]=q[1][6]=q[1][7]='9'}if(d==='side'){q[0][7]=q[1][8]='9'}return q.map(o=>o.join(''))};
-/* Avi: very short black hair high on the forehead, big round eyes, a thin moustache and a short beard along the jaw, a smile, olive fleece with a zipper and a high collar */
+/* Asif: short black hair with a small jagged fringe, very thick eyebrows, a thin moustache and a trimmed beard along the jaw */
+const ASF=['...HHHHHHHH...','..HHhHHHhHHH..','.HHHHhHHHHhHH.','.HHHHHHHHHHHH.','.HHsHHSHHsHHH.','hhSLLSSSSSSShh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','bSSSSbbbbSSSSb','bbSSSMMMMSSSbb','.bbbbbbbbbbbb.'];
+/* Avi: very short black hair high on the forehead, big round eyes, a thin moustache and a short beard along the jaw, a smile */
 const GFACE=['....HHHHHH....','..HHHHHHHHHH..','.HHHHHHHHHHHH.','.HHhSSSSSShHH.','.HSSLLLSSSSSH.','hSSLLLSSSSSSSh','SSSLSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','bSSSSbbbbSSSSb','bbSSSMWWMSSSbb','.bbbbbbbbbbbb.'];
 /* Akalu: dark skin, short flat hair, thick eyebrows, relaxed eyes, a small moustache and a big smile, light olive winter coat with a woolly collar */
 const JFACE=['...HHHHHHHH...','..HHHhHHHHHH..','.HHHHHHHHHHHH.','.HHhHHHHHHhHH.','.hHSSSSSSLLHh.','hSSSSSSSSLLSSh','SSSSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSLSSSSSSs','sSSSbbbbbbSSSs','.SSMWWWWWWMSS.','..sSMMMMMMSs..'];
-/* Shay: dark brown messy hair with a jagged fringe and short sides, thick eyebrows held low, a thin moustache and no beard, an earring, open olive collar and a black strap across the chest */
+/* Shay: dark brown messy hair with a jagged fringe and short sides, thick eyebrows held low, a thin moustache and no beard, an earring */
 const SHF=['..HHhHHHHhHH..','.HHHHhHHHHhHH.','HHhHHHHhHHHHhH','.HHHHhHHHHHHH.','.HHHSHHsHHSHH.','hSLLSSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','sSSSSbbbbSSSSs','.SSSSMMMMSSSS.','..sSSSSSSSSs..'];
-/* Or: short dark brown hair combed forward over a high forehead, thin black rectangular glasses, a thin moustache and a small beard on the chin only, a grey shirt under the uniform */
+/* Or: short dark brown hair combed forward over a high forehead, thin black rectangular glasses, a thin moustache and a small beard on the chin only */
 const CHF=['...HHHHHHHH...','..HHhHHHhHHH..','.HHhHHHhHHHHH.','.HHHHHhHHHHHH.','.HSSHHSSHHSSH.','hSLLSSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','sSSSbbbbbbSSSs','.SSSSMMMMSSSS.','..sSSbbbbSSs..'];
-/* Barzi: brown hair standing up in front over a high forehead, thick black rectangular glasses, a clean-shaven face with full lips, white earphones, a silver chain on an olive uniform */
+/* Barzi: brown hair standing up in front over a high forehead, thick black rectangular glasses, a clean-shaven face with full lips, white earphones */
 const BZF=['.....HHhHH....','..HHHhHHHhHH..','.HHhHHHHhHHHH.','.HHHHSSSSHHHH.','.HHSSSSSSSSHH.','hSLLSSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','sPPSSSSSSSSPPs','.SSSSMMMMSSSS.','..sSSSmmSSSs..'];
-/* Pinto: a short dark crop with a straight line in front and faded sides, thick brows, a short beard along the jaw and a thin moustache, an olive fleece with a high collar.
+/* Pinto: a short dark crop with a straight line in front and faded sides, thick brows, a short beard along the jaw and a thin moustache.
    Maor: black hair combed up, thin metal glasses, brown skin and a full black beard */
 const PNF=['...HhHHHhHH...','..HHHHhHHHHHH.','.HhHHHHHhHHHH.','.HHHHHHHHHHHH.','.sSSSSSSSSSSs.','hSLLSSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','bSSttttttttSSb','.bbSSMMMMSSbb.','..bbbbbbbbbb..'],
  MRF=['.....HHhHHH...','..HHhHHHHhHHH.','.HHHHHhHHHHHH.','.HHHHHHHSSHHH.','.HHSSSSSSSSHH.','hSLLSSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','bSSbbbbbbbbSSb','bbSbMMMMMMbSbb','.bbbbbbbbbbbb.'];
 /* Alex: a blond buzz cut, thick brown brows, blue eyes, a blond moustache with a goatee */
 const LXF=['...HHHHHHHH...','..HHhHHhHHhH..','.HHhHHHHHhHHH.','.HHSHHHHHHSHH.','.hSSSSSSSSSSh.','hSLLSSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','sPSSbbbbbbSSPs','.SSSbMMMMbSSS.','..sSbbbbbbSs..'];
 const TFACE=['...HHHHHHHH...','..HHhHHHhHHH..','.HHHHhHHHHhHH.','.HHHHHHHHHHHH.','.HHSSHHHHSSHH.','hSLLSSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','sPSSSSSSSSSSPs','.SSSSMWWMSSSS.','..sSSSMMSSSs..'];
-const YFACE=['...HHHHHHHH...','..HHhHHHhHHH..','.HHHHHHHHHHHH.','.HHHHHHHHHHHH.','HHSSSSSSSSSSHH','HSLLSSSSSSSSSH','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','sSSSbbbbbbSSSs','bSSbMWWWWMbSSb','.bbSSbbbbSSbb.'],
- fur=(b,d)=>{const q=coat(b,d).map(o=>[...o]);[...'nNnNnNnN'].forEach((k,i)=>q[0][3+i]=k);if(d!=='up'){q[1][4]='n';q[1][9]='N'}return q.map(o=>o.join(''))};
-/* clothes that everybody can wear instead of his own (see fit): coat B with its hood and grey cuffs, softshell A with a high collar and the flag on the sleeve, softshell B with a hood, and tactical clothes with knee pads and light boots.
+const YFACE=['...HHHHHHHH...','..HHhHHHhHHH..','.HHHHHHHHHHHH.','.HHHHHHHHHHHH.','HHSSSSSSSSSSHH','HSLLSSSSSSSSSH','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','sSSSSSssSSSSSs','sSSSbbbbbbSSSs','bSSbMWWWWMbSSb','.bbSSbbbbSSbb.'];
+/* the clothes (see fit). Everybody starts with uniform B: khaki, a collar, two chest pockets, a belt. Over its trousers he can wear coat B with its hood and grey cuffs, softshell A with a high collar and the flag on the sleeve, softshell B with a hood, and tactical clothes with knee pads and light boots.
    For every side the rows of the body: shoulders, chest, hands, and the hem if it is not a belt. p: the colours. Bar and Eyal keep the beret on the shoulder, but not on the tactical clothes */
-const SUIT=[{name:'רגיל'},
+const SUIT=[{name:'מדי ב׳',p:{C:'#93844f',c:'#6d6138',l:'#b3a46e',G:'#8a7c49',g:'#6a5e35',Y:'#d8c88c','λ':'#776a3d','κ':'#5f5430'},down:['...ClCSSCCc...','..CCλλCκλλcC..','..SCCCCκCCcS..'],side:['...CClCCSSC...','..CClCCCλλcC..','..SCCCCCκCcS..'],up:['...ClCCCCCc...','..CClCCCCCcC..','..SCCCCCCccS..']},
  {name:'מעיל ב׳',p:{C:'#5c5c43',c:'#40402f',l:'#7a7a5c','λ':'#2f4a33','κ':'#393828','υ':'#3b3b42'},down:['..cCλλλλλλCc..','..ClCCCκCCcC..','..υCCCCκCCcυ..','..SlCCCκCCcS..'],side:['..cCCλλλλλC...','..CClCCCCκcC..','..υCCCCCCκcυ..','..SlCCCCCκcS..'],up:['..cCCCCCCCCc..','..ClcCCCCcCC..','..υCCccccCCυ..','..SlCCCCCCcS..']},
  {name:'סופטשל א׳',p:{C:'#717f42',c:'#4f5a2c',l:'#93a15e','λ':'#2c4a2a','κ':'#22261a','φ':'#ffffff','χ':'#2f6fd6'},down:['...ClCλκλCc...','..φχlCCκCCcC..','..SCCκCκCCcS..','...cCCCκCCc...'],side:['...CCClλκλC...','..CφχCCCCκcC..','..SCCCCCCκcS..','...cCCCCCκc...'],up:['...ClCCCCCc...','..CClCCCCcχφ..','..SCCCCCCCcS..','...cCCCCCCc...']},
  {name:'סופטשל ב׳',p:{C:'#8a836b',c:'#645e4b',l:'#aaa389','λ':'#38352a','κ':'#2a261d'},down:['..ccCλκκλCcc..','..CκlCCκCCκC..','..SlCCCκCCcS..','...cCCCκCCc...'],side:['..ccCCCλκλC...','..CκlCCCCκcC..','..SCCCCCCκcS..','...cCCCCCκc...'],up:['..ccCCCCCCcc..','..CκcCCCCcκC..','..SCCccccCCS..','...cCCCCCCc...']},
  {name:'טקטי',p:{C:'#5a634a',c:'#424936',l:'#79836a',G:'#5a634a',g:'#424936',Y:'#a08a5e','τ':'#7d6e54','κ':'#3a3429','π':'#a3936c','ξ':'#b8925f'},mid:'..CCττττττcC..',down:['...CCτκκτCc...','..CκττττττcC..','..SττττττττS..'],side:['...CClττκτC...','..CκCττττττc..','..SCCττττττS..'],up:['...ClCCCCCc...','..CCττττττcC..','..SττττττττS..']}];
 function suit(o,b,d,me){const q=SUIT[o],t=o===4,R=q[d],n=[...R,...b.slice(R.length)].map((x,y)=>o===1&&y===4?x.replace('GGG','cCC').replace('GGg','CCc'):!t||y<4?x:(d==='up'?x:x.replace('GGG','GπG').replace('GGg','Gπg')).replace(/BBB/g,'ξξξ'));return!t&&(me===6||me===8)?strap(n,d):n}
 const fit=(M,o)=>!o||!M.src?M:(M.fits=M.fits||[])[o]||(M.fits[o]=Object.assign(man(...M.src,o),{hat:M.hat}));
-function man(SK,me,o=0){const MT={src:[SK,me]};if(o)SK={...SK,...SUIT[o].p};
+function man(SK,me,o=0){const MT={src:[SK,me]};SK={...SK,...SUIT[0].p,...SUIT[o].p};
 for(const d of['down','up','side'])for(let f=0;f<3;f++){
   const h=(d==='up'?[HB,BACK,IBACK,EBACK,PBACK,RBACK,ABACK,BACK,PBACK,ABACK,NBACK,RBACK,PBACK,LBACK,EBACK,ABACK,ABACK,UBACK,ABACK,ABACK,RBACK,RBACK,ABACK,ABACK,ABACK,RBACK,ABACK,RBACK]:[HF,FACE,IFACE,EFACE,PFACE,RFACE,AFACE,FACE,KFACE,DFACE,NFACE,OFACE,VFACE,LFACE,HFACE,YFACE,TFACE,UFACE,PFACE2,ASF,GFACE,JFACE,SHF,CHF,BZF,PNF,MRF,LXF])[me|0].map(r=>[...r]),put=(x,y,s)=>[...s].forEach((k,i)=>h[y][x+i]=k);
   if(me===26){const eye=x=>{put(x,5,'QQQ');put(x-1,6,'nnnnn');put(x-1,7,'nWEKn');put(x-1,8,'nWEKn');put(x-1,9,'bnnnb')};
@@ -504,7 +496,7 @@ for(const d of['down','up','side'])for(let f=0;f<3;f++){
   else if(me&&d==='side'){put(5,4,'HHHH');for(const[x,n]of[[4,3],[9,3]]){put(x+1,5,'FFF');for(const y of[6,7,8])put(x,y,'F');put(x+1,9,'FFF');put(x+1,5,'ff');put(x+1,6,'LLL');put(x+1,7,'WKK');put(x+1,8,'LKK')}for(const y of[6,7,8])put(13,y,'F');put(0,6,'FFFF');put(7,10,'SSSMM')}
   else if(d==='down'){for(const x of[2,9]){put(x,6,'WWW');put(x,7,'WKK');put(x,8,'WKK')}put(5,9,'M');put(8,9,'M');put(6,10,'MM')}
   if(!me&&d==='side'){for(const x of[5,11]){put(x,6,x>9?'WW':'WWW');put(x,7,x>9?'KK':'WKK');put(x,8,x>9?'KK':'WKK')}put(9,10,'MM')}
-  const body=(me===3?[d==='down'?BD[f][0].slice(0,6)+'UU'+BD[f][0].slice(8):BD[f][0],BD[f][1],BD[f][1].replace('YY','GG'),BD[f][2],BD[f][3],BD[f][4],...BD[f].slice(4)]:(me===4||me===9)&&d!=='up'?['...'+(d==='side'?'CCCCSNNC':'CCNSSNCC')+'...',...BD[f].slice(1)]:me===6?strap(coat(BD[f],d),d):me===27?coat(BD[f],d):me===26?coat(BD[f],d):me===25?fleece(BD[f],d):me===24?chain(BD[f],d):me===22?sling(BD[f],d):me===21?fur(BD[f],d):me===20?fleece(BD[f],d):me===19?chain(BD[f],d):me>16?label(BD[f],d):me===16?coat(BD[f],d):me===15?fur(BD[f],d):me===13?fleece(BD[f],d):me===12?coat(BD[f],d):me===11?sling(BD[f],d):me===10?dressU(BD[f],d):me===8?strap(star(BD[f],d),d):BD[f]);MT[d+f]=make([...h.map(r=>r.join('')),...(me===14?tall(...o?[suit(o,BD[f],d,me),SUIT[o].mid]:[coat(BD[f],d)]):o?suit(o,BD[f],d,me):body)],SK);
+  const body=suit(o,BD[f],d,me);MT[d+f]=make([...h.map(r=>r.join('')),...(me===14?tall(body,SUIT[o].mid):body)],SK);
   if(me===14&&d==='side'&&!f)MT.kick0=make([...h.map((r,y)=>(y===4?'....DDDD':y===5?'..DDD...':'........')+r.join('')+'........'),...KICK],{...SK,D:SK.D||'#e2323f'})}
 return MT}
 const MG=man(SK,1),MT=man(SK,7),
