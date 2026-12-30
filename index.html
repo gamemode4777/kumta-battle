@@ -105,6 +105,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .chs button{position:relative}.chs button:last-child:nth-child(odd){grid-column:1/-1}#coop.lob .chs button:last-child{grid-column:auto}.chs .rl{position:absolute;top:5px;inset-inline-end:5px;width:22px;height:22px}#coop.lob .chs .rl{top:2px;inset-inline-end:2px;width:16px;height:16px}.chs .rl.r2{inset-inline-end:31px}#coop.lob .chs .rl.r2{inset-inline-end:auto;inset-inline-start:2px;top:2px}
 .rls{display:flex;gap:18px;justify-content:center;margin:-12px auto 20px;color:#fff;font-size:18px}.rls span{display:flex;align-items:center;gap:6px}.rls img{width:22px;image-rendering:pixelated}#coop.lob .rls{display:none}
 .chs button:last-child:nth-child(odd){grid-column:1/-1;justify-content:center}#coop.lob .chs button:last-child{grid-column:auto}
+#coop.sd #mk{margin-top:16px}.chs i,#pvn i{font-style:normal}.chs .pv{display:block;color:#ffd45e}.chs .pv:empty{display:none}.chs .ab:not(:empty)+.pv{margin-top:4px}.chs [aria-pressed=true] .pv{color:#8c1d14}
+#coop #pvn{display:none;color:#fff;text-align:center;font-size:19px;line-height:1.15;max-width:34ch;margin:12px auto 4px;min-height:3.5em}#coop.lob #pvn{display:block}#pvn b{display:block;font-size:23px}#pvn .ab,#pvn .pv{display:block}#pvn .pv{color:#ffd45e}
 .chs [aria-pressed=true]{background:#e9c25a;color:#2b1d14}
 #bo{position:absolute;z-index:1;top:calc(var(--t) + 12px);inset-inline-end:calc(var(--l) + 12px);display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 13px 8px;border-radius:8px;background:#2b1d14;box-shadow:inset 0 -4px #1a110b;color:#ffd45e;font-weight:700;font-size:21px}
 #bo svg{width:22px;height:22px;fill:#ffd45e}
@@ -233,6 +235,7 @@ h2{margin:0 0 10px;font-weight:800;font-size:30px;line-height:1.05;color:#fff}
   <p id="vh" hidden>לפני כל סיבוב קונים שדרוגים ובוס שנלחם לצידכם. באמצע הקרב נופלים נשקים מהשמיים, והזון נסגר. מי שמנצח ראשון ב־4 סיבובים לוקח את הקרב.</p>
   <div id="sdo" hidden><div id="sdm"><button data-v="s1">סולו</button><button data-v="s2">זוגות</button></div><b>קושי הבוטים</b><div id="sdl"><button data-l="0">קל</button><button data-l="1">בינוני</button><button data-l="2">קשה</button></div></div>
   <div class="chs"></div><div class="rls"></div>
+  <p id="pvn"><b></b><i class="ab"></i><i class="pv"></i></p>
   <div id="cj">
     <button class="go" id="sdg" hidden>משחקים עכשיו</button>
     <button class="go" id="mk">פתיחת חדר</button>
@@ -1348,7 +1351,7 @@ function endVs(why,left){const V=G.vs,n=G.ps.indexOf(G.p),q=G.ps[1-n],a=V.w[n],b
 /* the button on the first screen decides what the room is for; a guest hears it from the host */
 const VHT=$('vh').textContent;
 function mode1(v){duel=v;const sd=sdOf(v);$('ct').textContent=sd?'שואודאון':v?'אחד נגד אחד':'משחק עם חברים';$('vh').hidden=!v;$('vh').textContent=sd?'עשרה על מפה ענקית, והאחרון שנשאר מנצח. שוברים ארגזים ואוספים כומתות כוח, מתחבאים בשיחים ובורחים מהזון. בזוגות, מי שנופל חוזר כל עוד השותף שלו עומד.':VHT;$('vb').hidden=v!==true;$('sdo').hidden=$('sdg').hidden=!sd;$('coop').classList.toggle('sd',!!sd);$('mk').className=sd?'alt':'go';$('mk').textContent=sd?'פתיחת חדר לחברים':'פתיחת חדר';opts()}
-function opts(){for(const b of $('sdm').children)b.setAttribute('aria-pressed',b.dataset.v===duel);for(const b of $('sdl').children)b.setAttribute('aria-pressed',+b.dataset.l===botLv)}
+function opts(){for(const b of $('sdm').children)b.setAttribute('aria-pressed',b.dataset.v===duel);for(const b of $('sdl').children)b.setAttribute('aria-pressed',+b.dataset.l===botLv);notes()}
 /* ----- the phone as an opponent ----- */
 /* v: how fast it walks, e: how wrong it aims, f: how often it shoots, a: how well it aims ahead, d: how well it steps aside, u: how quickly it uses its special move,
    g, far: it goes for a weapon only so many seconds after it landed and only from this near, h: how much of its damage counts, n: how many upgrades it buys, b: how often a boss */
@@ -1878,11 +1881,20 @@ let ch=CHARS[store.ch]&&!CHARS[store.ch].god?store.ch:0;
 for(const el of document.querySelectorAll('.rls'))el.innerHTML=Object.values(ROLES).map(o=>`<span><img src="${o.u}" alt="">${o.name}</span>`).join('');
 let blessed=false; /* true after the ten taps, until the page is closed */
 const face=c=>{if(!c.m.hat)return c.m.down0;if(c.pic)return c.pic;const o=c.pic=document.createElement('canvas');o.width=20;o.height=28;matan(o.getContext('2d'),10,28,'down',1,0,null,c.m);return o};
-const cards=()=>{for(const el of document.querySelectorAll('.chs')){{const n=CHARS.length-(blessed?0:1);el.style.setProperty('--n',n>9?Math.ceil(n/2):n)}el.innerHTML=CHARS.map((c,i)=>[c,i]).sort((a,b)=>(a[0].god||0)-(b[0].god||0)).map(([c,i])=>c.god&&!blessed?'':`<button${c.god?' class="gd"':''} data-i="${i}"><img src="${face(c).toDataURL()}" alt=""><span><b>${c.name}</b>${c.about}</span>${[c.role,c.also,c.third].filter(Boolean).map((k,j)=>`<img class="rl${j?' r'+(j+1):''}" src="${ROLES[k].u}" alt="${ROLES[k].name}">`).join('')}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)setCh(+b.dataset.i)}}};cards();
+/* what is different when players fight each other, written on the cards there and under them in the room. m: 1 one against one, 2 showdown alone, 3 showdown in pairs. No text: nothing changes.
+   A character in PVPO has nothing left of the usual description, so only this is shown */
+const PVP={matan:()=>`האיימבוט ${VS.gl} שניות במקום ${SEE.t}`,israel:()=>`הנסיעה ${Math.round(VS.car)} שניות במקום ${CAR.t}`,eran:m=>m>1?'התרנגולים תוקפים רק את מי שהוא רואה':'',
+ pantia:m=>`הקיפאון ${VS.stun} שניות במקום ${FEAR}${m>1?', ורק למי שקרוב':''}`,franpas:()=>'לב מהארגז מרפא רק חצי לב',eyal:m=>(m<3?'הזיתים רק בשבילו. ':'')+'הסטייק מרפא לב אחד ולא הכול',
+ bar:m=>[m>1?'השירים מעיפים רק את מי שקרוב':'',m<3?'הקצב רק בשבילו':''].filter(Boolean).join('. '),nehorai:m=>`ההיעלמות ${VS.hide} שניות במקום ${HIDE.t}${m<3?', ורק בשבילו':''}`,
+ ofir:m=>m<3?'החיידקים שומרים רק עליו, או תוקפים':'',aviv:m=>m>1?'הז׳יטונים מרפאים במקום לתת כסף':'',liran:()=>'אי אפשר להקריב את כל הלבבות',hiham:()=>`קונג פו ${KF.vs} שניות במקום ${Math.round(KF.t)}, ואפשר לפגוע בו`,
+ ryan:m=>m<3?'הפיצה מרפאת רק אותו, ופחות מלב':'הפיצה מרפאת אותו ואת השותף, ופחות מלב',nitzan:m=>`מחזיר את עצמו${m>2?' ואת השותף':''} ${RW.t===4?'ארבע':RW.t} שניות אחורה, למקום וללבבות שהיו ${m>2?'להם':'לו'}. בלי הצלה ממוות`},PVPO=['nitzan'];
+function notes(){const m=sdOf(duel)?sdOf(duel)+1:duel?1:0,set=(e,c)=>{const t=m&&PVP[c.id]?.(m)||'';e.querySelector('.ab').textContent=t&&PVPO.includes(c.id)?'':c.about;e.querySelector('.pv').textContent=t?'פה: '+t:''};
+  for(const b of document.querySelectorAll('#coop .chs button'))set(b,CHARS[b.dataset.i]);const n=$('pvn');n.querySelector('b').textContent=CHARS[ch].name;set(n,CHARS[ch])}
+const cards=()=>{for(const el of document.querySelectorAll('.chs')){{const n=CHARS.length-(blessed?0:1);el.style.setProperty('--n',n>9?Math.ceil(n/2):n)}el.innerHTML=CHARS.map((c,i)=>[c,i]).sort((a,b)=>(a[0].god||0)-(b[0].god||0)).map(([c,i])=>c.god&&!blessed?'':`<button${c.god?' class="gd"':''} data-i="${i}"><img src="${face(c).toDataURL()}" alt=""><span><b>${c.name}</b><i class="ab">${c.about}</i><i class="pv"></i></span>${[c.role,c.also,c.third].filter(Boolean).map((k,j)=>`<img class="rl${j?' r'+(j+1):''}" src="${ROLES[k].u}" alt="${ROLES[k].name}">`).join('')}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)setCh(+b.dataset.i)}}notes()};cards();
 /* the secret: ten taps on the Isuf beret in the collection of the main screen, with no more than two seconds between them */
 let taps=0,tapAt=0;$('alb').addEventListener('click',e=>{const d=e.target.closest('[data-b="isuf"]');if(!d)return;audio();const t=Date.now();taps=t-tapAt<2000?taps+1:1;tapAt=t;if(blessed||taps<10)return;taps=0;bless()});
 function bless(){blessed=true;cards();setCh(CHARS.findIndex(c=>c.god));const o=document.createElement('div');o.id='bls';const m=new Image(),b=document.createElement('b'),q=document.createElement('span');m.src=face(CHARS[ch]).toDataURL();m.alt='';b.textContent='דויטש האלוהי';q.textContent='ירד אליכם מהשמיים';o.append(m,b,q);o.onclick=()=>o.remove();document.body.append(o);setTimeout(()=>o.remove(),3200);[523,659,784,1047,1319,1568].forEach((f,i)=>{snd0(f,.5,'triangle',.07,f,i*.11);snd0(f/2,.6,'sine',.05,f/2,i*.11)})}
-function setCh(i){ch=i;if(!CHARS[i].god)store.ch=i;save();ps='';for(const b of document.querySelectorAll('.chs button'))b.setAttribute('aria-pressed',+b.dataset.i===i);if(NET?.host&&!NET.on)lobby();else if(NET?.lob&&!NET.on)post(hiMsg(NET))}
+function setCh(i){ch=i;if(!CHARS[i].god)store.ch=i;save();ps='';for(const b of document.querySelectorAll('.chs button'))b.setAttribute('aria-pressed',+b.dataset.i===i);notes();if(NET?.host&&!NET.on)lobby();else if(NET?.lob&&!NET.on)post(hiMsg(NET))}
 $('snd').onclick=()=>{store.mute=!store.mute;save();$('snd').classList.toggle('off',store.mute)};$('snd').classList.toggle('off',store.mute);
 $('copy').onclick=()=>{const t=fin.vs||`עשיתי ${fin.score.toLocaleString('he-IL')} נקודות ב"משחק הכומתות" והגעתי לחדר ${fin.n}. הדרגה שלי: ${fin.r}. נראה אתכם!`;
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$('copy').textContent='הועתק, אפשר להדביק',()=>$('copy').textContent='ההעתקה נחסמה בדפדפן')};
