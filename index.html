@@ -248,6 +248,7 @@ h2{margin:0 0 10px;font-weight:800;font-size:30px;line-height:1.05;color:#fff}
 .acg,#oac{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:7px}#acl button,#oac div{display:grid;grid-template-columns:50px 1fr;align-items:center;gap:11px;min-height:72px;padding:8px 11px 12px;background:#4d5d30;color:#fff;text-align:start;font-weight:400;clip-path:var(--px);box-shadow:inset 0 3px #6d8145,inset 0 -5px #364221}#acl span{min-width:0}#acl b,#oac b{display:block;font-size:23px;font-weight:800;line-height:1}#acl small,#oac small{display:block;margin-top:3px;font-size:18px;line-height:1.05;color:#e8e2cd}
 #acl .no{background:#222a15;box-shadow:inset 0 -5px #191f0f}#acl .no u{background:#14180d;box-shadow:none}#acl .no u img{filter:grayscale(1) brightness(.95);opacity:.8}#acl .no b{color:#cdd3bb}#acl .no small{color:#a9b094}#acl .on{box-shadow:inset 0 0 0 3px #ffd45e,inset 0 -6px #c98a1c}#acl em{position:relative;display:block;height:17px;margin-top:5px;background:#11150a;clip-path:var(--px);font-style:normal}#acl em i{display:block;height:100%;background:#6d8145}#acl em s{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:700;line-height:1;text-decoration:none;color:#fff;direction:ltr}
 #oac{margin-bottom:22px}#oac[hidden]{display:none}#oac h2{grid-column:1/-1;margin:0;text-align:center}body:has(#menu:not([hidden])) #nav button{font-size:clamp(15px,4.6vw,19px)}
+#aml{width:100%;margin-top:9px}#aml[aria-pressed=true]{background:#ffcf4a;color:#2b1d14}
 body.flat #nav{background:var(--pg);box-shadow:none}body.flat #lck{background:var(--pg)}
 @media(min-aspect-ratio:1/1){#lck{flex-direction:row}#stw{height:auto;width:42%;box-shadow:none}#sti{inset:calc(var(--t) + 5vh) calc(24px + var(--r)) auto calc(24px + var(--l));justify-content:flex-start}#lst{padding-top:calc(var(--t) + 14px)}#hero h1{font-size:clamp(50px,min(12vw,11vh),110px)}}
 @media(max-height:520px) and (min-aspect-ratio:1/1){#hero{height:auto;min-height:0}#hero h1{top:max(16%,calc(var(--t) + 58px));font-size:clamp(38px,min(7vw,15.5vh),70px)}#hero .acts:has(#sd){display:grid;grid-template-columns:none;gap:6px;top:auto;bottom:8px;left:calc(var(--l) + 12px);right:auto;width:min(40%,330px)}#hero .acts #start{padding:7px 10px 14px;font-size:28px}#plt button{height:42px}#pln b{font-size:25px}#pln span{font-size:17px}#mds button{height:58px;font-size:17px;gap:3px}#mds img{height:24px}#nav button{height:46px;padding-bottom:5px;grid-auto-flow:column;align-content:center;align-items:center;justify-content:center;gap:8px}#nav [aria-pressed=true]{height:50px;margin-top:-4px}#nav button img,#nav button svg{height:26px!important}#hb{inset-inline-end:auto;inset-inline-start:calc(var(--r) + 124px)}.fs[hidden]~#hb{inset-inline-start:calc(var(--r) + 68px)}#ver{display:none}#sti{inset-block-start:calc(var(--t) + 8px);gap:4px}#stn{font-size:32px}#sta{font-size:17px}#stc{display:none}#stw{width:38%}}
@@ -348,7 +349,7 @@ body.flat #nav{background:var(--pg);box-shadow:none}body.flat #lck{background:va
 <section class="pan" id="pause" hidden><h2 id="ph">הפסקת קפה</h2><button class="go" id="res">ממשיכים</button><button class="alt fs" hidden><svg viewBox="0 0 11 11"><path d="M0 0h4v2H2v2H0zM7 0h4v4H9V2H7zM0 7h2v2h2v2H0zM9 7h2v4H7V9h2z"/></svg><span>מסך מלא</span></button><button class="alt" id="ctb">הגדרות שליטה</button><button class="alt" id="quit">חזרה למסך הראשי</button><div class="ver"></div></section>
 
 <section id="ctl" role="dialog" aria-labelledby="cth" hidden>
-  <div id="ctp"><h2 id="cth">הגדרות שליטה</h2><p>גוררים כל כפתור למקום שנוח לך. לאורך ולרוחב המסך נשמר בנפרד.</p><label><span id="ctn"></span><input type="range" id="ctr" min="60" max="160" step="5"></label><div class="row"><button class="go" id="ctx">סיום</button><button class="alt" id="ct0">איפוס</button></div></div>
+  <div id="ctp"><h2 id="cth">הגדרות שליטה</h2><p>גוררים כל כפתור למקום שנוח לך. לאורך ולרוחב המסך נשמר בנפרד.</p><label><span id="ctn"></span><input type="range" id="ctr" min="60" max="160" step="5"></label><div class="row"><button class="go" id="ctx">סיום</button><button class="alt" id="ct0">איפוס</button></div><button class="alt" id="aml" aria-pressed="true"></button></div>
 </section>
 <div id="prb"></div>
 
@@ -964,6 +965,7 @@ const ctlZ=s=>ctlAt(s,game.clientWidth||innerWidth,game.clientHeight||innerHeigh
   e.addEventListener('touchstart',v=>v.preventDefault(),{passive:false});e.addEventListener('pointerdown',v=>{v.preventDefault();if(drag)return;const[x,y]=ctlAt(k,innerWidth,innerHeight);sel=k;drag={id:v.pointerId,dx:x-v.clientX,dy:y-v.clientY};try{e.setPointerCapture(v.pointerId)}catch(_){ }paint()});
   e.addEventListener('pointermove',v=>{if(drag?.id!==v.pointerId)return;put(k,v.clientX+drag.dx,v.clientY+drag.dy,ctlAt(k,innerWidth,innerHeight)[2]);const[x,y,z]=ctlAt(k,innerWidth,innerHeight);put(k,x,y,z);paint()});for(const n of['pointerup','pointercancel','lostpointercapture'])e.addEventListener(n,v=>{if(drag?.id===v.pointerId)drag=null})}
  $('ctr').oninput=()=>{const[x,y]=ctlAt(sel,innerWidth,innerHeight);put(sel,x,y,$('ctr').value/100);paint()};
+ const aml=()=>{const on=store.aim!==false;$('aml').textContent='פס כיוון ביריות: '+(on?'מופעל':'כבוי');$('aml').setAttribute('aria-pressed',on)};aml();$('aml').onclick=()=>{store.aim=store.aim===false;save();aml()};
  $('ct0').onclick=()=>{if(store.ctl)delete store.ctl[innerWidth>innerHeight?'w':'p'];save();paint()};
  $('ctx').onclick=()=>{box.hidden=true;if(G&&$('game').clientWidth){view();if(mode==='pause'){camera(0);draw()}}};$('sb').onclick=$('ctb').onclick=()=>{box.hidden=false;paint()};addEventListener('resize',()=>{if(!box.hidden)paint()})}
 function view(){edge();const g=$('game'),w=g.clientWidth||innerWidth,h=g.clientHeight||innerHeight,d=devicePixelRatio||1,q=d<2&&Math.min(w,h)<560?2:d,s=Math.min(w,h),boss=G?.n%5===0,far=boss||!!G?.vs?.sd,wide=w>h;
@@ -2058,10 +2060,21 @@ function steer(p,dt){let[mx,my,ml]=vec('l',KM);if(ml<.18||G.vs&&(G.vs.st==='go'|
 function pace(p,ml,dt){if(ml){p.walk+=dt*ml*(p.fast>0?18:9);if(Math.random()<dt*9)dust(p.x+rnd(-3,3),p.y+6,-p.mx*14,-6,.3,theme(G.n).f3)}else p.walk=0}
 /* A guest does not wait for the host to see his own shots: fire() runs on his phone too, into G.lo, and the host's copy of them is not shown to him (row 8 of every shot in a snapshot says whose it is).
    They only look like shots; the host decides what they hit */
-function fire(p,i,ax,ay,out){const bang=(...a)=>{tell('so',i,...a);if(ear())snd0(...a)};if(G.vs?.sd){p.rv=Math.max(p.rv||0,.9);p.qt=0}
+/* where a shot of his goes: [where he looks, where it flies, a little towards an enemy who is almost there] */
+function aimOf(p,i,ax,ay){
   let a=Math.atan2(ay,ax),bd=.3;let aim=a;
     for(const e of[...(G.vs?rivals(i).filter(e=>!e.pl):G.en),...G.bx.filter(b=>myBox(p,b))]){if(e.al>0)continue;let d=Math.atan2(e.y-p.y,e.x-p.x)-a;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<bd){bd=Math.abs(d);aim=a+d}}
     const see=p.gl>0&&lock(p.x,p.y-5);if(see){aim=Math.atan2(see.y-p.y+5,see.x-p.x);a=aim}
+  return[a,aim]}
+/* the line that shows where the shots will go, up to a wall or to the end of their way. Only for the one who aims, on his own phone, and he can turn it off */
+function aimLine(){const p=G.p;if(store.aim===false||p.bot||p.down||p.gone||p.car||p.kf>0||p.iv>0&&G.vs||G.su>0||G.vs&&(G.vs.st!=='fight'||p.stun>.5))return;const[ax,ay,al]=vec('r',KA);if(al<=.3)return;
+  const aim=aimOf(p,G.ps.indexOf(p),ax,ay)[1],w=p.wp&&WP[p.wp.k],hi=p.nt>0&&!w&&!(p.png>0),q=p.fast>0?SCARE.rate:p.gl>0?SEE.rate:1,B=p.bf&&BUFFS[p.bf.k]||{};let v,t,R,mv=0,SP=[0];
+  if(w){v=w.v;t=w.l;R=p.wp.k===2?5:3+w.sp*14}else if(p.png>0){v=PNG.v;t=.75*(1+.16*lvl(p,'range'));R=5}else{v=p.gl>0?SEE.v:150*q;t=.62/(q>1?1.4:1)*(1+.16*lvl(p,'range'))*(hi?1.35:1);R=3.5+Math.min(G.up.dmg+lvl(p,'dmg'),5)*.5+(B.r||0);mv=hi?0:18;SP=B.sp||SP}
+  for(const o of SP){const a=aim+o,vx=Math.cos(a)*v+p.mx*mv,vy=Math.sin(a)*v+p.my*mv,V=Math.hypot(vx,vy)||1,ux=vx/V,uy=vy/V,far=V*t+(p.png>0?8:w?6:5);let d=6;for(;d<far;d+=2)if(blocked({x:p.x+ux*d,y:p.y-5+uy*d,ov:hi}))break;d=Math.min(d,far);if(d<12)continue;
+    cx.save();cx.translate(Math.round(p.x),Math.round(p.y-5));cx.rotate(Math.atan2(uy,ux));cx.globalAlpha=.3;cx.fillStyle='#fff';cx.fillRect(9,-R,d-9,R*2);cx.globalAlpha=.7;cx.fillRect(9,-R-1,d-9,1);cx.fillRect(9,R,d-9,1);cx.fillRect(d,-R,1,R*2);cx.restore()}
+  cx.globalAlpha=1}
+function fire(p,i,ax,ay,out){const bang=(...a)=>{tell('so',i,...a);if(ear())snd0(...a)};if(G.vs?.sd){p.rv=Math.max(p.rv||0,.9);p.qt=0}
+  const[a,aim]=aimOf(p,i,ax,ay);
     lookAt(p,Math.cos(a),Math.sin(a));p.face=.25;if(p===G.p&&p.cd<=0&&!G.vs)feat('shot');if(p.wp){armed(p,i,aim,out,bang);return}if(p.png>0){smash(p,i,aim,out,bang);return}const hi=p.nt>0?p.nl||1:0,n0=out.length;
     if(p.cd<=0){const q=p.fast>0?SCARE.rate:p.gl>0?SEE.rate:1,mq=p.mu>0?p.mb:1,f=SHOTS[CHARS[p.ch].shot]?.f||1;p.cd=Math.max(p.cd,-.017)+Math.max(.045,0.36/f*Math.pow(.89,G.up.rate+lvl(p,'rate'))/Math.max(q,mq)/(p.am>0&&p.ak>1?AM.rate:1)/(p.vo>0?G.vs?VK.vrate:VK.rate:1));const v=p.gl>0?SEE.v:150*q,B=p.bf&&BUFFS[p.bf.k]||{},bt=CHARS[p.ch].god?pick([...CHARS.filter(c=>c.shot&&!c.god).map(c=>mixed(c.shot)),'crown']):mixed(CHARS[p.ch].shot),dm=G.up.dmg+lvl(p,'dmg'),SP=B.sp||[0];SP.forEach((o,j)=>{const a=aim+o;out.push({o:i,x:p.x+Math.cos(a)*5,y:p.y-5+Math.sin(a)*5,vx:Math.cos(a)*v+p.mx*18,vy:Math.sin(a)*v+p.my*18,t:.62/(q>1?1.4:1)*(1+.16*lvl(p,'range')),dm,pi:lvl(p,'pierce'),r:2.5+Math.min(dm,5)*.5+(B.r||0),m:(B.m||1)/f*(SHOTS[CHARS[p.ch].shot]?.k||1)*amd(p),w:1+.25*lvl(p,'two'),nc:j>0||p.gl>0||mq>1&&mq<SONG.co,sl:mq*f,f,hm:p.gl>0,c:bt})});if(hi)for(const s of out.slice(n0)){s.ov=s.nc=1;s.hi=hi*NIN.H;s.m*=1+hi*(G.vs?NIN.vup:NIN.up);s.r+=hi*.4;s.t*=1.35;s.vx-=p.mx*18;s.vy-=p.my*18}
       if(bt){const[a,b,c,d]=SHOTS[bt].snd;bang(a,.045,'square',.02,b);bang(c,.07,'triangle',.045,d)}else bang(520,.07,'triangle',.05,240)}}
@@ -2324,6 +2337,7 @@ function draw1(){
   if(G.fear>0){cx.globalAlpha=Math.min(.34,G.fear*.5)+(calm?0:Math.sin(now*7)*.03);cx.fillStyle='#24104a';cx.fillRect(T,T,W-2*T,H-2*T);cx.globalAlpha=1}
   /* how far Shay sees the hands, for the one who plays him */
   if(CHARS[G.p.ch].id==='shay'&&G.p.ult>=1&&!G.p.down&&!(G.su>0)&&(G.vs||foes().length)){const R=G.vs?PM.vR:PM.R;cx.fillStyle='#d9b8ff';cx.globalAlpha=.55;for(let i=0;i<48;i++){const a=i*.1309+(calm?0:now*.15);cx.fillRect(Math.round(G.p.x+Math.cos(a)*R)-1,Math.round(G.p.y+Math.sin(a)*R)-1,i%2?1:2,i%2?1:2)}cx.globalAlpha=1}
+  aimLine();
   const L=[],p=G.p;if(G.su>0)shulThings(L);
   for(const m of G.gm)L.push([m.y+(m.on?14:4),()=>{const j=calm?0:Math.round(Math.sin(m.w*(m.on?22:9))*1);if(!m.on)shd(m.x,m.y+8,4);spr(cx,GERM[m.k][calm?0:Math.floor(m.w*8)%2],m.x+(m.on?j:0),m.y+5+(m.on?0:j))}]);
   for(const z of G.pz)L.push([z.y+8,()=>{shd(z.x,z.y+10,6);glow(z.x,z.y,12,'#ffd766',.25);cx.save();cx.translate(Math.round(z.x),Math.round(z.y));cx.rotate(calm?0:Math.floor(now*18)%8*Math.PI/4);cx.drawImage(PIZZA,-(PIZZA.width>>1),-(PIZZA.height>>1));cx.restore()}]);
