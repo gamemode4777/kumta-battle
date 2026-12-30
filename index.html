@@ -901,9 +901,9 @@ function forgot(p){if(G.vs){rewind(p);return}if(G.n<2)return;p.ult=0;for(const q
 /* true: somebody was saved, and the run goes on */
 function rescued(){const p=!G.sv&&!G.vs&&here().find(q=>CHARS[q.ch].id==='nitzan');if(!p)return false;G.sv=1;G.dead=false;for(const q of here())Object.assign(q,{hp:Math.max(RW.hp,q.hp),down:false,rev:0,last:0,stun:0,kf:0});
   goBack();for(const q of here())q.inv=q.shine=3;fl('#ffd45e',.4,.5);hud();say(who(p)+' הציל '+(here().length>1?'את כולם':'את עצמו')+'! זה עובד רק פעם אחת במשחק',FORG.toDataURL(),3600);return true}
-function trace(dt){if(!G.ps.some(p=>CHARS[p.ch].id==='nitzan'))return;const V=G.vs;if((V.tt=(V.tt||0)+dt)<RW.step)return;V.tt=0;for(const p of G.ps){if(p.down||p.gone||p.hp<=0){p.tr=[];continue}(p.tr=p.tr||[]).push([p.x,p.y,p.hp]);if(p.tr.length>RW.t/RW.step)p.tr.shift()}}
-const lostHp=p=>Math.max(0,(p.tr?.[0]?.[2]||0)-p.hp);
-function rewind(p){p.ult=0;if(p===G.p)meter();for(const q of G.vs.sd?mates(p):[p]){const o=q.tr?.[0];if(!o)continue;puff(q.x,q.y-4,['#ffd45e','#a5a96c','#fff'],22,100);q.x=o[0];q.y=o[1];q.hp=Math.max(q.hp,Math.min(hearts(q),o[2]));q.wz++;q.inv=Math.max(q.inv,.6);q.stun=q.kx=q.ky=0;q.tr=[];freed(q,4.5);ring(q.x,q.y-4,36,'#ffd45e',3,150);puff(q.x,q.y-4,['#ffd45e','#fff'],16,80)}
+function trace(dt){if(!G.ps.some(p=>CHARS[p.ch].id==='nitzan'))return;const V=G.vs;if((V.tt=(V.tt||0)+dt)<RW.step)return;V.tt=0;for(const p of G.ps){if(p.down||p.gone||p.hp<=0){p.was4=[];continue}(p.was4=p.was4||[]).push([p.x,p.y,p.hp]);if(p.was4.length>RW.t/RW.step)p.was4.shift()}}
+const lostHp=p=>Math.max(0,(p.was4?.[0]?.[2]||0)-p.hp);
+function rewind(p){p.ult=0;if(p===G.p)meter();for(const q of G.vs.sd?mates(p):[p]){const o=q.was4?.[0];if(!o)continue;puff(q.x,q.y-4,['#ffd45e','#a5a96c','#fff'],22,100);q.x=o[0];q.y=o[1];q.hp=Math.max(q.hp,Math.min(hearts(q),o[2]));q.wz++;q.inv=Math.max(q.inv,.6);q.stun=q.kx=q.ky=0;q.was4=[];freed(q,4.5);ring(q.x,q.y-4,36,'#ffd45e',3,150);puff(q.x,q.y-4,['#ffd45e','#fff'],16,80)}
   say(who(p)+': שכחתי את הכומתה!',FORG.toDataURL(),1600);snd(700,.35,'triangle',.07,180);jingle([659,523,392]);hud()}
 /* Ryan throws PZ.n pizzas or more. They fly around him for PZ.spin seconds and hit whoever they pass, and then one of them flies to every friend and to himself and heals PZ.h hearts, or twice that for whoever has pz:2 in CHARS.
    A friend who fell gets up from it. The pizzas that are left fly at the enemies. d: from an ordinary enemy, b: from a boss, v and hv: hit and healing in one against one */
@@ -1005,20 +1005,23 @@ function fear(dt){hiding(dt);each('gm',germs,dt);chips(dt);for(const p of G.ps)i
   if(Math.ceil(G.fear)!==b)if(G.fear>0){snd(70,.12,'sine',.12,45);snd(62,.14,'sine',.1,40,.16)}else snd(300,.25,'triangle',.05,600)}
 /* Franpas: BOX.n crates fall on the closest enemies and around him. A crate that lands on enemies hurts them. BOX.hp ordinary hits break one, and inside there is
    usually two hearts or a buff, sometimes nothing. Crates stop enemy shots until they break; hits on them do not fill his meter. */
-const BOX={n:4,on:2,hp:1,fall:.32,heart:.3,buff:.4,r:38,hit:6,hitN:.35},landed=b=>b.t>=BOX.fall;
+/* one crate of the four (sure) always has hearts, the chances are for the others. In pairs both partners can open them, and bots open theirs too (nearBox) */
+const BOX={n:4,on:2,hp:1,fall:.32,heart:.22,buff:.48,vs:2.6,r:38,hit:6,hitN:.35},landed=b=>b.t>=BOX.fall,
+ myBox=(p,b)=>!G.vs||p===b.p||!!G.vs.sd&&!!p&&p.tm===b.p?.tm,
+ nearBox=p=>{let q=null,m=84;for(const b of G.bx)if(landed(b)&&myBox(p,b)){const d=Math.hypot(b.x-p.x,b.y-p.y);if(d<m&&open2(p.x,p.y-5,b)){m=d;q=b}}return q};
 function callBoxes(p){p.ult=0;if(p===G.p)meter();for(const b of G.bx)if(b.p===p){b.gone=1;puff(b.x,b.y,['#c98f4e','#8a5a2c'],8,60)}G.bx=G.bx.filter(b=>!b.gone);
   const a0=rnd(6.28),busy=(x,y)=>x<T+9||x>W-T-9||y<T+9||y>H-T-9||hits(x,y,7)||G.bx.some(b=>Math.hypot(b.x-x,b.y-y)<19)||alive().some(o=>Math.hypot(o.x-x,o.y-y)<15)||G.st&&Math.hypot(G.st.x-x,G.st.y-y)<24||G.doors.some(o=>{const[c,d]=doorXY(o.d);return Math.hypot(c-x,d-y)<26});
   /* BOX.on of them fall on the closest enemies, the rest around him */
   const aim=foes().filter(e=>!(e.born>0)&&!(e.al>0)).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y)).slice(0,BOX.on);
-  for(let i=0;i<BOX.n;i++){let at=null,m=1e9;const f=aim[i];if(f)for(const R of[0,8,14,20])for(let k=0;k<8&&!at;k++){const x=f.x+Math.cos(k*.785)*R,y=f.y+Math.sin(k*.785)*R;if(!busy(x,y))at=[x,y]}if(!at)for(const R of[28,34,22,42,52,66])for(let k=0;k<24;k++){const o=k/24*6.283-3.1416,a=a0+i*6.283/BOX.n+o,x=p.x+Math.cos(a)*R,y=p.y+Math.sin(a)*R,q=Math.abs(o)*14+Math.abs(R-28)+[.35,.6,.85].filter(j=>solid(p.x+(x-p.x)*j,p.y+(y-p.y)*j)).length*60;if(q<m&&!busy(x,y)){m=q;at=[x,y]}}
-    if(at)G.bx.push({p,x:at[0],y:at[1],hp:BOX.hp,t:-i*.13,hit:0})}
+  const sure=rnd(BOX.n)|0;for(let i=0;i<BOX.n;i++){let at=null,m=1e9;const f=aim[i];if(f)for(const R of[0,8,14,20])for(let k=0;k<8&&!at;k++){const x=f.x+Math.cos(k*.785)*R,y=f.y+Math.sin(k*.785)*R;if(!busy(x,y))at=[x,y]}if(!at)for(const R of[28,34,22,42,52,66])for(let k=0;k<24;k++){const o=k/24*6.283-3.1416,a=a0+i*6.283/BOX.n+o,x=p.x+Math.cos(a)*R,y=p.y+Math.sin(a)*R,q=Math.abs(o)*14+Math.abs(R-28)+[.35,.6,.85].filter(j=>solid(p.x+(x-p.x)*j,p.y+(y-p.y)*j)).length*60;if(q<m&&!busy(x,y)){m=q;at=[x,y]}}
+    if(at)G.bx.push({p,x:at[0],y:at[1],hp:BOX.hp,t:-i*.13,hit:0,sure:i===sure})}
   say(CHARS[p.ch].name+': אוהבים בארגזים!',CHARS[p.ch].icon,2000);[523,659,784].forEach((f,i)=>snd(f,.1,'square',.05,f*1.2,i*.09));ring(p.x,p.y,34,'#ff5a68',3,180)}
 function boxes(dt){for(const b of G.bx){AT=b;const was=landed(b);b.t+=dt;b.hit-=dt;if(!was&&landed(b)){puff(b.x,b.y+5,['#d8c9a0','#a58f63','#fff'],16,80);ring(b.x,b.y+4,20,'#d8c9a0',2,130);shk(.18);snd(95,.2,'square',.1,40);noise(.12,.1);side=G.vs?G.ps.indexOf(b.p):-1;
     for(const e of foes())if(!(e.z>8)&&Math.hypot(e.x-b.x,e.y-b.y)<BOX.r+e.r){const h=Math.round(BOX.hit+G.n*BOX.hitN);e.hp-=h;e.hit=.15;if(e.k!=='boss'){e.t=Math.max(e.t,.6);const a=Math.atan2(e.y-b.y,e.x-b.x);move(e,Math.cos(a)*12,Math.sin(a)*12,4.5,e.k==='disk')}txt(e.x,e.y-14,''+h,'#ffffff',1)}}}
   side=-1;AT=null;for(const p of G.ps)if(p.bf&&(p.bf.t-=dt)<=0){p.bf=null;snd(500,.2,'triangle',.05,250)}}
 function hitBox(b,h){b.hp-=h;b.hit=.1;puff(b.x,b.y-4,['#c98f4e','#8a5a2c'],5,60);snd(210,.07,'square',.06,120);if(b.hp>0||b.gone)return;b.gone=1;G.bx=G.bx.filter(o=>o!==b);const w=G.vs?G.ps.indexOf(b.p):-1;
-  puff(b.x,b.y-3,['#c98f4e','#8a5a2c','#5d3a1a','#f0cf98'],30,130);shk(.15);noise(.18,.12);snd(130,.2,'sawtooth',.08,45);const q=Math.random();
-  if(q<BOX.heart){drop('heart',b.x-4,b.y).o=w;drop('heart',b.x+4,b.y).o=w}else if(q<BOX.heart+BOX.buff)drop('buff',b.x,b.y,BUFFS[rnd(3)|0]).o=w;else{puff(b.x,b.y-4,['#8b9299','#5a5f63'],8,30);snd(330,.14,'triangle',.06,300,.12);snd(262,.3,'triangle',.06,180,.28);return}
+  puff(b.x,b.y-3,['#c98f4e','#8a5a2c','#5d3a1a','#f0cf98'],30,130);shk(.15);noise(.18,.12);snd(130,.2,'sawtooth',.08,45);const q=b.sure?0:Math.random()*(G.vs&&!G.vs.sd?BOX.vs:1);
+  if(q<BOX.heart){drop('heart',b.x-4,b.y).o=w;if(!G.vs||G.vs.sd)drop('heart',b.x+4,b.y).o=w}else if(q<BOX.heart+BOX.buff)drop('buff',b.x,b.y,BUFFS[rnd(3)|0]).o=w;else{puff(b.x,b.y-4,['#8b9299','#5a5f63'],8,30);snd(330,.14,'triangle',.06,300,.12);snd(262,.3,'triangle',.06,180,.28);return}
   ring(b.x,b.y,30,'#ffd45e',3,150);jingle([659,880,1175],.06)}
 /* people walk around a crate */
 function round(o,r){for(const b of G.bx)if(landed(b)){const x=o.x-b.x,y=o.y-b.y,d=Math.hypot(x,y)||1,q=r+7-d;if(q>0)move(o,x/d*q,y/d*q,r>4?r:4)}}
@@ -1300,7 +1303,7 @@ function wound(p,h,by=side){const sd=G.vs.sd,o=G.ps[sd?by:1-G.ps.indexOf(p)];if(
   if(Math.random()<.08*lvl(p,'skin')){puff(p.x,p.y-4,['#ffd45e','#fff'],8,70);snd(900,.09,'square',.04,500);return}
   if(sd){p.qt=0;p.rv=Math.max(p.rv||0,1.1);if(o){p.lb=by;p.lat=G.t}}p.hp-=h;p.ht=.1;puff(p.x,p.y-4,'#e2323f',5,55);snd(230,.08,'square',.05,110);if(p===G.p){ouch(1);hud()}else tell('oh',G.ps.indexOf(p))}
 /* the start of a round: both at the two ends of the room, healed, with whatever they have */
-function corners(){const t=T+20;G.ps.forEach((p,i)=>{Object.assign(p,W>=H?{x:i?W-t:t,y:H/2,dir:'side',fx:i?-1:1}:{x:W/2,y:i?t:H-t,dir:i?'down':'up'},{hp:hearts(p),down:false,inv:0,shine:0,stun:0,gl:0,mu:0,mb:1,sg:0,bf:null,gd:0,iv:0,cd:0,fast:0,kx:0,ky:0,ht:0,oc:null,wp:null,zt:0,kf:0,kk:0,tr:[]})})}
+function corners(){const t=T+20;G.ps.forEach((p,i)=>{Object.assign(p,W>=H?{x:i?W-t:t,y:H/2,dir:'side',fx:i?-1:1}:{x:W/2,y:i?t:H-t,dir:i?'down':'up'},{hp:hearts(p),down:false,inv:0,shine:0,stun:0,gl:0,mu:0,mb:1,sg:0,bf:null,gd:0,iv:0,cd:0,fast:0,kx:0,ky:0,ht:0,oc:null,wp:null,zt:0,kf:0,kk:0,was4:[]})})}
 function nextRound(){const V=G.vs;V.r++;V.st='shop';V.t=VS.shop;V.rd=[0,0];V.fo=-1;for(const p of G.ps)p.bo=-1;enter(2,null,false);{const q=rnd(-.24,.24);V.z=W>=H?[W/2,H/2+H*q|0]:[W/2+W*q|0,H/2]}G.stop=0;for(const p of G.ps)if(p.bot)robotBuys(p)}
 /* true while nothing moves in the room */
 function match1(dt){const V=G.vs;V.t-=dt;for(const p of G.ps)p.ht=Math.max(0,(p.ht||0)-dt);
@@ -1374,6 +1377,7 @@ function robot(p,i,dt){if(G.vs.sd)return brain(p,i,dt);const b=p.bot,Q=lvOf(p),q
   for(const e of G.en)if(e.own!==i){const X=p.x-e.x,Y=p.y-e.y,l=Math.hypot(X,Y)||1;if(l<e.r+34){x+=X/l*1.5;y+=Y/l*1.5}}
   const l=Math.hypot(x,y)||1,k=p.stun>0?.2:Q.v,sp=(74+lvl(p,'speed')*9)*(p.fast>0?SCARE.run:p.kf>0?KF.run:1);p.mx=x/l*k;p.my=y/l*k;freed(p,4.5);if(p.car){}else if(move(p,p.mx*sp*dt,p.my*sp*dt,4.5)&&Math.random()<dt*6)b.s*=-1;round(p,4);
   if(p.ult>=1&&(CHARS[p.ch].id==='nitzan'?lostHp(p)>.9:d<105||p.ult>=1&&['eyal','franpas'].includes(CHARS[p.ch].id)||CHARS[p.ch].id==='ryan'&&p.hp<hearts(p)-.6)&&Math.random()<dt*Q.u)useUlt(p,dx/d,dy/d,-1),side=i;
+  if(G.bx.length&&(!see||p.hp<hearts(p)*.7)){const o=nearBox(p);if(o){const a=Math.atan2(o.y-3-(p.y-5),o.x-p.x);return[Math.min(1,k),Math.cos(a),Math.sin(a)]}}
   let t=q;if(!see||d>100)t=G.en.find(e=>e.own!==i&&Math.hypot(e.x-p.x,e.y-p.y)<95&&open2(p.x,p.y-5,e));if(!t||!b.f)return[Math.min(1,k),0,0];
   const lead=t===q?d/150*.55*74*Q.a:0,a=Math.atan2(t.y+(t.my||0)*lead-p.y,t.x+(t.mx||0)*lead-p.x)+b.e;return[k,Math.cos(a),Math.sin(a)]}
 
@@ -1499,6 +1503,7 @@ function brain(p,i,dt){const b=p.bot,Q=lvOf(p),L=SLV[b.l??1];p.mx=p.my=0;if(p.kx
   for(const o of G.bb)if(foeOf(p,o.p)){const X=p.x-o.x,Y=p.y-o.y,l=Math.hypot(X,Y)||1;if(l<BB.R[0]+10){x+=X/l*2.2*Q.d;y+=Y/l*2.2*Q.d}}
   const l=Math.hypot(x,y);if(l<.05)k=0;if(p.stun>0)k*=.2;const sp=74*(p.fast>0?SCARE.run:p.kf>0?KF.run:1);if(k){p.mx=x/l*k;p.my=y/l*k}freed(p,4.5);if(p.car){}else if(k&&move(p,p.mx*sp*dt,p.my*sp*dt,4.5)&&Math.random()<dt*5){b.s*=-1;if(b.m!=='fight')b.t=Math.min(b.t,.1)}round(p,4);
   if(p.ult>=1){const id=CHARS[p.ch].id,need=mates(p).some(o=>o.hp<hearts(o)-1.2),heal=['ryan','eyal','franpas'].includes(id);if((heal&&need||q&&see&&d<(id==='liran'?60:88)&&id!=='nitzan'||id==='nitzan'&&mates(p).some(o=>lostHp(o)>1))&&Math.random()<dt*Q.u*1.6){AT=p;useUlt(p,q?dx/d:0,q?dy/d:0,id==='liran'?0:-1);side=i}}
+  if(G.bx.length&&(!q||!see||p.hp<hearts(p)*.7)){const o=nearBox(p);if(o){const a=Math.atan2(o.y-3-(p.y-5),o.x-p.x);return[k,Math.cos(a),Math.sin(a)]}}
   if(q&&see&&d<104&&b.f){const lead=d/150*.55*74*Q.a,a=Math.atan2(q.y+(q.my||0)*lead-p.y,q.x+(q.mx||0)*lead-p.x)+b.e;return[k,Math.cos(a),Math.sin(a)]}
   if(b.m==='box'&&b.g&&G.cb.has(b.bx)&&Math.hypot(b.g[0]-p.x,b.g[1]-p.y)<74&&clear2(p,...b.g)){const a=Math.atan2(b.g[1]-p.y+1,b.g[0]-p.x);return[k,Math.cos(a),Math.sin(a)]}
   return[k,0,0]}
@@ -1524,7 +1529,7 @@ function pace(p,ml,dt){if(ml){p.walk+=dt*ml*(p.fast>0?18:9);if(Math.random()<dt*
    They only look like shots; the host decides what they hit */
 function fire(p,i,ax,ay,out){const bang=(...a)=>{tell('so',i,...a);if(ear())snd0(...a)};if(G.vs?.sd){p.rv=Math.max(p.rv||0,.9);p.qt=0}
   let a=Math.atan2(ay,ax),bd=.3;let aim=a;
-    for(const e of[...(G.vs?rivals(i).filter(e=>!e.pl):G.en),...G.bx.filter(b=>!G.vs||b.p===p)]){if(e.al>0)continue;let d=Math.atan2(e.y-p.y,e.x-p.x)-a;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<bd){bd=Math.abs(d);aim=a+d}}
+    for(const e of[...(G.vs?rivals(i).filter(e=>!e.pl):G.en),...G.bx.filter(b=>myBox(p,b))]){if(e.al>0)continue;let d=Math.atan2(e.y-p.y,e.x-p.x)-a;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<bd){bd=Math.abs(d);aim=a+d}}
     const see=p.gl>0&&lock(p.x,p.y-5);if(see){aim=Math.atan2(see.y-p.y+5,see.x-p.x);a=aim}
     lookAt(p,Math.cos(a),Math.sin(a));p.face=.25;if(p.wp){armed(p,i,aim,out,bang);return}
     if(p.cd<=0){const q=p.fast>0?SCARE.rate:p.gl>0?SEE.rate:1,mq=p.mu>0?p.mb:1,f=SHOTS[CHARS[p.ch].shot]?.f||1;p.cd=Math.max(p.cd,-.017)+Math.max(.045,0.36/f*Math.pow(.89,G.up.rate+lvl(p,'rate'))/Math.max(q,mq));const v=p.gl>0?SEE.v:150*q,B=p.bf&&BUFFS[p.bf.k]||{},bt=CHARS[p.ch].god?pick([...CHARS.filter(c=>c.shot&&!c.god).map(c=>mixed(c.shot)),'crown']):mixed(CHARS[p.ch].shot),dm=G.up.dmg+lvl(p,'dmg'),SP=B.sp||[0];SP.forEach((o,j)=>{const a=aim+o;out.push({o:i,x:p.x+Math.cos(a)*5,y:p.y-5+Math.sin(a)*5,vx:Math.cos(a)*v+p.mx*18,vy:Math.sin(a)*v+p.my*18,t:.62/(q>1?1.4:1)*(1+.16*lvl(p,'range')),dm,pi:lvl(p,'pierce'),r:2.5+Math.min(dm,5)*.5+(B.r||0),m:(B.m||1)/f*(SHOTS[CHARS[p.ch].shot]?.k||1),w:1+.25*lvl(p,'two'),nc:j>0||p.gl>0||mq>1&&mq<SONG.co,sl:mq*f,f,hm:p.gl>0,c:bt})});
@@ -1556,7 +1561,7 @@ function update(dt){
   const hos=foes().length>0; /* spit passes through enemies who switched sides, unless only they are left */
   for(const s of G.sh)if(s.hm){side=G.vs?s.o:-1;const e=lock(s.x,s.y,s.hs);if(e){const v=Math.hypot(s.vx,s.vy),a=Math.atan2(s.vy,s.vx),w=Math.atan2(e.y-s.y,e.x-s.x)-a,k=clamp(Math.atan2(Math.sin(w),Math.cos(w)),-SEE.turn*dt,SEE.turn*dt);s.vx=Math.cos(a+k)*v;s.vy=Math.sin(a+k)*v}}
   side=-1;for(const s of G.sh){AT=s;s.x+=s.vx*dt;s.y+=s.vy*dt;s.t-=dt;if(Math.random()<.45)G.fx.push({x:s.x-1,y:s.y-1,vx:s.vx*.1,vy:s.vy*.1-(SHOTS[s.c]?.up?8:0),t:s.c?.3:.16,c:s.c?pick(SHOTS[s.c].trail):'#ffffff'});if(solid(s.x,s.y+4)){if(G.gb)boxed(s,shotD(s)*(1+SD.pow*(G.ps[s.o]?.cu||0)));s.t=0}
-    if(s.t>0)for(const b of G.bx)if(landed(b)&&Math.hypot(b.x-s.x,b.y-3-s.y)<s.r+7){if(G.gb&&G.ps[s.o]!==b.p&&!foeOf(G.ps[s.o],b.p))continue;s.t=0;if(G.vs&&G.ps[s.o]!==b.p){puff(s.x,s.y,'#c98f4e',4,50);break}hitBox(b,s.d||Math.max(1,(1+s.dm*.32)*(s.m||1)*(s.w||1)));break}
+    if(s.t>0)for(const b of G.bx)if(landed(b)&&Math.hypot(b.x-s.x,b.y-3-s.y)<s.r+7){s.t=0;if(!myBox(G.ps[s.o],b)){puff(s.x,s.y,'#c98f4e',4,50);break}hitBox(b,s.d||Math.max(1,(1+s.dm*.32)*(s.m||1)*(s.w||1)));break}
     if(s.t>0)for(const e of G.vs?rivals(s.o):G.en)if(e.born<=0&&!(hos&&e.al>0)&&Math.hypot(e.x-s.x,e.y-s.y-2)<e.r+s.r+1.5&&!s.hs?.has(e)){if(e.pl){hitPl(s,e.pl);break}if(e.k==='ptor'&&e.sh>0){s.t=0;puff(s.x,s.y,['#ffcf4a','#fff'],4,60);snd(1500,.04,'square',.02,1100);break}const one=!s.hs;let sw=s.w||1;if(s.pi>0){s.pi--;(s.hs=s.hs||new Set()).add(e);s.w=sw*.6}else s.t=0;s.he=e;e.hp-=s.d||(1+s.dm*.32)*(s.m||1)*sw;if(one&&!s.d&&!s.nc&&!(e.sh>0||e.up>0)&&G.ps[s.o]&&!(G.ps[s.o].fast>0)&&!(G.past&&CHARS[G.ps[s.o].ch].id==='nitzan')&&!(G.ps[s.o].iv>0&&CHARS[G.ps[s.o].ch].id==='nehorai'))G.ps[s.o].ult=Math.min(1,G.ps[s.o].ult+.045/(s.sl||1)*({pantia:SCARE.fill,hiham:KF.fill}[CHARS[G.ps[s.o].ch].id]||1)*(1+.07*lvl(G.ps[s.o],'charge'))*Math.pow(.94,G.up.rate+lvl(G.ps[s.o],'rate')));e.hit=.1;if(e.k!=='boss'&&!(e.sl>0)){const l=Math.hypot(s.vx,s.vy)||1;move(e,s.vx/l*4,s.vy/l*4,4.5,e.k==='disk')}snd(170,.06,'square',.04,90);break}
     if(s.t<=0&&SHOTS[s.c]?.sp)dyna(s);
     if(s.t<=0)puff(s.x,s.y,s.c?SHOTS[s.c].burst:['#cfeef5','#9ad3e2','#ffffff'],SHOTS[s.c]?.wet?12:5,SHOTS[s.c]?.wet?75:45)}
@@ -1884,7 +1889,7 @@ const face=c=>{if(!c.m.hat)return c.m.down0;if(c.pic)return c.pic;const o=c.pic=
 /* what is different when players fight each other, written on the cards there and under them in the room. m: 1 one against one, 2 showdown alone, 3 showdown in pairs. No text: nothing changes.
    A character in PVPO has nothing left of the usual description, so only this is shown */
 const PVP={matan:()=>`האיימבוט ${VS.gl} שניות במקום ${SEE.t}`,israel:()=>`הנסיעה ${Math.round(VS.car)} שניות במקום ${CAR.t}`,eran:m=>m>1?'התרנגולים תוקפים רק את מי שהוא רואה':'',
- pantia:m=>`הקיפאון ${VS.stun} שניות במקום ${FEAR}${m>1?', ורק למי שקרוב':''}`,franpas:()=>'לב מהארגז מרפא רק חצי לב',eyal:m=>(m<3?'הזיתים רק בשבילו. ':'')+'הסטייק מרפא לב אחד ולא הכול',
+ pantia:m=>`הקיפאון ${VS.stun} שניות במקום ${FEAR}${m>1?', ורק למי שקרוב':''}`,franpas:m=>'לב מהארגז מרפא רק חצי לב'+(m>2?', וגם השותף יכול לפתוח ארגזים':''),eyal:m=>(m<3?'הזיתים רק בשבילו. ':'')+'הסטייק מרפא לב אחד ולא הכול',
  bar:m=>[m>1?'השירים מעיפים רק את מי שקרוב':'',m<3?'הקצב רק בשבילו':''].filter(Boolean).join('. '),nehorai:m=>`ההיעלמות ${VS.hide} שניות במקום ${HIDE.t}${m<3?', ורק בשבילו':''}`,
  ofir:m=>m<3?'החיידקים שומרים רק עליו, או תוקפים':'',aviv:m=>m>1?'הז׳יטונים מרפאים במקום לתת כסף':'',liran:()=>'אי אפשר להקריב את כל הלבבות',hiham:()=>`קונג פו ${KF.vs} שניות במקום ${Math.round(KF.t)}, ואפשר לפגוע בו`,
  ryan:m=>m<3?'הפיצה מרפאת רק אותו, ופחות מלב':'הפיצה מרפאת אותו ואת השותף, ופחות מלב',nitzan:m=>`מחזיר את עצמו${m>2?' ואת השותף':''} ${RW.t===4?'ארבע':RW.t} שניות אחורה, למקום וללבבות שהיו ${m>2?'להם':'לו'}. בלי הצלה ממוות`},PVPO=['nitzan'];
