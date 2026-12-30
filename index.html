@@ -580,8 +580,8 @@ const COINV=5,COIN=make(['..yyyy..','.yYYYYo.','yYYkkYyo','yYYkkYyo','yYYkkYyo',
   {id:'kit',at:1,name:'ערכת החייאה',about:'כשנגמרים הלבבות קמים לבד, פעם אחת',price:110,step:0,max:1,s:make(['..wwww..','.w....w.','rrrrrrrr','rrrwwrrr','rrwwwwrr','rrrwwrrr','rrrrrrrr'],{r:'#c5303a',w:'#ffffff'})},
   {id:'heart',at:1,name:'לב נוסף',about:'עוד לב, מלא, לכל הסיבוב',price:90,step:70,max:2,s:HEART},
   {id:'speed',at:1,name:'גלחץ',about:'מרכך את הנעליים ומאפשר ריצה מהירה יותר',price:45,step:30,max:3,s:make(['.kkkk..y','.kWkk.yy','.kWkk..y','.kkkk...','.kWkkkk.','.kkkkWWk','.kkkkkkk','.nnn.nnn'],{k:'#4b525c',W:'#ffffff',n:'#8a5a34',y:'#ffd45e'})},
-  {id:'skin',at:1,name:'עור עבה',about:'לפעמים פגיעה לא מורידה לב',price:75,step:50,max:3,s:BUFFS[2].s},
-  {id:'charge',at:1,name:'אנרגיה',about:'המתקפה המיוחדת נטענת קצת יותר מהר',price:75,step:50,max:3,s:make(['..gggg..','.kkkkkk.','.kggggk.','.kggggk.','.kGGGGk.','.kGGGGk.','.kkkkkk.'],{k:'#dce6e9',g:'#3c4a4f',G:'#39c267'})}],
+  {id:'skin',at:1,name:'ווסט',about:'סופג חלק מהמכות ויכול להציל לב',price:75,step:50,max:3,s:make(['.dggg..gggd.','.dgGgddgGgd.','..gGggggGg..','..gggggggg..','.gGggggggGg.','dddddddddddd','kkkdkkkkdkkk','kGkdkGGkdkGk','kkkdkkkkdkkk','kkkdkkkkdkkk','dddddddddddd','.gggggggggg.'],{g:'#5b8f45',G:'#93cb72',d:'#29491f',k:'#447a35'})},
+  {id:'charge',at:1,name:'פריסה',about:'המתקפה המיוחדת נטענת קצת יותר מהר',price:75,step:50,max:3,s:make(['.bbbbbb......','bccccccb.....','bcCccccb.w.w.','bccccccbwwWww','.bcccCb.RRRRR','.bccccb.wwwww','.bcCccb.wGgGw','.bccccb.wgggw','.bbbbbb.wwwww'],{b:'#9a5a28',c:'#f0c98c',C:'#d8a660',w:'#f4f4ee',W:'#ffffff',R:'#3f8fd0',G:'#39a052',g:'#6fc04e'})}],
  GI=Object.fromEntries(GOODS.map((o,i)=>[o.id,i])),lvl=(p,k)=>p.sh[GI[k]]||0,cost=(p,i)=>GOODS[i].price+GOODS[i].step*(p.sh[i]||0),hearts=p=>G.max+lvl(p,'heart');
 /* ---------- bosses: rooms 5, 10, 15, 20 one at a time (see SOLO), then together (see LINE) ---------- */
 DE.hat=CROWN;
