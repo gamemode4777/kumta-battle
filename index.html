@@ -441,7 +441,7 @@ function man(SK,me,o=0){const MT={src:[SK,me]};SK={...SK,...SUIT[0].p,...SUIT[o]
 for(const d of['down','up','side'])for(let f=0;f<3;f++){
   const h=(d==='up'?[HB,BACK,IBACK,EBACK,PBACK,RBACK,ABACK,BACK,PBACK,ABACK,NBACK,RBACK,PBACK,LBACK,EBACK,ABACK,ABACK,UBACK,ABACK,ABACK,RBACK,RBACK,ABACK,ABACK,ABACK,RBACK,ABACK,RBACK,ABACK,ABACK]:[HF,FACE,IFACE,EFACE,PFACE,RFACE,AFACE,FACE,KFACE,DFACE,NFACE,OFACE,VFACE,LFACE,HFACE,YFACE,TFACE,UFACE,PFACE2,ASF,GFACE,JFACE,SHF,CHF,BZF,PNF,MRF,LXF,LRF,DFACE])[me|0].map(r=>[...r]),put=(x,y,s)=>[...s].forEach((k,i)=>h[y][x+i]=k);
   if(me===29){if(d==='down')for(const x of[2,9]){put(x-(x<5?0:1),5,'QQQQ');put(x,6,'sss');put(x,7,'WEK');put(x,8,'WEK')}
-    if(d==='side'){for(const x of[5,11]){const w=x>9?2:3;put(x-1,5,'QQQQ'.slice(0,w+1));put(x,6,'sss'.slice(0,w));put(x,7,'WEK'.slice(3-w));put(x,8,'WEK'.slice(3-w))}put(0,8,'hSSS');put(0,9,'bbSSSSSSbbsbbs');put(0,10,'bbbSSSSSSMMMSb');put(0,11,'.bbbbbbbbbbbb.')}}
+    if(d==='side'){put(0,3,'HHHHHHHHHHHHh.');put(0,4,'HHHhSSSSSSSSh.');put(0,5,'HHhSLL');put(0,6,'HhsSS');put(0,7,'hhSsS');put(0,8,'hbsSS');put(0,9,'bbbSSSSSSbbbbs');put(0,10,'.bbbSSSSSMMMs.');put(0,11,'..bbbbbbbbbbb.');put(5,5,'QQQQ');put(10,5,'QQQQ');for(const x of[6,11]){const t=x>9;put(x,6,'ss');put(x,7,t?'EK':'WEK');put(x,8,t?'EK':'WEK')}}}
   else if(me===2){if(d==='down')for(const x of[2,9]){put(x,6,'qqq');put(x,7,'WEK');put(x,8,'WEK')}
     if(d==='side'){put(0,4,'HHHHhHHHHhHHH.');put(0,5,'HHhSLLSSSSSS');put(0,6,'hhsS');put(0,7,'hhSsS');put(0,8,'bbSSS');put(0,9,'bbSSPSSSmmmmm');put(0,10,'.bbbbSSSMMMMb.');put(0,11,'..bbbbbbbbbbb.');for(const x of[6,11]){const t=x>9;put(x,6,t?'qq':'qqq');put(x,7,t?'EK':'WEK');put(x,8,t?'EK':'WEK')}}}
   else if(me===26){const eye=x=>{put(x,5,'QQQ');put(x-1,6,'nnnnn');put(x-1,7,'nWEKn');put(x-1,8,'nWEKn');put(x-1,9,'bnnnb')};
@@ -454,7 +454,7 @@ for(const d of['down','up','side'])for(let f=0;f<3;f++){
     if(d==='side'){put(0,3,'HHHHHHSSSSSHH.');put(0,4,'HHHHhSSSSSSS');eye(5);eye(10);put(0,6,'Hnnn');put(0,7,'HhSS');put(0,8,'hSSS');put(0,9,'sSiS');put(2,10,'i');put(3,10,'SSSSSSMMMM.');put(3,11,'sSSSSSmmS..')}}
   else if(me===23){const eye=x=>{put(x,5,'QQQ');put(x-1,6,'nnnnn');put(x-1,7,'nWEKn');put(x-1,8,'nWEKn');put(x,9,'nnn')};
     if(d==='down'){eye(2);eye(9);put(6,7,'nn')}
-    if(d==='side'){eye(5);eye(10);put(0,7,'hnnn');put(0,8,'hsSS');put(0,9,'ssSS');put(4,9,'SSSSSbbbbb');put(5,10,'SSSSMMMM');put(0,11,'..sSSSSbbbbb..')}}
+    if(d==='side'){put(0,4,'HHHhSSHHSSHHS.');put(0,5,'HHhSLLSSSSSSS');put(0,6,'HhsSnnnnnSnnnn');put(0,7,'Hhnnn');for(const y of[7,8]){put(4,y,'nWEKn'+(y>7?'S':'n')+'WEKn')}put(0,8,'hhsS');put(0,9,'ssSSSnnnSbbbbb');put(0,10,'.sSSSSSSSMMMM.');put(0,11,'..sSSSSSbbbb..')}}
   else if(me===22){if(d==='down'){put(1,5,'QQQQ');put(9,5,'QQQQ');for(const x of[2,9]){put(x,6,'sss');put(x,7,'WEK');put(x,8,'WEK')}put(13,8,'i')}
     if(d==='side'){put(0,2,'HHHHHhHHHHHHHH');put(0,3,'HHhHHHHHhHHHH.');put(0,4,'.hhsLSHHSHHSH');put(0,5,'hhsS');put(0,6,'hssSS');put(0,7,'sSssS');put(0,8,'sSsSS');put(2,9,'i');put(5,5,'QQQQ');put(10,5,'QQQQ');for(const x of[6,11]){const t=x>9;put(x,6,'ss');put(x,7,t?'EK':'WEK');put(x,8,t?'EK':'WEK')}put(5,9,'SSSSbbbb');put(5,10,'SSSSMMMM')}}
   else if(me===21){if(d==='down')for(const x of[2,9]){put(x-(x<5?0:1),5,'QQQQ');put(x,6,'sss');put(x,7,'WEK');put(x,8,'WEK')}
