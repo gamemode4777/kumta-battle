@@ -114,7 +114,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #ctl{position:fixed;inset:0;z-index:58;overflow:hidden;touch-action:none;background:#2f3a1e;direction:ltr}#ctl[hidden]{display:none}
 #ctp{position:absolute;top:calc(var(--t) + 12px);left:50%;translate:-50% 0;width:min(430px,calc(100% - 28px));box-sizing:border-box;padding:12px 16px 16px;border-radius:10px;background:var(--ink);color:#fff;text-align:center;direction:rtl}
 #ctp h2{margin:0;font-size:32px;line-height:1.1}#ctp p{margin:4px 0 10px;font-size:19px;line-height:1.2;color:#d8d3bf}#ctp label{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;color:#ffd45e;white-space:nowrap}
-#ctr{flex:1;min-width:0;height:34px;margin:0;direction:ltr;accent-color:#ffd45e}#ctp .row{display:flex;gap:10px;margin-top:12px}#ctp .row button{flex:1;padding:8px 10px 12px;min-height:46px;font-size:23px}#ctp .alt{background:var(--olive)}
+#ctr{flex:1;min-width:0;height:34px;margin:0;direction:ltr;accent-color:#ffd45e}#ctp .row{display:flex;gap:10px;margin-top:12px}#ctp .row button{flex:1;padding:8px 10px 12px;min-height:46px;font-size:23px}#ctp .alt{background:var(--olive)}#ctp #mym,#ctp #myx{display:block;width:100%;margin-top:10px;font-size:22px;padding:8px 10px 12px;min-height:46px}#ctp #myx[hidden]{display:none}#ctp{max-height:calc(100% - 24px);overflow-y:auto}
 .cz{position:absolute;border-radius:50%;display:grid;place-items:center;background:#28321ab0;box-shadow:inset 0 0 0 3px #a9bd7f88;touch-action:none;cursor:grab;color:#fff;font-weight:700;font-size:20px;direction:rtl;padding:0}.cz.on{box-shadow:inset 0 0 0 4px #ffd45e,0 0 0 4px #ffd45e44}.cz i{width:48%;height:48%;border-radius:50%;background:var(--olive-l);display:block}.cz[data-k=r] i{background:#4aa3c7}.cz[data-k=u] i{width:78%;height:78%;background:var(--red)}.cz b{position:absolute;text-shadow:0 2px 0 #1f2614,0 0 6px #1f2614}
 @media(max-height:520px) and (min-aspect-ratio:1/1){#ctp{width:min(400px,calc(100% - 300px));padding:8px 14px 12px}#ctp h2{font-size:25px}#ctp p{font-size:16px;margin:0 0 4px}#ctp .row{margin-top:6px}#ctp .row button{min-height:40px;font-size:20px;padding:5px 8px 9px}}
 #prb{position:fixed;visibility:hidden;pointer-events:none;padding:var(--t) var(--r) var(--b) var(--l)}
@@ -355,7 +355,7 @@ body.flat #nav{background:var(--pg);box-shadow:none}body.flat #lck{background:va
 <section class="pan" id="pause" hidden><h2 id="ph">הפסקת קפה</h2><p id="prc" hidden></p><button class="go" id="res">ממשיכים</button><button class="alt fs" hidden><svg viewBox="0 0 11 11"><path d="M0 0h4v2H2v2H0zM7 0h4v4H9V2H7zM0 7h2v2h2v2H0zM9 7h2v4H7V9h2z"/></svg><span>מסך מלא</span></button><button class="alt" id="ctb">הגדרות שליטה</button><button class="alt" id="quit">חזרה למסך הראשי</button><div class="ver"></div></section>
 
 <section id="ctl" role="dialog" aria-labelledby="cth" hidden>
-  <div id="ctp"><h2 id="cth">הגדרות שליטה</h2><p>גוררים כל כפתור למקום שנוח לך. לאורך ולרוחב המסך נשמר בנפרד.</p><label><span id="ctn"></span><input type="range" id="ctr" min="60" max="160" step="5"></label><div class="row"><button class="go" id="ctx">סיום</button><button class="alt" id="ct0">איפוס</button></div><button class="alt" id="aml" aria-pressed="true"></button></div>
+  <div id="ctp"><h2 id="cth">הגדרות שליטה</h2><p>גוררים כל כפתור למקום שנוח לך. לאורך ולרוחב המסך נשמר בנפרד.</p><label><span id="ctn"></span><input type="range" id="ctr" min="60" max="160" step="5"></label><div class="row"><button class="go" id="ctx">סיום</button><button class="alt" id="ct0">איפוס</button></div><button class="alt" id="aml" aria-pressed="true"></button><button class="alt" id="mym"></button><button class="alt" id="myx" hidden>בלי מוזיקה</button><input type="file" id="myf" accept="audio/*,video/*" hidden></div>
 </section>
 <div id="prb"></div>
 
@@ -2891,6 +2891,17 @@ vsCards();$('jf').onsubmit=e=>{e.preventDefault();audio();const c=$('code').valu
 $('inv').onclick=async()=>{const url=(location.protocol==='file:'||location.host==='gamemode4777.github.io'?HOME:location.origin+location.pathname)+'?join='+NET?.code,t='בואו לשחק איתי בקרב הכומתות:';
   try{if(navigator.share)await navigator.share({title:'קרב הכומתות',text:t,url});else{await navigator.clipboard.writeText(t+' '+url);stat('הקישור הועתק, שולחים אותו לחברים')}}catch(e){if(e.name!=='AbortError')stat('ההעתקה נחסמה. שולחים לחברים את הקוד '+NET?.code)}};
 /* phones cut the connection of a page in the background: sign in again when the player comes back */
+/* a song of the player's own for the screens outside the fights. He picks a file, it stays in this phone (IndexedDB) and is never sent anywhere, and nobody else hears it. A browser lets it start only after a touch */
+{let el=null,name='';const box=(w,f)=>new Promise((ok,no)=>{const q=indexedDB.open('kumta-song',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onerror=()=>no(q.error);q.onsuccess=()=>{const d=q.result,t=d.transaction('s',w?'readwrite':'readonly'),x=f(t.objectStore('s'));t.oncomplete=()=>{d.close();ok(x.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}}}),
+  say1=t=>{$('mym').textContent=t||(el?'מוזיקה: '+(name.length>18?name.slice(0,17)+'…':name):'מוזיקה מהטלפון שלי');$('myx').hidden=!el},
+  here1=()=>el&&!store.mute&&!document.hidden&&!['play','pause','over'].includes(mode),
+  step=()=>{if(!el)return;if(!here1()){if(!el.paused)el.pause()}else if(el.paused)el.play().catch(()=>{})},
+  drop=()=>{if(el){el.pause();URL.revokeObjectURL(el.src);el=null}},
+  use=o=>{drop();name=o.name;el=new Audio(URL.createObjectURL(new Blob([o.buf],{type:o.type})));el.loop=true;el.volume=.6;const me=el;el.onerror=()=>{if(el!==me)return;drop();box(1,t=>t.delete('song')).catch(()=>{});say1('הקובץ הזה לא מתנגן, בוחרים אחר')};say1();step()};
+ say1();$('mym').onclick=()=>$('myf').click();$('myx').onclick=()=>{drop();say1();box(1,t=>t.delete('song')).catch(()=>{})};
+ $('myf').onchange=async()=>{const f=$('myf').files[0];$('myf').value='';if(!f)return;if(f.size>6e7){say1('הקובץ גדול מדי');return}try{const o={buf:await f.arrayBuffer(),type:f.type==='video/quicktime'?'video/mp4':f.type,name:f.name.replace(/\.[^.]*$/,'')};use(o);await box(1,t=>t.put(o,'song'))}catch(e){if(el)say1('מתנגן, אבל לא נשמר לפעם הבאה');else say1('לא הצלחנו לפתוח את הקובץ')}};
+ try{box(0,t=>t.get('song')).then(o=>{if(o&&!el)use(o)}).catch(()=>{})}catch(e){}
+ for(const k of['click','touchend','keydown'])addEventListener(k,()=>step(),true);setInterval(()=>{if(el&&!here1()||el?.currentTime>0)step()},200);document.addEventListener('visibilitychange',step)}
 let hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}const n=NET,P=n?.peer;if(!n||Date.now()-hidAt<2500)return;for(const l of n.links)l.kick();if(!P||n.on&&!n.host||P.destroyed)return;try{if(!P.disconnected)P.disconnect();P.reconnect()}catch(e){}});
 addEventListener('pagehide',()=>post({t:'bye'},true));
 
