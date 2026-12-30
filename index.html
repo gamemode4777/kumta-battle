@@ -396,7 +396,7 @@ const LFACE=['...HHHHHHHH...','..HHhHHHHhHH..','.HHhHHhHHhHHH.','.HHhHHhHHHHHH.'
 /* Hiham: the tallest of all (tall() makes his body and legs longer), shaved head, thick black eyebrows, full moustache and a short beard, olive army coat.
    In his special move he wears a red headband, and he has one more picture: a flying kick */
 const HFACE=['....HHHHHH....','..HHhHHhHHHH..','.HHhHHhHHhHHH.','.hHHHhHHHHHHh.','.hSSLLSSSSSSh.','hSSLLSSSSSSSSh','SSLSSSSSSSSSSS','SSSSSSSSSSSSSS','bSSSSSssSSSSSb','bbSSbbbbbbSSbb','.bbSbMMMMbSbb.','..bbbbbbbbbb..'],
- SHORT=[1,7,23,25,26], /* a little shorter than the others: Matan (and with his glasses), Or, Pinto, Maor */
+ SHORT=[1,7,23,25,26], /* one pixel shorter than the others: Matan (and with his glasses), Or, Pinto, Maor */
  tall=(b,m='..CClCCCCcCC..')=>[b[0],b[1],m,m,b[2],b[3],'...GGG..GGg...','...GGG..GGg...',...b.slice(4)],
  KICK=['.........CClCCCCcCCCSS........','..........CClCCCCcCC..........','.........SCClCCCCcCS..........','.........SBBBBYBBBGGGGGGGGBBB.','...........GGGGGGGGGGGGGGGGBBB','...........GGGGg...........BB.','..........GGGg................','.........GGGg.................','..........BBBB................','............BB................'];
 /* Ryan: thick black hair, thick eyebrows, half closed eyes, moustache, small beard along the jaw, big smile */
@@ -516,7 +516,7 @@ for(const d of['down','up','side'])for(let f=0;f<3;f++){
   else if(me&&d==='side'){put(5,4,'HHHH');for(const[x,n]of[[4,3],[9,3]]){put(x+1,5,'FFF');for(const y of[6,7,8])put(x,y,'F');put(x+1,9,'FFF');put(x+1,5,'ff');put(x+1,6,'LLL');put(x+1,7,'WKK');put(x+1,8,'LKK')}for(const y of[6,7,8])put(13,y,'F');put(0,6,'FFFF');put(6,10,'SSSSMM')}
   else if(d==='down'){for(const x of[2,9]){put(x,6,'WWW');put(x,7,'WKK');put(x,8,'WKK')}put(5,9,'M');put(8,9,'M');put(6,10,'MM')}
   if(!me&&d==='side'){for(const x of[5,11]){put(x,6,x>9?'WW':'WWW');put(x,7,x>9?'KK':'WKK');put(x,8,x>9?'KK':'WKK')}put(9,10,'MM')}
-  const body=suit(o,BD[f],d,me);MT[d+f]=make([...h.map(r=>r.join('')),...(b=>SUIT[o].tag?tagged(b,d,me):b)(me===14?tall(body,SUIT[o].mid):SHORT.includes(me)?body.filter((q,y)=>y!==(o===2?0:1)&&y!==4):body)],SK);
+  const body=suit(o,BD[f],d,me);MT[d+f]=make([...h.map(r=>r.join('')),...(b=>SUIT[o].tag?tagged(b,d,me):b)(me===14?tall(body,SUIT[o].mid):SHORT.includes(me)?body.filter((q,y)=>y!==(o===2?0:1)):body)],SK);
   if(me===14&&d==='side'&&!f)MT.kick0=make([...h.map((r,y)=>(y===4?'....DDDD':y===5?'..DDD...':'........')+r.join('')+'........'),...KICK],{...SK,D:SK.D||'#e2323f'})}
 return MT}
 const MG=man(SK,1),MT=man(SK,7),
