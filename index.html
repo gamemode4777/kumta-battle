@@ -597,7 +597,8 @@ const STC={s:'#c3ccd2',S:'#93a0a9',l:'#f4f8fa',d:'#5d6972',y:'#ffb21c',Y:'#d98a0
  PIECE=[['#fff3d6','#ecd0a0','#bd9158'],['#a3582e','#74381a','#3f1c0d']].map(([c,d,l],i)=>{const k='shesh'+(i||'');
   SHOTS[k]={w:'שש בש',n:'חיילי שש בש',s:make(['..ccccc..','.cdddddc.','cddllldd'+'d','cdldddldd','cdldcdldd','cdldddldd','cddllldd'+'d','.ddddddd.','..ddddd..'],{c,d,l}),glow:c,trail:[c,d],burst:[c,d,l,c],turn:'spin',b:['#a3582e','#5e2c14'],snd:[900,500,1300,420]};return k}),
  MIX={candy:CANDY,shesh:PIECE,fruit:FRUIT,sauce:WETS},mixed=k=>MIX[k]?pick(MIX[k]):k,
- SHOT=['',...Object.keys(SHOTS)],HELD={pin:STAP,ak:AK,uzi:UZI};
+ SHOT=['',...Object.keys(SHOTS)],HELD={pin:STAP,ak:AK,uzi:UZI,
+  knife:make(['hHoHhkbbbb.','.dddhkBBBBb','hHoHhk.....'],{h:'#aab2bb',H:'#e9eef2',o:'#3a3f47',d:'#6f7781',k:'#4d545d',b:'#c9d1d8',B:'#ffffff'})};
 /* playable characters. The picture on cards: face(c). name, sprites, kind (role), and the special move (ult) */
 const CHARS=[
   {id:'matan',role:'atk',name:'מתן',m:MT,m2:MG,ult:'משקפיים',ready:'המשקפיים מוכנים! לוחצים עליהם',about:'שם משקפיים ומקבל איימבוט',icon:GLASS.toDataURL()},
@@ -1023,7 +1024,7 @@ function drawBig(b,now){const M=DE,x=Math.round(b.x),y=Math.round(b.y),t=b.t,R=G
    and the special moves of Avi and Pantia fill up by `fill`. The enemies understand nothing: they wander about for cf seconds (a boss cb) and do nobody any harm; not in one against one. p.am: time left, p.ak: 1 or 2, G.cf: the enemies' time */
 const AM={t:9,vs:4,h:[1,2],vh:[.5,1],d:[1.3,1.7],vd:[1.1,1.2],run:[1.1,1.2],rate:1.25,fill:.5,cf:4,cb:1.4},grasp=p=>['avi','pantia','akalu'].includes(CHARS[p.ch].id),
  amd=p=>p.am>0?(G.vs?AM.vd:AM.d)[p.ak-1]||1:1,amr=p=>p.am>0?AM.run[p.ak-1]||1:1,lost4=e=>G.cf>(e.k==='boss'?AM.cf-AM.cb:0);
-function amharic(p){if(!foes().length)return;p.ult=0;if(p===G.p)meter();const L=(G.vs?.sd?mates(p):G.vs?[p]:alive()).filter(q=>!q.down&&!q.gone);
+function amharic(p){if(!foes().length&&!(G.vs?.sd>1&&mates(p).some(q=>q.hp<hearts(q))))return;p.ult=0;if(p===G.p)meter();const L=(G.vs?.sd?mates(p):G.vs?[p]:alive()).filter(q=>!q.down&&!q.gone);
   for(const q of L){const k=grasp(q)?2:1;q.hp=Math.max(q.hp,Math.min(hearts(q),q.hp+(G.vs?AM.vh:AM.h)[k-1]));q.am=G.vs?AM.vs:AM.t;q.ak=k;if(q!==p&&k>1&&CHARS[q.ch].id!=='akalu')q.ult=Math.min(1,q.ult+AM.fill);ring(q.x,q.y-4,k>1?38:26,k>1?'#ffd45e':'#7ee08a',3,170);puff(q.x,q.y-6,['#3aa655','#ffd45e','#e2423a'],k*14,100)}
   if(!G.vs)G.cf=AM.cf;hud();meter();for(const[R,c]of[[60,'#3aa655'],[110,'#ffd45e'],[160,'#e2423a']])ring(p.x,p.y-6,R,c,4,240);shk(.12);say(who(p)+(G.vs?' מדבר אמהרית!':' מדבר אמהרית! האויבים לא מבינים כלום'),AMI.toDataURL(),2400);jingle([392,523,587,784,880,784],.085)}
 /* his words fly out of him, and stand above the heads of those who understand */
