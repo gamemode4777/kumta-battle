@@ -1076,6 +1076,9 @@ try{store=Object.assign(store,JSON.parse(localStorage.getItem('matan-berets')||'
 const save=()=>{try{localStorage.setItem('matan-berets',JSON.stringify(store))}catch(e){}};
 /* once on every phone: the Minecraft beret goes out of the collection, and whoever wants it finds it again */
 if(!store.mz){store.mz=1;if(store.got?.mine){delete store.got.mine;save()}}
+/* a gift, once, for one player: known by the rows of this phone in the table of records, not by a name that anyone can write */
+const GIFT=['q4563kmfrpjzeb7q','rbsvsdmavz7ji3cb','uzqxw7rmp2vyazjw','s2byquzhyd67tcvu','s3b646qzg53n7cbw'];
+if(!store.gf&&[store.id,store.b2?.id,store.b3?.id].some(i=>GIFT.includes(i))){store.gf=1;store.got.mine=(store.got.mine||0)+1;save()}
 
 for(const[o,n]of[['matkal','para'],['s13','navy'],['669','air']])if(store.got[o]){store.got[n]=(store.got[n]||0)+store.got[o];delete store.got[o]}
 
