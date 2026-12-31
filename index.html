@@ -2274,7 +2274,7 @@ const owed=k=>!!G.an&&!G.an.g&&G.an.k===k,bless10=()=>{const a=G.an;if(!a||a.g)r
 const headOf=m=>{const c=document.createElement('canvas');c.width=m.width;c.height=Math.min(m.height,19);c.getContext('2d').drawImage(m,0,0);return c};
 function aid(dt){const a=G.an;if(!a){if(!$('kbn').hidden||!$('f21').hidden)$('kbn').hidden=$('f21').hidden=true;return}const A=AID[a.k],w=a.t,at=x=>w<x&&a.t>=x,o={x:a.x,y:a.y-A.s.height*A.z+8,id:-1},far=NET?.on&&!NET.host;a.t+=dt;if(a.k===1&&a.d!==2){a.t=Math.min(a.t,AIT.give-.02);if(asking())a.w+=dt;if(!far)decide()}kbnUI(dt);
   if(at(0)){choir0(a.k);sayMe(A.name+' הגיע'+(a.k?'':'ה')+'!',(A.f=A.f||headOf(A.s)).toDataURL(),2600)}if(at(1.7))word(o,A.hi,'g',1.5);
-  if(at(AIT.give)){if(!(NET?.on&&!NET.host))bless10();fl0(.3);sayMe(here().length>1?A.all:A.one,A.pic.toDataURL(),2500)}if(at(AIT.give+1))word(o,A.bye,'g',1.8);if(a.t>=AIT.end&&!(NET?.on&&!NET.host))G.an=null}
+  if(at(AIT.give)){if(!(NET?.on&&!NET.host))bless10();fl0(.3);sayMe(here().length>1?A.all:A.one,A.pic.toDataURL(),2500)}if(at(AIT.give+1))word(o,A.bye,'g',1.8);if(!a.k&&at(WINK.at)){snd0(880,.1,'triangle',.07,1320);snd0(1320,.16,'triangle',.06,1760,.1)}if(!a.k&&at(WINK.hit))jingle0([784,988,1319],.06);if(a.t>=AIT.end&&!(NET?.on&&!NET.host))G.an=null}
 const asking=()=>G?.an?.k===1&&!G.an.d&&G.an.t>=AIT.give-.1;
 function decide(){const a=G.an,L=here();a.vt=L.filter(p=>p.kv).length;if(a.d===1){if(a.q>KBN.show&&!a.bye){const g=G;setTimeout(()=>{if(G===g&&mode==='play'&&!a.bye){a.bye=1;a.plus=Math.round(G.score*KBN.pc/100);G.score+=a.plus;end()}},0)}return}
   if(!asking())return;if(L.some(p=>p.kv===2)||L.length>1&&a.w>KBN.wait)a.d=2;else if(L.every(p=>p.kv===1))a.d=1}
@@ -2290,7 +2290,14 @@ function drawLight(now){const a=G.an,k=aidK(a);if(k<=0)return;const x=Math.round
   beam(20,52,.16,'#ffd66a');beam(12,38,.18,'#ffe08a');beam(5,23,.2,'#fff0c0');for(const[o,v]of[[-56,1],[54,-1],[-94,-1],[90,1]])beam(3,5,.12+.05*s*v,'#ffe9ad',o+s*v*8);
   for(let i=-9;i<=9;i++){const w=Math.round(54*Math.sqrt(1-i*i/100));cx.globalAlpha=.16*k;cx.fillStyle='#ffe9ad';cx.fillRect(x-w,y+i,w*2,1)}
   cx.globalCompositeOperation='source-over';cx.globalAlpha=1}
-function drawAid(now){const a=G.an,A=AID[a.k],m=A.s,k=clamp((a.t-.3)/1.4,0,1),e=(1-k)*(1-k)*(1-k),q=clamp((a.t-AIT.out)/.9,0,1),z=e*95+q*q*110,x=Math.round(a.x),f=calm||k<1||q>0?0:Math.round(Math.sin(now*2.4)*1.4),y=Math.round(a.y+9-z-3+f),al=clamp(Math.min((a.t-.3)/.4,(1-q)/.5),0,1);if(al<=0)return;
+/* the tash NCO winks: a heart flies from her eye to everybody in the room, and they blush */
+const WINK={at:4.2,to:5,hit:4.9,end:6.7},LUVH=make(['r.r','rwr','rrr','.r.'],{r:'#ff4d7a',w:'#ffd0dc'}),winkOf=m=>{const c=document.createElement('canvas'),g=c.getContext('2d');c.width=m.width;c.height=m.height;g.drawImage(m,0,0);g.fillStyle='#f3a77e';g.fillRect(13,7,3,3);g.fillStyle='#3a2016';g.fillRect(13,8,3,1);g.fillRect(12,9,1,1);g.fillRect(16,9,1,1);return c};
+function drawLove(now){const t=G.an.t;if(G.an.k||t<WINK.at||t>WINK.end)return;const ex=G.an.x+3,ey=G.an.y-36,H=(x,y,z,al)=>{cx.globalAlpha=clamp(al,0,1);cx.drawImage(LUVH,Math.round(x-LUVH.width*z/2),Math.round(y-LUVH.height*z/2),LUVH.width*z,LUVH.height*z)};
+  for(const p of here()){if(p.down)continue;const k=(t-WINK.at)/(WINK.hit-WINK.at),x=p.x,y=p.y-6;if(k<1){const e=k*k*(3-2*k);H(ex+(x-ex)*e,ey+(y-ey)*e-Math.sin(k*3.14)*22,2,k*8);continue}
+    const u=t-WINK.hit;cx.fillStyle='#ff5d7d';cx.globalAlpha=clamp(Math.min(u/.15,(WINK.end-t)/.4),0,.85);cx.fillRect(Math.round(x)-6,Math.round(y)+4,3,2);cx.fillRect(Math.round(x)+3,Math.round(y)+4,3,2);
+    for(let i=0;i<5;i++){const v=(u-i*.17)/1;if(v>0&&v<1)H(x+[-9,8,-2,12,-13][i]+(calm?0:Math.sin(now*5+i*2)*2),y-9-v*24,i%2?1:2,Math.min(v*8,(1-v)*3))}}
+  cx.globalAlpha=1}
+function drawAid(now){const a=G.an,A=AID[a.k],m=!a.k&&a.t>=WINK.at&&a.t<WINK.to?A.w=A.w||winkOf(A.s):A.s,k=clamp((a.t-.3)/1.4,0,1),e=(1-k)*(1-k)*(1-k),q=clamp((a.t-AIT.out)/.9,0,1),z=e*95+q*q*110,x=Math.round(a.x),f=calm||k<1||q>0?0:Math.round(Math.sin(now*2.4)*1.4),y=Math.round(a.y+9-z-3+f),al=clamp(Math.min((a.t-.3)/.4,(1-q)/.5),0,1);if(al<=0)return;
   if(z<30)shd(a.x,a.y+8,Math.round((A.z>1?m.width-4:13)*(1-z/40)));glow(x,y-(m.height*A.z>>1),44,'#ffe9ad',.35*al);cx.globalAlpha=al;cx.imageSmoothingEnabled=false;cx.drawImage(m,x-(m.width*A.z>>1),y-m.height*A.z,m.width*A.z,m.height*A.z);
   const hy=y-m.height*A.z-6+(calm?0:Math.round(Math.sin(now*3)));cx.fillStyle='#fff3c0';cx.fillRect(x-10,hy-2,20,2);cx.fillRect(x-10,hy+4,20,2);cx.fillStyle='#ffd45e';cx.fillRect(x-14,hy,4,4);cx.fillRect(x+10,hy,4,4);cx.globalAlpha=1;
   if(!calm&&Math.random()<.5)dust(x+(Math.random()<.5?-1:1)*rnd(24,46),a.y+rnd(-6,12),0,rnd(-46,-18),rnd(.5,1.1),pick(['#fff3c0','#ffd45e',A.c[0]]))}
@@ -2300,7 +2307,7 @@ function raise(){const L=[];for(let c=2;c<cols-2;c++)for(let q=2;q<rows-2;q++){c
   const[x,y]=L.length?pick(L):[T*2+8,T*3+8];G.st={x,y,t:0};puff(x,y+4,['#d8c9a0','#a58f63','#6f5f42'],26,60);shk(.12);noise(.3,.06);snd(70,.7,'sawtooth',.06,150);snd(660,.12,'triangle',.05,990,.75)}
 const byStand=()=>G?.st&&G.st.t>RISE&&!G.p.down&&!G.p.car&&Math.hypot(G.p.x-G.st.x,G.p.y-G.st.y)<24;
 function stand(dt){if(G.su>0)return;aid(dt);closeFor(dt);if(G.st)G.st.t+=dt;if(G.sp){G.sp.t+=dt;const i=mine();if(i>=0){const a=G.sp.s||0;G.sp.s=a+dt;if(a<1.3&&G.sp.s>=1.3){sayMe(['הנשקייה','החופליה'][i]+' נפתחה!',COIN.toDataURL(),2200);jingle0([523,659,784],.05)}else if(!a){noise0(.5,.08);snd0(60,.9,'sawtooth',.07,140)}}}
-  {const e=$('ord'),on=!!G.sp&&G.sp.t>1.1&&!(G.an&&G.an.t<AIT.give+2.6)&&mine()<0&&!G.p.down&&!slide;if(e.hidden===on)e.hidden=!on}
+  {const e=$('ord'),on=!!G.sp&&G.sp.t>1.1&&!(G.an&&G.an.t<AIT.give+3.8)&&mine()<0&&!G.p.down&&!slide;if(e.hidden===on)e.hidden=!on}
   const s=byShop(),on=s>=0||!!byStand(),b=$('bp');if(on){const t=s>=0?'כניסה ל'+['נשקייה','חופליה'][s]:'בחירת כומתה';if(b.textContent!==t)b.textContent=t}if(b.hidden===on)b.hidden=!on;if(!byStand()&&!$('pk').hidden)$('pk').hidden=true;if(s!==shopAt&&!$('shop').hidden)$('shop').hidden=true}
 /* shops: stand against the top wall, armory on the left, infirmary on the right */
 const shopX=i=>i?W-T-19:T+19,SHOPY=T+27,
@@ -2484,7 +2491,7 @@ function draw1(){
     if(e.al>0&&(e.al>1||(e.al*8|0)%2)){if(!worker(e))spr(cx,HEART,e.x,by-f.height+Math.sin(e.a*8))}}]);
   for(const o of G.ey)L.push([o.y+8,()=>{side=G.vs?o.by?.own??(o.own??-1):-1;const x=Math.round(o.x),y=Math.round(o.y+(calm?0:Math.sin(now*6+o.x*.05)*1.5)),p=tgt(o.x,o.y),a=Math.atan2(p.y-o.y,p.x-o.x),X=Math.round(x+Math.cos(a)*2),Y=Math.round(y+Math.sin(a)*2);shd(o.x,o.y+9,5);cx.drawImage(EYE,x-(EYE.width>>1),y-(EYE.height>>1));cx.fillStyle='#2f7d3a';cx.fillRect(X-2,Y-2,4,4);cx.fillStyle='#0c0f0c';cx.fillRect(X-1,Y-1,2,2)}]);
   {const i=mine();if(i>=0)L.push([SHOPY,()=>drawShop(i,now)])}
-  if(G.an)L.push([-1e9,()=>drawLight(now)],[G.an.y+4,()=>drawAid(now)]);
+  if(G.an)L.push([-1e9,()=>drawLight(now)],[G.an.y+4,()=>drawAid(now)],[1e9,()=>drawLove(now)]);
   if(G.st)L.push([G.st.y+(G.st.t>.25?3:-99),()=>drawStand(now)]);
   for(const q of G.ps)L.push([q.y+3,()=>drawPlayer(q,now)]);
   for(const f of G.tf)if(!(f.d>0)&&!(G.su>0)&&(f.o.ch===undefined||!G.vs?.sd||spotted(f.o,whom())))L.push([9e3,()=>drawWrap(f)]);
