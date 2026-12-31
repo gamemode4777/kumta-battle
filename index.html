@@ -871,7 +871,9 @@ const COINV=5,COIN=make(['..yyyy..','.yYYYYo.','yYYkkYyo','yYYkkYyo','yYYkkYyo',
   {id:'heart',at:1,name:'לב נוסף',about:'עוד לב, מלא, לכל הסיבוב',price:90,step:70,max:2,s:HEART},
   {id:'speed',at:1,name:'גלחץ',about:'מרכך את הנעליים ומאפשר ריצה מהירה יותר',price:45,step:30,max:3,s:make(['.kkkk..y','.kWkk.yy','.kWkk..y','.kkkk...','.kWkkkk.','.kkkkWWk','.kkkkkkk','.nnn.nnn'],{k:'#4b525c',W:'#ffffff',n:'#8a5a34',y:'#ffd45e'})},
   {id:'skin',at:1,name:'ווסט',about:'סופג חלק מהמכות ויכול להציל לב',price:75,step:50,max:3,s:make(['.dggg..gggd.','.dgGgddgGgd.','..gGggggGg..','..gggggggg..','.gGggggggGg.','dddddddddddd','kkkdkkkkdkkk','kGkdkGGkdkGk','kkkdkkkkdkkk','kkkdkkkkdkkk','dddddddddddd','.gggggggggg.'],{g:'#5b8f45',G:'#93cb72',d:'#29491f',k:'#447a35'})},
-  {id:'charge',at:1,name:'פריסה',about:'המתקפה המיוחדת נטענת קצת יותר מהר',price:75,step:50,max:3,s:make(['.bbbbbb......','bccccccb.....','bcCccccb.w.w.','bccccccbwwWww','.bcccCb.RRRRR','.bccccb.wwwww','.bcCccb.wGgGw','.bccccb.wgggw','.bbbbbb.wwwww'],{b:'#9a5a28',c:'#f0c98c',C:'#d8a660',w:'#f4f4ee',W:'#ffffff',R:'#3f8fd0',G:'#39a052',g:'#6fc04e'})}],
+  {id:'charge',at:1,name:'פריסה',about:'המתקפה המיוחדת נטענת קצת יותר מהר',price:75,step:50,max:3,s:make(['.bbbbbb......','bccccccb.....','bcCccccb.w.w.','bccccccbwwWww','.bcccCb.RRRRR','.bccccb.wwwww','.bcCccb.wGgGw','.bccccb.wgggw','.bbbbbb.wwwww'],{b:'#9a5a28',c:'#f0c98c',C:'#d8a660',w:'#f4f4ee',W:'#ffffff',R:'#3f8fd0',G:'#39a052',g:'#6fc04e'})},
+  /* new things go to the end: the bought ones are kept and sent by their number */
+  {id:'help',at:0,name:'פגיון',about:'עוזר לך לכוון (נותן Aim Assist)',price:50,step:30,max:3,s:make(['....kkkkkkk..','...kggggggkk.','..kkgkkkkgkkk','.bkkgkrkkgkkb','bBkkgrrrkgkkB','bBkkgkrkkgkkB','.bkkgkkkkgkkb','..kkggggggkk.','...dkkkkkkd..','..ddd...ddd..'],{k:'#3f474d',g:'#8b9299',r:'#ff4a3c',b:'#7fd8ff',B:'#dff6ff',d:'#6f7781'})}],
  GI=Object.fromEntries(GOODS.map((o,i)=>[o.id,i])),lvl=(p,k)=>p.sh[GI[k]]||0,cost=(p,i)=>GOODS[i].price+GOODS[i].step*(p.sh[i]||0),hearts=p=>G.max+lvl(p,'heart')+(p.cu||0)*SD.life;
 /* ---------- bosses: rooms 5, 10, 15, 20 one at a time (see SOLO), then together (see LINE) ---------- */
 DE.hat=CROWN;
@@ -1857,7 +1859,7 @@ function bossAI(e,dt,p,dx,dy,d){const jim=e.B.id==='jimmy';if(jim&&!G.vs&&deliri
    Life is counted in hearts and parts of hearts: an ordinary shot takes VS.shot, a boss VS.bite, and the special moves VS.ult of what they take from an enemy */
 const VS={win:4,shop:30,go:2.1,end:2.8,max:55,cash:110,pay:[90,130],shot:.25,ult:.1,bite:.5,ram:2.3,gl:4,hide:3.5,stun:2,car:3.2,coin:8},
  VB=[{b:0,c:70,hp:17,about:'מסתער ומזמין דיסקיות'},{b:2,c:90,hp:19,about:'יורה ברקים מרחוק'},{b:1,c:115,hp:26,about:'לייזרים, קפה ועיניים'},{b:3,c:150,hp:34,about:'קופץ, זורק מטאטאים'}],
- VG=GOODS.map((o,i)=>i).filter(i=>!['kit','heal'].includes(GOODS[i].id));
+ VG=GOODS.map((o,i)=>i).filter(i=>!['kit','heal','help'].includes(GOODS[i].id));
 let duel=false,side=-1;
 /* buffs are shorter here, and Eyal's olives, that give many of them, even more */
 const vsDur=p=>CHARS[p.ch].id==='eyal'?.33:.5;
@@ -2130,9 +2132,11 @@ function steer(p,dt){let[mx,my,ml]=vec('l',KM);if(ml<.18||G.vs&&(G.vs.st==='go'|
 function pace(p,ml,dt){if(ml){p.walk+=dt*ml*(p.fast>0?18:9);if(Math.random()<dt*9)dust(p.x+rnd(-3,3),p.y+6,-p.mx*14,-6,.3,theme(G.n).f3)}else p.walk=0}
 /* A guest does not wait for the host to see his own shots: fire() runs on his phone too, into G.lo, and the host's copy of them is not shown to him (row 8 of every shot in a snapshot says whose it is).
    They only look like shots; the host decides what they hit */
-/* where a shot of his goes: [where he looks, where it flies]. Nobody gets help with it, except while Matan's glasses work (p.gl) */
+/* where a shot of his goes: [where he looks, where it flies]. Only who bought help (GOODS) gets some: HELP radians a level, towards an enemy who is almost there. Matan's glasses (p.gl) do all of it */
+const HELP=.1;
 function aimOf(p,i,ax,ay){
-  let a=Math.atan2(ay,ax),aim=a;
+  let a=Math.atan2(ay,ax),aim=a,bd=G.vs?0:HELP*lvl(p,'help');
+    if(bd)for(const e of[...G.en,...G.bx.filter(b=>myBox(p,b))]){if(e.al>0)continue;let d=Math.atan2(e.y-p.y,e.x-p.x)-a;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<bd){bd=Math.abs(d);aim=a+d}}
     const see=p.gl>0&&lock(p.x,p.y-5);if(see){aim=Math.atan2(see.y-p.y+5,see.x-p.x);a=aim}
   return[a,aim]}
 /* the line that shows where the shots will go, up to a wall or to the end of their way. Only for the one who aims, on his own phone, and he can turn it off */
