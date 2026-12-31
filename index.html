@@ -997,6 +997,14 @@ function outAt(){const c=ac.createDynamicsCompressor(),g=ac.createGain();c.thres
 /* a gain that starts from silence, goes up to v in 3 thousandths of a second and dies out in d. A new gain node is 1, and Safari may play the first samples before a scheduled value counts: that was a loud crack, so it is set to 0 by hand as well */
 function env(v,t,d){const g=ac.createGain();g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+d);return g}
 function audio(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();outAt();voices()}if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){}}
+/* Sound that is gone after the player left the game and came back. A phone stops the sound of a page in the background, and an iPhone gives it back only when a finger goes up (or on a click), not when it goes down.
+   So every end of a touch, anywhere, wakes it. Sometimes the sound does not wake at all, or says that it runs while its clock stands still: then the next touch makes a new one. The voices are already decoded and are used again */
+let deaf=false,clk=[-1,0],wkT=0;
+function newSound(){const o=ac;deaf=false;clk=[-1,0];gong=song=pv=HOLY=null;clearTimeout(pvW);TALK=[];ac=null;for(const k in VOICE)if(heard[k]===1)delete heard[k];try{o.close().catch(()=>{})}catch(e){}audio()}
+function wake(){if(ac&&deaf)newSound();else audio();if(!ac||ac.state==='running')return;const c=ac;clearTimeout(wkT);wkT=setTimeout(()=>{if(c===ac&&!document.hidden&&c.state!=='running')deaf=true},700)}
+for(const k of['pointerup','touchend','click','keydown'])addEventListener(k,wake,{capture:true,passive:true});
+setInterval(()=>{if(!ac||document.hidden||ac.state!=='running'){clk=[-1,0];return}const t=ac.currentTime;if(t===clk[0]){if(++clk[1]>1)deaf=true}else{clk=[t,0];deaf=false}},500);
+document.addEventListener('visibilitychange',()=>{clk=[-1,0];if(!ac)return;if(document.hidden)ac.suspend().catch(()=>{});else audio()});addEventListener('pageshow',()=>{if(ac)audio()});
 /* the screen of the characters: a tap plays the sound of the special move, one at a time and up to PVT seconds of the long ones. Maor snores */
 const PVT=7;let pv=null,pvW=0;
 function hush(){if(store.mute)hushHoly();clearTimeout(pvW);if(!pv)return;const{s,g,v}=pv,t=ac.currentTime;pv=null;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(v,t);g.gain.linearRampToValueAtTime(0,t+.06);s.stop(t+.08)}
