@@ -955,11 +955,11 @@ function voices(){for(const k in VOICE)if(!heard[k]){heard[k]=1;const b=Uint8Arr
 let TALK=[];
 function voice0(k){const d=heard[k];if(!ac||store.mute||ac.state!=='running'||!d?.duration)return;const now=performance.now();TALK=TALK.filter(t=>t>now);const n=TALK.length;if(n>3)return;TALK.push(now+d.duration*1000);const s=ac.createBufferSource(),g=ac.createGain();s.buffer=d;g.gain.value=1.5*[1,.7,.5,.4][n];s.connect(g).connect(ac.destination);s.start()}
 function audio(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();voices()}if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){}}
-/* the screen of the characters: a tap plays the sound of the special move, one at a time and up to PVT seconds of the long ones. Maor has only his dice, he takes the voices of the others */
-const PVT=7;let pv=null,pvW=0;
+/* the screen of the characters: a tap plays the sound of the special move, one at a time and up to PVT seconds of the long ones. Maor gets the sound of somebody else every time, and never the same one twice in a row (luck) */
+const PVT=7;let pv=null,pvW=0,luck='';
 function hush(){clearTimeout(pvW);if(!pv)return;const{s,g,v}=pv,t=ac.currentTime;pv=null;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(v,t);g.gain.linearRampToValueAtTime(0,t+.06);s.stop(t+.08)}
-function sample(i,n=0){hush();if(store.mute||mode!=='menu'||tabOn!=='chars')return;audio();const id=CHARS[i].id,d=heard[id];if(!VOICE[id]){if(id==='maor')for(let k=0;k<6;k++)snd(500+k*120,.06,'square',.03,0,k*.13);else jingle([523,659,784,1047,1319],.07);return}
-  if(!d?.duration){if(n<25)pvW=setTimeout(()=>sample(i,n+1),80);return}const s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime,v=GONG[id]?1:id==='bar'?.5:1.5,me=pv={s,g,v,id};s.buffer=d;s.connect(g).connect(ac.destination);s.start();g.gain.setValueAtTime(v,t);if(d.duration>PVT+.5){g.gain.setValueAtTime(v,t+PVT-1);g.gain.linearRampToValueAtTime(0,t+PVT);s.stop(t+PVT)}
+function sample(i,n=0,as=CHARS[i].id){hush();if(store.mute||mode!=='menu'||tabOn!=='chars')return;audio();if(as==='maor')as=luck=pick(Object.keys(VOICE).filter(k=>k!==luck));const id=as,d=heard[id];if(!VOICE[id]){jingle([523,659,784,1047,1319],.07);return}
+  if(!d?.duration){if(n<25)pvW=setTimeout(()=>sample(i,n+1,as),80);return}const s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime,v=GONG[id]?1:id==='bar'?.5:1.5,me=pv={s,g,v,id};s.buffer=d;s.connect(g).connect(ac.destination);s.start();g.gain.setValueAtTime(v,t);if(d.duration>PVT+.5){g.gain.setValueAtTime(v,t+PVT-1);g.gain.linearRampToValueAtTime(0,t+PVT);s.stop(t+PVT)}
   s.onended=()=>{if(pv===me)pv=null}}
 const HUM=.3;
 function snd0(f,d=.1,type='square',v=.05,to=f,at=0){if(!ac||store.mute||ac.state!=='running')return;if(gong)v*=HUM;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
