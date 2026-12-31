@@ -931,6 +931,8 @@ if(APPLE){for(const t of[60,400,1200,3000])setTimeout(deep,t);addEventListener('
 try{const q=new URLSearchParams(location.search).get('s');if(q&&navigator.standalone===true&&!localStorage['matan-berets']){const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(q.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(o.d&&typeof o.d==='object')localStorage['matan-berets']=JSON.stringify(o.d);if(/^[\w-]{4,40}$/.test(o.w||''))localStorage['matan-wid']=o.w}}catch(e){}
 try{store=Object.assign(store,JSON.parse(localStorage.getItem('matan-berets')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('matan-berets',JSON.stringify(store))}catch(e){}};
+/* once on every phone: the Minecraft beret goes out of the collection, and whoever wants it finds it again */
+if(!store.mz){store.mz=1;if(store.got?.mine){delete store.got.mine;save()}}
 
 for(const[o,n]of[['matkal','para'],['s13','navy'],['669','air']])if(store.got[o]){store.got[n]=(store.got[n]||0)+store.got[o];delete store.got[o]}
 
