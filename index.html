@@ -873,7 +873,7 @@ const COINV=5,COIN=make(['..yyyy..','.yYYYYo.','yYYkkYyo','yYYkkYyo','yYYkkYyo',
   {id:'skin',at:1,name:'ווסט',about:'סופג חלק מהמכות ויכול להציל לב',price:75,step:50,max:3,s:make(['.dggg..gggd.','.dgGgddgGgd.','..gGggggGg..','..gggggggg..','.gGggggggGg.','dddddddddddd','kkkdkkkkdkkk','kGkdkGGkdkGk','kkkdkkkkdkkk','kkkdkkkkdkkk','dddddddddddd','.gggggggggg.'],{g:'#5b8f45',G:'#93cb72',d:'#29491f',k:'#447a35'})},
   {id:'charge',at:1,name:'פריסה',about:'המתקפה המיוחדת נטענת קצת יותר מהר',price:75,step:50,max:3,s:make(['.bbbbbb......','bccccccb.....','bcCccccb.w.w.','bccccccbwwWww','.bcccCb.RRRRR','.bccccb.wwwww','.bcCccb.wGgGw','.bccccb.wgggw','.bbbbbb.wwwww'],{b:'#9a5a28',c:'#f0c98c',C:'#d8a660',w:'#f4f4ee',W:'#ffffff',R:'#3f8fd0',G:'#39a052',g:'#6fc04e'})},
   /* new things go to the end: the bought ones are kept and sent by their number */
-  {id:'help',at:0,name:'פגיון',about:'עוזר לך לכוון (נותן Aim Assist)',price:50,step:30,max:3,s:make(['....kkkkkkk..','...kggggggkk.','..kkgkkkkgkkk','.bkkgkrkkgkkb','bBkkgrrrkgkkB','bBkkgkrkkgkkB','.bkkgkkkkgkkb','..kkggggggkk.','...dkkkkkkd..','..ddd...ddd..'],{k:'#3f474d',g:'#8b9299',r:'#ff4a3c',b:'#7fd8ff',B:'#dff6ff',d:'#6f7781'})}],
+  {id:'help',at:0,name:'פגיון',about:'עוזר לך לכוון (נותן Aim Assist)',price:180,step:0,max:1,s:make(['....kkkkkkk..','...kggggggkk.','..kkgkkkkgkkk','.bkkgkrkkgkkb','bBkkgrrrkgkkB','bBkkgkrkkgkkB','.bkkgkkkkgkkb','..kkggggggkk.','...dkkkkkkd..','..ddd...ddd..'],{k:'#3f474d',g:'#8b9299',r:'#ff4a3c',b:'#7fd8ff',B:'#dff6ff',d:'#6f7781'})}],
  GI=Object.fromEntries(GOODS.map((o,i)=>[o.id,i])),lvl=(p,k)=>p.sh[GI[k]]||0,cost=(p,i)=>GOODS[i].price+GOODS[i].step*(p.sh[i]||0),hearts=p=>G.max+lvl(p,'heart')+(p.cu||0)*SD.life;
 /* ---------- bosses: rooms 5, 10, 15, 20 one at a time (see SOLO), then together (see LINE) ---------- */
 DE.hat=CROWN;
@@ -2132,10 +2132,10 @@ function steer(p,dt){let[mx,my,ml]=vec('l',KM);if(ml<.18||G.vs&&(G.vs.st==='go'|
 function pace(p,ml,dt){if(ml){p.walk+=dt*ml*(p.fast>0?18:9);if(Math.random()<dt*9)dust(p.x+rnd(-3,3),p.y+6,-p.mx*14,-6,.3,theme(G.n).f3)}else p.walk=0}
 /* A guest does not wait for the host to see his own shots: fire() runs on his phone too, into G.lo, and the host's copy of them is not shown to him (row 8 of every shot in a snapshot says whose it is).
    They only look like shots; the host decides what they hit */
-/* where a shot of his goes: [where he looks, where it flies]. Only who bought help (GOODS) gets some: HELP radians a level, towards an enemy who is almost there. Matan's glasses (p.gl) do all of it */
-const HELP=.1;
+/* where a shot of his goes: [where he looks, where it flies]. Only who bought help (GOODS) gets some: up to HELP radians, towards an enemy who is almost there. Matan's glasses (p.gl) do all of it */
+const HELP=.3;
 function aimOf(p,i,ax,ay){
-  let a=Math.atan2(ay,ax),aim=a,bd=G.vs?0:HELP*lvl(p,'help');
+  let a=Math.atan2(ay,ax),aim=a,bd=!G.vs&&lvl(p,'help')?HELP:0;
     if(bd)for(const e of[...G.en,...G.bx.filter(b=>myBox(p,b))]){if(e.al>0)continue;let d=Math.atan2(e.y-p.y,e.x-p.x)-a;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<bd){bd=Math.abs(d);aim=a+d}}
     const see=p.gl>0&&lock(p.x,p.y-5);if(see){aim=Math.atan2(see.y-p.y+5,see.x-p.x);a=aim}
   return[a,aim]}
@@ -2774,7 +2774,7 @@ for(const n of['resize','orientationchange'])addEventListener(n,()=>{if(G)turned
    The host simulates everything and sends up to 20 snapshots a second. A guest walks on their own phone and sends position and aim.
    Guests talk only to the host. NET.gs on the host lists them: {sid, c: connection, ch, nm, on: plays now, seat: place in G.ps}.
    Whoever knocks in the middle of a game waits, and comes in with the next room. */
-const VER=29,MAXP=4,seats=n=>sdOf(n.vs)?sdN(sdOf(n.vs)):n.vs?2:MAXP,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/kumta-battle/',coopOK=!window.claude&&!!window.RTCPeerConnection;
+const VER=30,MAXP=4,seats=n=>sdOf(n.vs)?sdN(sdOf(n.vs)):n.vs?2:MAXP,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/kumta-battle/',coopOK=!window.claude&&!!window.RTCPeerConnection;
 let libP=null;
 const lib=()=>window.Peer?Promise.resolve():libP=libP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=ok;s.onerror=()=>{libP=null;s.remove();no()};document.head.append(s)}),
  stat=t=>$('cs').textContent=t,
