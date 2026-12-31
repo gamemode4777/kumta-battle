@@ -129,6 +129,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #nm{width:230px;padding:8px 10px 10px;border:0;border-radius:8px;background:#f6ecd2;color:#1d1a14;font:800 30px/1.1 Handjet,"Arial Hebrew",Arial;text-align:center;user-select:text;-webkit-user-select:text}
 #nm:focus-visible{outline:3px solid #ffd45e;outline-offset:2px}
 #who .alt,#board .alt{background:var(--olive)}
+.bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:560px}.bt button{min-height:48px;padding:6px 10px 9px;font-size:23px;font-weight:700;color:#fff;background:var(--olive);clip-path:var(--px)}.bt button[aria-pressed=true]{background:#ffd45e;color:#2b1d14}
 #bl{list-style:none;margin:0;padding:0;width:100%;max-width:560px;display:grid;gap:6px}
 #bl li{display:grid;grid-template-columns:38px 38px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 12px;border-radius:6px;background:var(--olive);color:#fff;text-align:start;line-height:1.05}
 #bl i{font-style:normal;font-weight:800;font-size:28px;text-align:center}#bl img{width:34px;image-rendering:pixelated}
@@ -350,6 +351,7 @@ body.flat #nav{background:var(--pg);box-shadow:none}body.flat #lck{background:va
 
 <section class="pan" id="board" hidden>
   <h2>טבלת השיאים</h2>
+  <div class="bt" role="group" aria-label="איזו טבלה"><button id="b3" aria-pressed="true">שיאים חדשים</button><button id="b0" aria-pressed="false">שיאים ישנים</button></div>
   <p id="bs" role="status"></p>
   <ol id="bl"></ol>
   <div class="row"><button class="go" id="bb">חזרה</button><button class="alt" id="bn"></button></div>
@@ -3134,33 +3136,34 @@ addEventListener('pagehide',()=>post({t:'bye'},true));
 const DBURL=window.DB_URL||'https://isuf-game-default-rtdb.europe-west1.firebasedatabase.app',DBON=!!DBURL&&!window.claude,
  cleanName=t=>t.replace(/[\p{C}\u2028\u2029]/gu,'').replace(/\s+/g,' ').trim().slice(0,14),
  rand=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghijklmnopqrstuvwxyz234567'[b&31]).join('');
-/* The table started again on 2026-12-30 (season 2). Rows of a season have ids that begin with SEASON, and only they are asked for, so the old rows stay in the database and nobody sees them.
-   What a phone sends in this season is in store.b2: its best run (top), its row (id) and the key of the row. store.top is the best run ever */
-const SEASON='s2',B2=()=>store.b2=store.b2||{};
+/* The table started again on 2026-12-30 (season 2) and again on 2026-12-31 (season 3, when the late rooms became harder). Rows of a season have ids that begin with SEASON.
+   All the other rows are the old records: they stay in the database and have a list of their own.
+   What a phone sends in this season is in store.b3: its best run (top), its row (id) and the key of the row. store.top is the best run ever, store.id and store.b2.id are its rows in the old seasons */
+const SEASON='s3',B3=()=>store.b3=store.b3||{};
 /* remember the best run of this phone, then send it */
-function rankRun(score,n){if(divine())return;const p=G.p,T0=store.top;if(score>0&&(!T0||score>T0.s))store.top={s:score,r:n,c:p.ch,p:here().length};if(score>0&&!(B2().top?.s>=score))B2().top={s:score,r:n,c:p.ch,p:here().length};save();sendBest(true)}
+function rankRun(score,n){if(divine())return;const p=G.p,T0=store.top;if(score>0&&(!T0||score>T0.s))store.top={s:score,r:n,c:p.ch,p:here().length};if(score>0&&!(B3().top?.s>=score))B3().top={s:score,r:n,c:p.ch,p:here().length};save();sendBest(true)}
 let sending=null;
-async function sendBest(tell){if(!DBON)return;const B=B2(),o=B.top;if(!store.name||!o)return;const sig=store.name+'|'+o.s;
+async function sendBest(tell){if(!DBON)return;const B=B3(),o=B.top;if(!store.name||!o)return;const sig=store.name+'|'+o.s;
   if(B.sent!==sig){if(!B.id){B.id=SEASON+rand(16-SEASON.length);B.key=rand(28);save()}const n=store.name,id=B.id;
     /* the secret key stays unreadable in the database, so only this phone can change its own row */
     try{sending=fetch(DBURL+'/.json',{method:'PATCH',body:JSON.stringify({['keys/'+id]:{k:B.key,n,s:o.s},['scores/'+id]:{n,s:o.s,r:o.r,c:o.c,p:o.p,t:{'.sv':'timestamp'}}})});const a=await sending;if(!a.ok)throw a.status;B.sent=sig;save()}
     catch(e){if(tell&&mode==='over')$('fr').textContent='הניקוד לא נשלח לטבלה. ננסה שוב בפעם הבאה.';return}}
-  if(tell&&mode==='over'){const L=await topRows().catch(()=>null),i=L?L.findIndex(a=>a.id===B2().id):-1;if(i>=0&&mode==='over')$('fr').textContent=`מקום ${i+1} בטבלת השיאים`}}
-async function topRows(){const a=await fetch(DBURL+`/scores.json?orderBy="$key"&startAt="${SEASON}"&endAt="${SEASON}zzzzzzzzzzzzzz"`);if(!a.ok)throw a.status;const j=await a.json()||{};
-  return Object.entries(j).filter(([,o])=>o&&typeof o.n==='string'&&Number.isFinite(o.s)).map(([id,o])=>({id,...o})).sort((x,y)=>y.s-x.s||x.t-y.t).slice(0,100)}
-let backTo='menu';
-async function openBoard(){backTo=mode==='over'?'over':'menu';show('board');const l=$('bl');l.textContent='';$('bn').textContent=store.name?'שינוי השם':'הוספת השם שלי';$('bn').hidden=false;$('bs').textContent='טוענים...';
-  let L;try{await sendBest();L=await topRows()}catch(e){if(mode==='board')$('bs').textContent='הטבלה לא נטענה. בודקים את האינטרנט ומנסים שוב.';return}
-  if(mode!=='board')return;const i=L.findIndex(a=>a.id===B2().id);
-  $('bs').textContent=!L.length?'עוד אין שיאים. מי ראשון?':i>=0?`${store.name}, מקום ${i+1}`:store.name?B2().top?'עוד לא נכנסת ל-100 הראשונים':'עוד אין לך ניקוד בטבלה':'';
-  $('bn').hidden=i>=0;l.textContent='';L.forEach((o,k)=>{const e=document.createElement('li'),n=document.createElement('i'),m=new Image(),d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small'),p=document.createElement('em');
+  if(tell&&mode==='over'){const L=await topRows().catch(()=>null),i=L?L.findIndex(a=>a.id===B3().id):-1;if(i>=0&&mode==='over')$('fr').textContent=`מקום ${i+1} בטבלת השיאים`}}
+async function topRows(old){const a=await fetch(DBURL+(old?'/scores.json':`/scores.json?orderBy="$key"&startAt="${SEASON}"&endAt="${SEASON}zzzzzzzzzzzzzz"`));if(!a.ok)throw a.status;const j=await a.json()||{};
+  return Object.entries(j).filter(([id,o])=>!(old&&id.startsWith(SEASON))&&o&&typeof o.n==='string'&&Number.isFinite(o.s)).map(([id,o])=>({id,...o})).sort((x,y)=>y.s-x.s||x.t-y.t).slice(0,100)}
+let backTo='menu',bq=0;
+async function openBoard(old=false){if(mode!=='board')backTo=mode==='over'?'over':'menu';show('board');const q=++bq;$('b3').setAttribute('aria-pressed',!old);$('b0').setAttribute('aria-pressed',!!old);const l=$('bl');l.textContent='';$('bn').textContent=store.name?'שינוי השם':'הוספת השם שלי';$('bn').hidden=old;$('bs').textContent='טוענים...';
+  let L;try{if(!old)await sendBest();L=await topRows(old)}catch(e){if(mode==='board'&&q===bq)$('bs').textContent='הטבלה לא נטענה. בודקים את האינטרנט ומנסים שוב.';return}
+  if(mode!=='board'||q!==bq)return;const i=L.findIndex(a=>old?a.id===store.b2?.id||a.id===store.id:a.id===B3().id);
+  $('bs').textContent=old?'השיאים מלפני שהמשחק נהיה קשה יותר':!L.length?'עוד אין שיאים. מי ראשון?':i>=0?`${store.name}, מקום ${i+1}`:store.name?B3().top?'עוד לא נכנסת ל-100 הראשונים':'עוד אין לך ניקוד בטבלה':'';
+  $('bn').hidden=old||i>=0;l.textContent='';L.forEach((o,k)=>{const e=document.createElement('li'),n=document.createElement('i'),m=new Image(),d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small'),p=document.createElement('em');
     n.textContent=k+1;m.src=(CHARS[o.c]||CHARS[0]).m.down0.toDataURL();m.alt=(CHARS[o.c]||CHARS[0]).name;b.textContent=cleanName(o.n);b.dir='auto';s.textContent=[o.r>0?'חדר '+o.r:'',o.p>1?'ביחד':'לבד'].filter(Boolean).join(', ');p.textContent=o.s.toLocaleString('he-IL');
-    d.append(b,s);if(k===i){e.className='me';const q=document.createElement('button');q.className='rn';q.textContent='שינוי שם';q.onclick=rename;d.append(q)}e.append(n,m,d,p);l.append(e)});l.querySelector('.me')?.scrollIntoView({block:'nearest'})}
+    d.append(b,s);if(k===i)e.className='me';if(k===i&&!old){const q=document.createElement('button');q.className='rn';q.textContent='שינוי שם';q.onclick=rename;d.append(q)}e.append(n,m,d,p);l.append(e)});l.querySelector('.me')?.scrollIntoView({block:'nearest'})}
 let named=null;
 function askName(then){named=then;show('who');$('nm').value=store.name||''}
 $('wf').onsubmit=e=>{e.preventDefault();const n=cleanName($('nm').value);if(!n){$('nm').focus();return}$('nm').blur();store.name=n;save();sendBest();named()};
 $('wl').onclick=()=>{store.noname=true;save();named()};
-$('bo').onclick=$('ob').onclick=()=>openBoard();$('bb').onclick=()=>show(backTo);const rename=()=>{const b=backTo;askName(async()=>{await openBoard();backTo=b})};$('bn').onclick=rename;
+$('bo').onclick=$('ob').onclick=$('b3').onclick=()=>openBoard();$('b0').onclick=()=>openBoard(true);$('bb').onclick=()=>show(backTo);const rename=()=>{const b=backTo;askName(async()=>{await openBoard();backTo=b})};$('bn').onclick=rename;
 $('bo').hidden=$('ob').hidden=!DBON;
 
 /* a new version of the page puts a running game back at the start of its room */
