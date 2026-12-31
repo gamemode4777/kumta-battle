@@ -812,7 +812,7 @@ const CHARS=[
   {id:'asif',role:'atk',name:'אסיף',m:AF,ult:'ניינטיז',ready:'ניינטיז מוכן! לוחצים על הרמפה',about:'בונה ניינטיז לגובה. למעלה לא פוגעים בו, והיריות שלו חזקות',icon:RAMP.toDataURL(),shot:'shesh'},
   {id:'avi',role:'atk',name:'אבי',m:AV2,ult:'ביגי',ready:'ביגי מוכן! לוחצים וצועקים',about:'צועק ביגייייי, ומישהו נופל מהשמיים. בום ענק',icon:COMET.toDataURL(),shot:'injera'},
   {id:'akalu',role:'sup',name:'אקאלו',m:AK4,ult:'אמהרית',ready:'אמהרית מוכנה! לוחצים על הבועה',about:'מדבר אמהרית: האויבים מתבלבלים והצוות מתחזק. אבי ופאנטיה מבינים, ומקבלים כפול',icon:AMI.toDataURL(),shot:'injera'},
-  {id:'shay',role:'sup',name:'שי',m:SHY,ult:'כף יד',ready:'אפשר לקרוא עתיד! לוחצים על כף היד',about:'קורא בכף היד לכל מי שקרוב אליו: לחברים עתיד זהב, לאויבים עתיד גרוע',icon:PALM.toDataURL(),shot:'die'},
+  {id:'shay',role:'sup',name:'שי',m:SHY,ult:'כף יד',ready:'אפשר לקרוא עתיד! לוחצים על כף היד',about:'קורא בכף היד לכל החדר: האויבים נפגעים וקופאים, והחברים מתרפאים ומתחזקים',icon:PALM.toDataURL(),shot:'die'},
   {id:'or',role:'tech',name:'אור',m:ORM,ult:'חפשן',ready:'החפשן מוכן! לוחצים על הכפכפים',about:'חפשן',icon:FLIP.toDataURL(),shot:'kid'},
   {id:'barzi',role:'tech',name:'ברזי',m:BZM,ult:'צהוב',ready:'הטופס הצהוב מוכן! לוחצים עליו',about:'צהוב. המערכת עובדת בשבילו: אויבים עוברים לצד שלו ונלחמים באחרים',icon:FORM.toDataURL(),shot:'pen'},
   {id:'pinto',role:'tech',name:'פינטו',m:PNM,ult:'ימלשן',ready:'יש פה מלשן! לוחצים על האצבע',about:'שונא מלשנים. צועק על האויבים ימלשן, וכולם זורקים עליהם נעליים ועגבניות',icon:ACCUSE.toDataURL(),shot:'joke'},
@@ -1400,19 +1400,20 @@ function drawRoll(p,x,y,now){const on=p.ro>.3,L=on?LUCK():0,k=on?L[(now*13|0)%L.
 /* two confused enemies that meet */
 function crash(e){for(const o of G.en){if(o===e||o.born>0||!(o.hp>0)||!(o.bt<=0)||o.z>8||Math.hypot(o.x-e.x,o.y-e.y)>e.r+o.r+1)continue;const h=HAF.bump*(1+G.up.dmg*.32)*(1+Math.min(G.n,30)*.03);for(const[a,b]of[[e,o],[o,e]]){a.hp-=h;a.hit=.12;a.bt=HAF.gap;a.cw=Math.atan2(a.y-b.y,a.x-b.x);if(a.k!=='boss')move(a,Math.cos(a.cw)*7,Math.sin(a.cw)*7,4.5,a.k==='disk');txt(a.x,a.y-12,''+Math.max(1,Math.round(h)),'#8fdcff',1)}
     puff((e.x+o.x)/2,(e.y+o.y)/2,['#ffd45e','#fff'],10,90);snd(180,.1,'square',.06,80);return}}
-/* Shay reads the palms of everybody within PM.R of him, one after another (gap). A good future for his friends and himself: h hearts at once, and for PM.t seconds stronger shots (d) and faster legs (run).
+/* Shay reads the palms of everybody within PM.R of him (the whole room; against players PM.vR), one after another (gap). A good future for his friends and himself: h hearts at once, and for PM.t seconds stronger shots (d) and faster legs (run).
    A bad one for the enemies: everything they do is slower (slow, a boss sb) and every shot hurts them more (hurt, a boss hb); rivals shoot weaker (bd) and walk slower (br).
+   It also comes true at once: an enemy loses bite (a boss boss, a rival vb) and stands frozen for stun seconds (a boss sbt).
    G.fu: the readings. o: whose hand, g: 1 good 0 bad, k: which sentence, d: time until his turn, t: time left after that */
-const PM={t:8,vs:4,R:100,vR:92,show:2.8,gap:.2,h:1,vh:.5,d:1.35,vd:1.15,run:1.12,slow:.6,sb:.8,hurt:1.6,hb:1.3,bd:.78,br:.82},
+const PM={t:12,vs:5,R:999,stun:2.6,sbt:1.5,bite:3.5,bg:.12,boss:16,bsg:.55,vb:.6,vR:115,show:2.8,gap:.12,h:2,vh:.8,d:1.6,vd:1.3,run:1.15,slow:.5,sb:.7,hurt:2.1,hb:1.7,bd:.7,br:.75},
  FUT=[['קו החיים שלך קטוע','קו המזל שלך נעלם','קו הלב שלך סדוק','רואים פה סגירת שבת','קו הנסיעות שלך נגמר במטבח','קו השינה שלך קצר מאוד','רואים פה ריתוק','העתיד שלך שחור','קו הפרנסה שלך במינוס','רואים פה שמירה בגשם'],
   ['קו החיים שלך ארוך','קו הנסיעות שלך מרתק','מחכה לך עתיד זהב','קו הלב שלך חזק','קו המזל שלך זוהר','רואים פה הרבה כסף','קו האהבה שלך פורח','רואים פה חמשוש','קו החופשות שלך לא נגמר','רואים פה טיול גדול']],
- fate=(o,g)=>G.fu.length>0&&G.fu.some(f=>f.o===o&&f.g===g&&!(f.d>0)),slowOf=e=>(e.tmp&&G.vs?YL.q:1)*(fate(e,0)?e.k==='boss'?PM.sb:PM.slow:1),frail=e=>fate(e,0)?e.k==='boss'?PM.hb:PM.hurt:1;
+ fate=(o,g)=>G.fu.length>0&&G.fu.some(f=>f.o===o&&f.g===g&&!(f.d>0)),slowOf=e=>(e.tmp&&G.vs?YL.q:1)*(fate(e,0)?G.fu.some(f=>f.o===e&&PM.t-f.t<(e.k==='boss'?PM.sbt:PM.stun))?.02:e.k==='boss'?PM.sb:PM.slow:1),frail=e=>fate(e,0)?e.k==='boss'?PM.hb:PM.hurt:1;
 function palms(p){const R=G.vs?PM.vR:PM.R,far=o=>Math.hypot(o.x-p.x,o.y-p.y)-(o.r||0),F=foes(),bad=F.filter(e=>e.hp>0&&far(e)<R).map(e=>e.pl||e),good=(G.vs?.sd?mates(p):G.vs?[p]:alive()).filter(q=>!q.down&&!q.gone&&(q===p||far(q)<R));
   if(!bad.length&&!(good.length>1&&(F.length||G.vs))){if(p===G.p&&F.length&&!CHARS[p.ch].god)sayMe('אין אף אחד קרוב. מתקרבים ולוחצים שוב',PALM.toDataURL(),1600);return}
   p.ult=0;if(p===G.p)meter();const all=[...bad.map(o=>[o,0]),...good.map(o=>[o,1])].sort((a,b)=>far(a[0])-far(b[0])),mix=[0,1].map(g=>FUT[g].map((_,i)=>i).sort(()=>Math.random()-.5));
-  G.fu=G.fu.filter(f=>!all.some(a=>a[0]===f.o)).concat(all.map(([o,g],i)=>({o,g,k:mix[g][i%mix[g].length],d:.05+i*PM.gap,t:G.vs?PM.vs:PM.t})));
-  for(const[q,c]of[[.4,'#fff'],[.7,'#c9a6ff'],[1,'#ffd45e']])ring(p.x,p.y-4,R*q,c,3,240);puff(p.x,p.y-10,['#c9a6ff','#ffd45e','#fff'],26,110);say(who(p)+' קורא לכולם בכף היד',PALM.toDataURL(),2000);shout('shay')}
-function fates(dt){if(!G.fu.length)return;for(const f of G.fu){if(f.d>0){if((f.d-=dt)>0)continue;const o=f.o;if(f.g)o.hp=Math.max(o.hp,Math.min(hearts(o),o.hp+(G.vs?PM.vh:PM.h)));ring(o.x,o.y-4,f.g?28:22,f.g?'#ffd45e':'#8a4ad0',3,150);puff(o.x,o.y-8,f.g?['#ffd45e','#fff']:['#8a4ad0','#2b1d14'],12,80);snd(f.g?784:233,.16,'triangle',.05,f.g?1175:165);if(o===G.p)hud()}else f.t-=dt}
+  G.fu=G.fu.filter(f=>!all.some(a=>a[0]===f.o)).concat(all.map(([o,g],i)=>({o,g,by:p,k:mix[g][i%mix[g].length],d:.05+i*PM.gap,t:G.vs?PM.vs:PM.t})));
+  for(const[q,c]of[[.4,'#fff'],[.7,'#c9a6ff'],[1,'#ffd45e']])ring(p.x,p.y-4,Math.min(R,170)*q,c,3,240);puff(p.x,p.y-10,['#c9a6ff','#ffd45e','#fff'],26,110);say(who(p)+' קורא לכולם בכף היד',PALM.toDataURL(),2000);shout('shay')}
+function fates(dt){if(!G.fu.length)return;for(const f of G.fu){if(f.d>0){if((f.d-=dt)>0)continue;const o=f.o;if(f.g)o.hp=Math.max(o.hp,Math.min(hearts(o),o.hp+(G.vs?PM.vh:PM.h)));else if(o.ch!==undefined){if(!o.down)wound(o,PM.vb,G.ps.indexOf(f.by))}else if(o.hp>0){const h=o.k==='boss'?PM.boss+G.n*PM.bsg:PM.bite+G.n*PM.bg;o.hp-=h;o.hit=.12;txt(o.x+rnd(-4,4),o.y-12,''+Math.round(h),'#c9a6ff',1);puff(o.x,o.y,['#c9a6ff','#8a4ad0','#fff'],16,110);shk(.06)}ring(o.x,o.y-4,f.g?28:22,f.g?'#ffd45e':'#8a4ad0',3,150);puff(o.x,o.y-8,f.g?['#ffd45e','#fff']:['#8a4ad0','#2b1d14'],12,80);snd(f.g?784:233,.16,'triangle',.05,f.g?1175:165);if(o===G.p)hud()}else f.t-=dt}
   G.fu=G.fu.filter(f=>f.t>0&&(f.o.ch===undefined?f.o.hp>0&&G.en.includes(f.o):!f.o.down&&!f.o.gone))}
 /* the hands on the picture, and the words over the heads: real letters above the canvas, moved apart when they meet */
 const readAt=f=>!(f.d>0)&&(f.o.ch===undefined||!G.vs?.sd||spotted(f.o,whom())),topOf=o=>o.ch===undefined?o.y-(o.z||0)-(o.k==='boss'?fo(o).s[0].height-fo(o).foot:12):o.y-CHARS[o.ch].m.down0.height+(here().length>1?2:8);
@@ -1546,14 +1547,14 @@ function scare(p){if(!foes().length||G.fear>0)return;p.ult=0;if(p===G.p)meter();
   for(const[R,w,v]of[[60,4,150],[120,4,230],[190,5,330]])ring(p.x,p.y-4,R,w>4?'#ffffff':'#b79cff',w,v);puff(p.x,p.y-6,['#fff','#b79cff','#6b4bd0'],30,160);fl('#b79cff',.3,.4);shk(.45);
   say(CHARS[p.ch].name+': יש לכם מענה!',CHARS[p.ch].icon,2200);snd(95,.8,'sawtooth',.14,38);snd(60,1,'square',.1,30,.05);noise(.4,.12);shout('pantia')}
 /* Aviv wins at poker with a two high, and chips fall from the sky all over the room (G.ch: still to fall). A chip is money for everybody, like a coin; PK5 lists what they are worth: 20 all together.
-   CH.aim of them come down on the enemies, each on one of them. A chip that lands takes CH.d from every ordinary enemy under it and CH.b from a boss (both grow a little with every room) */
-const PK5=[1,1,1,1,1,1,1,1,1,1,1,1,1,2,5],CH={aim:10,R:9,d:2,g:.06,b:1.5,h:.05};
+   CH.aim of them come down on the enemies, each on one of them. A chip that lands takes CH.d from every ordinary enemy under it and CH.b from a boss (both grow a little with every room); against players CH.v */
+const PK5=[1,1,1,1,1,1,1,1,1,1,1,1,1,2,5],CH={aim:12,R:12,d:2.6,g:.08,b:2.9,h:.09,v:1.65};
 const hand=i=>{tell('h',i);const p=G.ps[i];if(p)p.hd=G.t+2};
-function poker(p){if(!foes().length)return;p.ult=0;if(p===G.p)meter();hand(G.ps.indexOf(p));G.ch.push(...PK5.slice().sort(()=>Math.random()-.5).map((v,i)=>[v,i%3<2&&i<CH.aim*1.5,side]));G.cht=.4;
+function poker(p){if(!foes().length)return;p.ult=0;if(p===G.p)meter();hand(G.ps.indexOf(p));G.ch.push(...PK5.slice().sort(()=>Math.random()-.5).map((v,i)=>[v,i%5<4&&i<CH.aim*1.25,side]));G.cht=.4;
   ring(p.x,p.y,44,'#ffd45e',3,190);puff(p.x,p.y-10,['#ffd45e','#e2323f','#fff'],30,130);fl('#ffd45e',.16,.3);say(CHARS[p.ch].god?'מכה בפוקר!':'מכה בפוקר! אביב לוקח על שתיים גבוה',CARD.toDataURL(),2200);shout('aviv')}
 function chips(dt){const F=o=>{side=o??-1;const f=foes().filter(e=>!(e.born>0)&&e.hp>0);side=-1;return f};let f=F();
   for(const k of G.pk)if(k.kind==='chip'&&!k.dn){AT=k;const e=k.e;if(e&&e.hp>0&&k.t<.5){k.x=clamp(e.x+k.ox,T+9,W-T-9);k.y=clamp(e.y+k.oy,T+9,H-T-9)}if(k.t<.5)continue;k.dn=1;let n=0;if(G.vs){f=F(k.o);side=k.o}
-    for(const o of f)if(!(o.z>8)&&Math.hypot(o.x-k.x,o.y-k.y)<o.r+CH.R){const h=o.k==='boss'?CH.b+G.n*CH.h:CH.d+G.n*CH.g;o.hp-=h;o.hit=.12;n++;txt(o.x+rnd(-5,5),o.y-12,''+Math.round(h),'#ffd45e',1);if(o.k!=='boss'&&!(o.sl>0)){const a=rnd(6.28);move(o,Math.cos(a)*5,Math.sin(a)*5,4.5,o.k==='disk')}}
+    for(const o of f)if(!(o.z>8)&&Math.hypot(o.x-k.x,o.y-k.y)<o.r+CH.R){const h=G.vs?CH.v:o.k==='boss'?CH.b+G.n*CH.h:CH.d+G.n*CH.g;o.hp-=h;o.hit=.12;n++;txt(o.x+rnd(-5,5),o.y-12,''+Math.round(h),'#ffd45e',1);if(o.k!=='boss'&&!(o.sl>0)){const a=rnd(6.28);move(o,Math.cos(a)*5,Math.sin(a)*5,4.5,o.k==='disk')}}
     side=-1;puff(k.x,k.y,[CHIP[k.v][0],'#fff','#ffd45e'],n?10:3,n?90:35);if(n){shk(.08);snd(760,.07,'square',.05,300);noise(.05,.05)}}
   AT=null;if(!G.ch.length||(G.cht-=dt)>0)return;G.cht=.09;const[v,aim,own]=G.ch.pop();if(G.vs)f=F(own);
   if(aim&&f.length){const on=e=>G.pk.reduce((n,k)=>n+(k.kind==='chip'&&!k.dn&&k.e===e?1:0),0)*(e.k==='boss'?0:1)+Math.random()*.5,e=f.map(e=>[on(e),e]).sort((a,b)=>a[0]-b[0])[0][1],q=e.k==='boss'?e.r*.7:3;drop('chip',e.x,e.y,v);const k=G.pk[G.pk.length-1];k.vx=k.vy=0;k.o=own;k.e=e;k.ox=rnd(-q,q);k.oy=rnd(-q,q);return}
@@ -1631,10 +1632,10 @@ function eat(o,p){o.gone=1;let c=p.oc;if(!c||c.g!==o.g)c=p.oc={g:o.g,n:0,k:rnd(3
   if(c.n<OL.n){grant(p,c.n>=OL.most?c.k:c.k+3,p.x,p.y,c.n!==1&&c.n!==OL.most);return}
   av('olv',0,p);p.hp=Math.min(hearts(p),p.hp+(G.vs?OL.vh:OL.heal));p.bf=null;grant(p,6,p.x,p.y);fl('#ff9a4a',.3,.4);shk(.25);ring(p.x,p.y,64,'#ffd45e',4,200);puff(p.x,p.y-6,['#9c3b26','#f3d9b4','#ffd45e','#ff4a55'],44,150);jingle([392,523,659,784,1047],.07);hud()}
 /* Eran's roosters. CK.n birds circle him, eating enemy shots, then each one runs at an enemy, pecks once and is gone.
-   A peck takes CK.d from an ordinary enemy and CK.b from a boss (both grow a little with every room). */
-const CK={n:10,d:2,g:.06,b:1.4,h:.045},peck=e=>e.k==='boss'?CK.b+G.n*CK.h:CK.d+G.n*CK.g;
+   A peck takes CK.d from an ordinary enemy and CK.b from a boss (both grow a little with every room); against players there are CK.vn, and a peck counts as CK.v. */
+const CK={n:14,vn:12,d:2.6,g:.09,b:2.6,h:.08,v:1.5},peck=e=>G.vs?CK.v:e.k==='boss'?CK.b+G.n*CK.h:CK.d+G.n*CK.g;
 function callFlock(p){if(!foes().length||G.ck.some(c=>c.p===p))return;p.ult=0;if(p===G.p)meter();
-  for(let i=0;i<CK.n;i++)G.ck.push({p,a:i/CK.n*6.283,x:p.x,y:p.y,fx:1,t:0,go:.75+i*.8/CK.n,w:rnd(9),e:null});
+  const N=G.vs?CK.vn:CK.n;for(let i=0;i<N;i++)G.ck.push({p,a:i/N*6.283,x:p.x,y:p.y,fx:1,t:0,go:.75+i*.8/N,w:rnd(9),e:null});
   puff(p.x,p.y,['#f2b13c','#8c2f1a','#3f8d8c','#fff'],34,130);ring(p.x,p.y,36,'#f2b13c',3,190);say('ערן שולח תרנגולים!',CHARS[p.ch].icon,1700);
   shout('eran')}
 function flock(dt){if(!G.ck.length)return;const f=foes().filter(e=>!(e.z>8)&&e.hp>0);
@@ -1768,7 +1769,7 @@ function wall(e,dt){if(e.up>0||G.vs)return;if(e.sg===undefined)e.sg=WALL.n;
   const g=e.max*(e.sg-1)/WALL.n;if(e.sg<2||e.hp>g)return;
   av('shl');e.sg--;e.hp=e.lk=g;e.sh=WALL.t;G.stop=.08;shk(.35);fl('#8fdcff',.2,.3);ring(e.x,e.y,90,'#8fdcff',4,260);noise(.3,.12);snd(220,.5,'square',.08,700);jingle([392,523,392],.04);
   say(fo(e).name+': '+pick(['לא כל כך מהר!','ככה אתם יורים?!','עוד לא סיימתי איתכם!']),null,1500);for(let i=0;i<8;i++)shotEv(e,i/8*6.283+.2,58);
-  if(G.pk.filter(k=>k.kind==='heart').length<2)drop('heart',e.x,e.y+20);
+  for(let i=0;i<here().length;i++)drop('heart',e.x+i*12,e.y+20);
   const k={cmd:'disk',sgt:'hoger',mp:'doh'}[e.B.id];if(k&&G.en.length<4)for(const o of[-26,26])G.nw=[...(G.nw||[]),[clamp(e.x+o,24,W-24),clamp(e.y,24,H-24),k]]}
 /* Jimmy fights like Delirium: he has two full bars of life, jumps from place to place, and turns into the other bosses and fights like them.
    In the first round he is mostly himself. When it is over he gets up, white and flickering: from then on he keeps changing, and on top of what the
@@ -2182,7 +2183,7 @@ function update(dt){
   if(!G.vs)for(const s of G.sh)if(s.t<=0){const p=G.ps[s.o];if(p){p.hs=s.he?(p.hs||0)+1:0;if(p.hs===20)av('str',0,p)}}
   G.sh=G.sh.filter(s=>s.t>0);
 
-  const DT=dt;for(const[e,dt]of G.en.map(e=>[e,DT*slowOf(e)])){if(e.born>0){e.born-=dt;continue}side=G.vs?e.own:-1;e.hit-=dt;flung(e,dt);if(e.k==='ptor'&&e.sh>0)e.sh-=dt;if(sauced(e,dt))continue;e.t-=dt;e.a+=dt;const p=tgt(e.x,e.y),dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1,q=1+Math.min(G.n,30)*.012;
+  const DT=dt;for(const[e,dt]of G.en.map(e=>[e,DT*slowOf(e)])){if(e.born>0){e.born-=dt;continue}side=G.vs?e.own:-1;e.hit-=DT;flung(e,dt);if(e.k==='ptor'&&e.sh>0)e.sh-=dt;if(sauced(e,dt))continue;e.t-=dt;e.a+=dt;const p=tgt(e.x,e.y),dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1,q=1+Math.min(G.n,30)*.012;
     if(e.k==='disk'){const w=Math.sin(e.a*5)*.7,v=(29+Math.min(G.n,30)*.6)*Math.min(q,1.3);move(e,(dx/d-dy/d*w)*v*dt,(dy/d+dx/d*w)*v*dt,4,1)}
     if(e.k==='hoger'){if(e.t<=0){if(e.vx||e.vy){e.vx=e.vy=0;e.t=rnd(.35,.8)}else{const a=Math.random()<.6?Math.atan2(dy,dx)+rnd(-.4,.4):rnd(6.28),v=84*q;e.vx=Math.cos(a)*v;e.vy=Math.sin(a)*v;e.t=rnd(.4,.8)}}
       if(move(e,e.vx*dt,e.vy*dt,4.5))e.t=Math.min(e.t,.05)}
@@ -2201,7 +2202,7 @@ function update(dt){
   for(const J of G.en.filter(e=>e.k==='boss')){if(!(J.born>0))wall(J,dt);if(J.B.id==='jimmy'&&J.hp<=0){if(J.ph!==2)round2(J);else if(J.up>0)J.hp=1}}
   for(const e of G.en)if(e.hp<=0){const bs=e.k==='boss';if(G.vs){beaten(e);continue}av('k',[e.k,e.B?.id]);for(const p of G.ps)if(p.car)av('car',0,p);if(bs)for(let i=0;i<8;i++)drop('coin',e.x+rnd(-30,30),e.y+rnd(-24,24),COINV);else if(Math.random()<.5/[1,1.5,1.9,2.2][clamp(here().length,1,4)-1])drop('coin',e.x+rnd(-4,4),e.y+rnd(-4,4),COINV);puff(e.x,e.y,bs?['#5b7836','#ffd45e','#fff',e.B.c]:{disk:['#dfe6ea','#aab4bb','#77838b'],hoger:['#fffdf4','#3f7d4d','#8fc4de'],doh:['#ecc95c','#f8e08c','#fff'],ptor:['#9a63e6','#d9c2f7','#ffcf4a']}[e.k],bs?90:18,bs?190:100);ring(e.x,e.y,bs?90:20,'#fff',bs?4:2,bs?170:110);G.stop=bs?.22:.035;if(bs){fl('#fff',.35,.35);G.ev=[];G.bz=[]}snd(140,.18,'sawtooth',.05,40);
     if(bs&&(bosses().length||G.fin)){const own=BERETS.find(b=>b.from===e.B.id);drop('beret',e.x,e.y-10,own||rollBeret(.7));if(own)drop('beret',e.x+16,e.y,rollBeret(.5));here().forEach((p,i)=>drop('heart',e.x+i*12,e.y+18));for(const o of G.ey)if(o.by===e)puff(o.x,o.y,['#fff','#ff6a5c'],16,120);G.ey=G.ey.filter(o=>o.by!==e);const L=bosses();G.boss=L[0]||null;for(const o of L)o.mad=1;if(L[0])say(fo(L[0]).name+': על זה אתם תשלמו!',null,1800);jingle([392,494],.05);shk(.3)}
-    else if(e.k==='boss'){G.fin=1;G.boss=null;shk(.4);for(const o of G.ey)puff(o.x,o.y,['#fff','#ff6a5c'],16,120);G.ey=[];G.cr=[];for(const o of G.en)o.hp=0;const it=pick(ITEMS);drop('item',W/2+[0,34,60][aidsAt(G.n).length],H/2,it);for(let i=0;i<3;i++)drop('beret',e.x+rnd(-26,26),e.y+rnd(-20,20),rollBeret(.7));const own=BERETS.find(b=>b.from===e.B.id);if(own)drop('beret',e.x,e.y-10,own);for(let i=0;i<Math.max(1,here().length-1);i++)drop('heart',e.x+i*12,e.y+18);jingle([392,494,587,784])}
+    else if(e.k==='boss'){G.fin=1;G.boss=null;shk(.4);for(const o of G.ey)puff(o.x,o.y,['#fff','#ff6a5c'],16,120);G.ey=[];G.cr=[];for(const o of G.en)o.hp=0;const it=pick(ITEMS);drop('item',W/2+[0,34,60][aidsAt(G.n).length],H/2,it);for(let i=0;i<3;i++)drop('beret',e.x+rnd(-26,26),e.y+rnd(-20,20),rollBeret(.7));const own=BERETS.find(b=>b.from===e.B.id);if(own)drop('beret',e.x,e.y-10,own);for(let i=0;i<=here().length;i++)drop('heart',e.x+i*12,e.y+18);jingle([392,494,587,784])}
     else if(!G.past&&Math.random()<.34)drop('beret',e.x,e.y,rollBeret());else if(Math.random()<(G.n%5?.035:.01))drop('heart',e.x,e.y)}
   G.en=G.en.filter(e=>e.hp>0);
   if(!G.en.length&&!G.clear&&!G.vs){G.clear=true;if(!G.past)av('clr',[G.n,Math.round(G.t*10)/10]);G.top=Math.max(G.top||0,G.n);G.ev=[];if(G.n%5===0)G.sp={t:0};raise();{const K=G.past?[]:aidsAt(G.n);if(K.length){const mk=(k,x)=>({k,t:AIT.wait,x,y:H/2,g:0,d:0,w:0,vt:0});G.an=mk(K[0],W/2+(K[1]===0?PAIRA.dx:0));if(K[1]===0)G.an.duo=mk(0,W/2-PAIRA.dx);for(const p of G.ps)p.kv=0}}if(G.past){for(let i=0;i<RW.coins;i++)drop('coin',W/2+rnd(-20,20),H/2+rnd(-14,14),COINV);drop('heart',W/2-18,H/2+8);if(here().length>2)drop('heart',W/2+18,H/2+8)}else if(G.n%5){drop('beret',W/2,H/2-6,rollBeret(.12));if(G.hard)drop('beret',W/2+18,H/2+8,rollBeret(.25));if(Math.random()<(alive().some(p=>p.hp<3)?.34:.14))drop('heart',W/2-18,H/2+8);if(here().length>2&&Math.random()<(alive().some(p=>p.hp<3)?.34:.14))drop('heart',W/2-30,H/2-6)}snd(330,.1,'square',.04,440);snd(440,.16,'square',.04,660,.1);if(G.n===1)say('הדלתות נפתחו',null,1500)}
@@ -2732,7 +2733,7 @@ const PVP={matan:()=>`האיימבוט ${VS.gl} שניות במקום ${SEE.t}`,
  pinto:()=>`עד 3 יריבים חוטפים נעליים, מאבדים 250 חיים ונתקעים לשנייה`,
  barzi:()=>`מקבל ${YL.vn} פקידים שרודפים אחרי היריבים ${YL.vs} שניות`,
  or:()=>`היריבים שקרובים אליו הולכים הפוך ל־${HAF.vb} שניות, והוא רץ מהר יותר`,
- shay:m=>`הקריאה מחזיקה ${PM.vs} שניות במקום ${PM.t}${m<3?', והעתיד הטוב הוא רק שלו':''}`,
+ shay:m=>`קורא רק למי שקרוב, ל־${PM.vs} שניות. היריבים נפגעים, הולכים לאט ויורים חלש${m<3?', והעתיד הטוב הוא רק שלו':''}`,
  akalu:m=>m<3?'מתחזק ומתרפא לבד, והיריבים לא מתבלבלים':'היריבים לא מתבלבלים'},PVPO=['nitzan','uri','barzi','yonatan'];
 function notes(){const m=sdOf(duel)?sdOf(duel)+1:duel?1:0,set=(e,c)=>{const t=m&&PVP[c.id]?.(m)||'';e.querySelector('.ab').textContent=t&&PVPO.includes(c.id)?'':c.about;e.querySelector('.pv').textContent=t?'פה: '+t:''};
   for(const b of document.querySelectorAll('#coop .chs button'))set(b,CHARS[b.dataset.i]);const n=$('pvn');n.querySelector('b').textContent=CHARS[ch].name;set(n,CHARS[ch])}
@@ -2766,7 +2767,7 @@ for(const n of['resize','orientationchange'])addEventListener(n,()=>{if(G)turned
    The host simulates everything and sends up to 20 snapshots a second. A guest walks on their own phone and sends position and aim.
    Guests talk only to the host. NET.gs on the host lists them: {sid, c: connection, ch, nm, on: plays now, seat: place in G.ps}.
    Whoever knocks in the middle of a game waits, and comes in with the next room. */
-const VER=25,MAXP=4,seats=n=>sdOf(n.vs)?sdN(sdOf(n.vs)):n.vs?2:MAXP,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/kumta-battle/',coopOK=!window.claude&&!!window.RTCPeerConnection;
+const VER=26,MAXP=4,seats=n=>sdOf(n.vs)?sdN(sdOf(n.vs)):n.vs?2:MAXP,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/kumta-battle/',coopOK=!window.claude&&!!window.RTCPeerConnection;
 let libP=null;
 const lib=()=>window.Peer?Promise.resolve():libP=libP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=ok;s.onerror=()=>{libP=null;s.remove();no()};document.head.append(s)}),
  stat=t=>$('cs').textContent=t,
