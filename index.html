@@ -1056,7 +1056,8 @@ const FIG=(o,st)=>{const C=30,w=60,h=70,c=document.createElement('canvas');c.wid
    EPA(f,2,9);/* a pistol in his pocket */map(['..kkkkk.','.kddwwdk','.kdkkkkk','.kbbk...','.kbbbk..','GGGGGGGG','g......g','g......g','gggggggg'],C+3,G0-16,{k:'#101014',d:'#3c3c46',w:'#9a9aa6',b:'#6b4327',G:'#b3a970',g:'#443e24'})}}};
 for(const b of BOSSES)b.s=[0,1].map(i=>FIG(LOOKS[b.id],i));
 /* a shot hits a tall boss at any height, also his head: the height of him that is the nearest to y */
-const rise=(e,y)=>e.k==='boss'&&!big(e)?clamp(y,e.y-Math.max(0,fo(e).s[0].height-fo(e).foot-e.r-4),e.y):e.y;
+/* a player against players counts as a boss here (see prox), and has no picture of one: e.pl */
+const rise=(e,y)=>e.k==='boss'&&!e.pl&&!big(e)?clamp(y,e.y-Math.max(0,fo(e).s[0].height-fo(e).foot-e.r-4),e.y):e.y;
 const white2=s=>{const c=white(s),g=c.getContext('2d');if(s.width>99||s.height>99){g.globalCompositeOperation='source-in';g.fillRect(0,0,s.width,s.height)}return c};
 const WH=new Map([...DISK,...HOGER,...DOH,...PTOR,...BOSSES.flatMap(b=>b.s),...JBIG].map(s=>[s,white2(s)]));
 
