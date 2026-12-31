@@ -2326,14 +2326,15 @@ function drawLove(now,a){const t=a.t;if(a.k||t<WINK.at||t>WINK.end)return;const 
     const u=t-WINK.hit;cx.fillStyle='#ff5d7d';cx.globalAlpha=clamp(Math.min(u/.15,(WINK.end-t)/.4),0,.85);cx.fillRect(Math.round(x)-6,Math.round(y)+4,3,2);cx.fillRect(Math.round(x)+3,Math.round(y)+4,3,2);
     for(let i=0;i<5;i++){const v=(u-i*.17)/1;if(v>0&&v<1)H(x+[-9,8,-2,12,-13][i]+(calm?0:Math.sin(now*5+i*2)*2),y-9-v*24,i%2?1:2,Math.min(v*8,(1-v)*3))}}
   cx.globalAlpha=1}
-/* the way out: after the wave they walk to the door in the upper wall, or to the wall itself, waving all the way, and fade at the end of it. at, v: when and how fast, step: how far one foot goes, legs: how much of the picture moves */
-const BYE={at:7.5,v:60,step:10,fade:.45,legs:[19,16]},byeOf=a=>{const up=G.doors?.some(d=>d.d==='up'),x=up?W/2:a.x,y=T+(up?-4:4),L=Math.max(1,Math.hypot(x-a.x,y-a.y)),q=clamp((a.t-BYE.at)*BYE.v,0,L);return{x:a.x+(x-a.x)*q/L,y:a.y+(y-a.y)*q/L,q,end:BYE.at+L/BYE.v}};
+/* the way out: after the wave they walk to the door in the upper wall, or to the wall itself, waving all the way, and fade at the end of it. at, v: when and how fast, step: how far one foot goes, legs: where the waist is, shin: only so much of the bottom of a leg goes up, where the trousers are even, so nothing looks cut */
+const BYE={at:7.5,v:60,step:10,fade:.45,legs:[19,16],shin:8},byeOf=a=>{const up=G.doors?.some(d=>d.d==='up'),x=up?W/2:a.x,y=T+(up?-4:4),L=Math.max(1,Math.hypot(x-a.x,y-a.y)),q=clamp((a.t-BYE.at)*BYE.v,0,L);return{x:a.x+(x-a.x)*q/L,y:a.y+(y-a.y)*q/L,q,end:BYE.at+L/BYE.v}};
 function drawAid(now,a){const A=AID[a.k],B=byeOf(a),tn=clamp((a.t-TURN.at)/TURN.for,0,1),wd=Math.max(.14,Math.abs(1-2*tn)),m=tn>.5?A.b[tn<1?0:Math.floor(a.t*5)%2]:!a.k&&a.t>=WINK.at&&a.t<WINK.to?A.w=A.w||winkOf(A.s):A.s,k=clamp((a.t-.3)/1.4,0,1),z=(1-k)*(1-k)*(1-k)*95,x=Math.round(B.x),al=clamp(Math.min((a.t-.3)/.4,(B.end-a.t)/BYE.fade),0,1),lt=aidK(a);if(al<=0)return;
   /* on the floor they breathe, and when they walk one foot is up and the body goes a little up and down */
   const go=B.q>0,foot=go?Math.floor(B.q/BYE.step)%2:-1,mid=go&&B.q%BYE.step>BYE.step/2,hop=go?mid?1:0:0,sink=!go&&k===1&&!calm&&Math.sin(now*2.6)>.35?1:0,y=Math.round(B.y+8-z),w=Math.round(m.width*A.z*wd),h=m.height,lh=BYE.legs[a.k],X=x-(w>>1),hw=m.width>>1;
   if(z<30)shd(x,B.y+8,Math.round((a.k?17:13)*(1-z/40)*al));if(lt>0)glow(x,y-(h>>1),44,'#ffe9ad',.35*al*lt);cx.globalAlpha=al;cx.imageSmoothingEnabled=false;
-  for(const i of[0,1]){const up=foot===i&&mid?2:0;cx.drawImage(m,i*hw,h-lh,i?m.width-hw:hw,lh,X+Math.round(i*hw*wd),y-lh-up,i?w-Math.round(hw*wd):Math.round(hw*wd),lh)}
-  cx.drawImage(m,0,0,m.width,h-lh,X,y-h-hop+sink,w,h-lh);
+  const sn=BYE.shin;cx.drawImage(m,0,h-lh,m.width,lh-sn,X,y-lh,w,lh-sn);
+  for(const i of[0,1]){const up=foot===i&&mid?2:0;cx.drawImage(m,i*hw,h-sn,i?m.width-hw:hw,sn,X+Math.round(i*hw*wd),y-sn-up,i?w-Math.round(hw*wd):Math.round(hw*wd),sn)}
+  if(hop)cx.drawImage(m,0,h-lh,m.width,1,X,y-lh-1,w,1);cx.drawImage(m,0,0,m.width,h-lh,X,y-h-hop+sink,w,h-lh);
   if(lt>0){const hy=y-h-6+(calm?0:Math.round(Math.sin(now*3)));cx.globalAlpha=al*lt;cx.fillStyle='#fff3c0';cx.fillRect(x-10,hy-2,20,2);cx.fillRect(x-10,hy+4,20,2);cx.fillStyle='#ffd45e';cx.fillRect(x-14,hy,4,4);cx.fillRect(x+10,hy,4,4)}cx.globalAlpha=1;
   if(!calm&&lt>0&&Math.random()<.5*lt)dust(x+(Math.random()<.5?-1:1)*rnd(24,46),a.y+rnd(-6,12),0,rnd(-46,-18),rnd(.5,1.1),pick(['#fff3c0','#ffd45e',A.c[0]]))}
 const OUTP=[make(['wwwwwwwwwwwww','wkkkkwwwkkkkw','wwwwwwwwwwwww','wwkkkwwwkkwww','wwwwkwwwwkwww','wwwkkwwwwkwww','wwkwwwwwwkwww','wwkkkwwwkkkww','wwwwwwwwwwwww','wkkkkkwrrrrrr','wwwwwwwrwrwwr','wkkkwwwrrwrrr','wwwwwwwrrrrrr','wwbwbbwwwwwww','wbwbwwbbbwwww','wwwwwwwwwwwww'],{w:'#fbf7ea',k:'#4a545e',r:'#d0202c',b:'#1f3fae'}),make(['ggggggggggggg','gwwwwwwwwwwwg','gwkkkkkkkkkwg','gwwwwwwwwwwwg','gwwwwwywwwwwg','gwwwwyyywwwwg','gwyyyyYyyyywg','gwwyyYYYyywwg','gwwwyyYyywwwg','gwwyyywyyywwg','gwwyywwwyywwg','gwwwwwwwwwwwg','gwbwbbwwrrrwg','gwwbwwbwrRrwg','gwwwwwwwrrrwg','ggggggggggggg'],{w:'#fbf7ea',k:'#4a545e',g:'#c8932e',y:'#ffb928',Y:'#ffe07a',r:'#d0202c',R:'#ff7a80',b:'#1f3fae'})].map(c=>c.toDataURL());$('kb1').querySelector('img').src=OUTP[0];$('kb2').querySelector('img').src=AID[1].pic.toDataURL();$('f2k').src=headOf(AID[1].s).toDataURL();$('kb1').onclick=()=>vote(1);$('kb2').onclick=()=>vote(2);
@@ -2788,7 +2789,7 @@ for(const n of['resize','orientationchange'])addEventListener(n,()=>{if(G)turned
    The host simulates everything and sends up to 20 snapshots a second. A guest walks on their own phone and sends position and aim.
    Guests talk only to the host. NET.gs on the host lists them: {sid, c: connection, ch, nm, on: plays now, seat: place in G.ps}.
    Whoever knocks in the middle of a game waits, and comes in with the next room. */
-const VER=32,MAXP=4,seats=n=>sdOf(n.vs)?sdN(sdOf(n.vs)):n.vs?2:MAXP,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/kumta-battle/',coopOK=!window.claude&&!!window.RTCPeerConnection;
+const VER=33,MAXP=4,seats=n=>sdOf(n.vs)?sdN(sdOf(n.vs)):n.vs?2:MAXP,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/kumta-battle/',coopOK=!window.claude&&!!window.RTCPeerConnection;
 let libP=null;
 const lib=()=>window.Peer?Promise.resolve():libP=libP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=ok;s.onerror=()=>{libP=null;s.remove();no()};document.head.append(s)}),
  stat=t=>$('cs').textContent=t,
