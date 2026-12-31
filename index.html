@@ -394,9 +394,9 @@ const BERETS=[
   ['mpb','כומתת מ״צ',350,'#074284','#0e396c','mp'], /* sixth field: drops only from this boss, and shows as a question mark in the collection until found once */
   ['harits','כומתה משופצרת של החריץ',400,'#84985a','#707d50','sgt'],
   ['jimmy','כומתת ג׳ימי',500,'#08080a','#121216','jimmy'],
-  ['mine','כומתת מיינקראפט',1000,'#7cc6b3','#4c9786','luck'], /* no boss has it: one in every 200 berets that fall (LUCKY) */
+  ['mine','כומתת מיינקראפט',1000,'#7cc6b3','#4c9786','luck'], /* no boss has it: one in every 2000 berets that fall (LUCKY), and never two in one game (G.lk) */
 ].map(([id,name,pts,c,sd,from])=>({id,name,pts,c,sd,from,l:mixc(c,255,.22),d:mixc(c,0,.3),camo:CAMO[id],elite:pts>=250,secret:!!from}));
-const OPEN=BERETS.filter(b=>!b.secret),POOL=BERETS.filter(b=>!b.from),LUCKY=.005;
+const OPEN=BERETS.filter(b=>!b.secret),POOL=BERETS.filter(b=>!b.from),LUCKY=.0005;
 
 /* ---------- sprites ---------- */
 function make(rows,pal,line='#1b1712'){
@@ -1114,7 +1114,7 @@ function move(o,dx,dy,r,fly){let b=false;
   if(fly){o.x=clamp(o.x+dx,T+r,W-T-r-.1);o.y=clamp(o.y+dy,T+r,H-T-r-.1);return b}
   if(!hits(o.x+dx,o.y,r))o.x+=dx;else b=true;if(!hits(o.x,o.y+dy,r))o.y+=dy;else b=true;return b}
 /* the more points, the rarer: the weight is points^k and k never rises above -0.8. Berets with a `from` boss drop only from that boss. */
-function rollBeret(b=0){if(Math.random()<LUCKY)return BERETS.find(b=>b.id==='mine');const k=Math.min(-.8,-1.6+Math.min(G.n,24)*.02+b*.4+(G.hard?.15:0)),ws=POOL.map(x=>Math.pow(x.pts,k));let r=rnd(ws.reduce((a,c)=>a+c));for(let i=0;i<ws.length;i++)if((r-=ws[i])<=0)return POOL[i];return POOL[0]}
+function rollBeret(b=0){if(!G.lk&&Math.random()<LUCKY){G.lk=1;return BERETS.find(b=>b.id==='mine')}const k=Math.min(-.8,-1.6+Math.min(G.n,24)*.02+b*.4+(G.hard?.15:0)),ws=POOL.map(x=>Math.pow(x.pts,k));let r=rnd(ws.reduce((a,c)=>a+c));for(let i=0;i<ws.length;i++)if((r-=ws[i])<=0)return POOL[i];return POOL[0]}
 function drop(kind,x,y,v){const k={kind,x:clamp(x,T+9,W-T-9),y:clamp(y,T+9,H-T-9),v,t:0,vx:rnd(-30,30),vy:rnd(-30,30)};freed(k,5);G.pk.push(k);return k}
 function puff(x,y,c,n=6,s=50){tell('p',x|0,y|0,c,n,s);if(G.vs?.sd){const w=whom();if(Math.abs(x-w.x)>SD.view||Math.abs(y-w.y)>SD.view)return}for(let i=0;i<n;i++){const a=rnd(6.28),v=rnd(s*.3,s);G.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:rnd(.2,.45),c:Array.isArray(c)?pick(c):c})}}
 
