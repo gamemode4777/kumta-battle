@@ -2480,7 +2480,7 @@ function frame(ts){requestAnimationFrame(frame);const dt=Math.min(NET?.on?.12:.0
 
 /* ---------- poster ---------- */
 /* the version people see at the bottom of the title and pause screens; raise it with every release */
-const VERSION='1.0';for(const e of document.querySelectorAll('.ver'))e.textContent='גרסה '+VERSION;
+const VERSION='1.1';for(const e of document.querySelectorAll('.ver'))e.textContent='גרסה '+VERSION;
 /* the menu. tabOn: home, chars, wear or alb. The last three share one stage, where the chosen character stands: his shots fly around him, he turns to show the clothes, or he tries on a beret of the collection */
 let tabOn='home',hopT=-9,tryB=null,role='';
 const TENT=make(['.......a.......','......aAa......','.....aaAAa.....','....aaaAAAa....','...aaakkAAAa...','..aaaakkkAAAa..','.aaaakkkkkAAAa.','aaaaakkkkkkAAAa'],{a:'#8fae5c',A:'#5d7a36',k:'#1f2614'}),
