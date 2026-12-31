@@ -768,11 +768,11 @@ const STC={s:'#c3ccd2',S:'#93a0a9',l:'#f4f8fa',d:'#5d6972',y:'#ffb21c',Y:'#d98a0
  CORK=SHOTS.cork={w:'פקקים',s:make(['.cccc.','cCcccd','ccCccd','.cddd.'],{c:'#d9a066',C:'#f3cf9c',d:'#a06a35'}),glow:'#ffe9a0',trail:['#ffe9a0','#fff'],burst:['#d9a066','#ffe9a0','#ffffff'],turn:'spin',b:['#d9a066','#a06a35'],snd:[900,500,700,300]},
  /* Lior's beer: a full glass and a bottle */
  BEERS=[['beer',['.wwwwww..','wWwwWwww.','wwwwwwwyy','yYyyYyd.y','yYyyYyd.y','yYyyYydy.','dddddddd.'],'spin'],['beer1',['.bbbbbbb.....','bBBBBBBBbbbyr','bbllllbbbbbyr','bbllllbbbbbyr','.bbbbbbb.....'],'spin']].map(([k,m,t])=>{SHOTS[k]={w:'בירה',n:'בירות',s:make(m,{w:'#fffaf0',W:'#ffffff',y:'#f2a91e',Y:'#ffd45e',d:'#b56f12',b:'#7a4318',B:'#b8702e',l:'#f1e6c8',r:'#d8322c'}),glow:'#ffd45e',trail:['#ffd45e','#fffaf0'],burst:['#ffd45e','#fffaf0','#f2a91e','#ffffff'],turn:t,b:['#e09a1c','#9a6410'],snd:[620,380,300,140]};return k}),
- /* what Pinto and Maor say: a laughing bubble and a face that cries of laughing, a rude bubble and an angry face. Whoever is hit gets the words over his head, see quip() */
+ /* what Pinto and Maor say: a laughing bubble and a face that cries of laughing, and snores: zzz, and a face that sleeps. Whoever is hit gets the words over his head, see quip() */
  JOKES=[['joke','בדיחות',['..wwwwwwwwwww..','.wwwwwwwwwwwww.','.wkkkwkkkwkkkw.','.wkwkwkwkwkwkw.','.wkwkwkwkwkwkw.','.wkwkwkwkwkwkw.','.wwwwwwwwwwwww.','..wwwwwwwwwww..','...ww..........','...w...........'],{w:'#ffe88a',k:'#3a2410'},'#ffe88a',['#ffe88a','#ffb93c'],[1050,1500,700,1050]],
   ['joke1','בדיחות',['...yyyyy...','.yyyyyyyyy.','.ykkyyykky.','ykyyyyyyyky','yyyyyyyyyyy','bbkkkkkkkbb','bbkwwwwwkbb','.bykrrrkyb.','.yyykkkyyy.','...yyyyy...'],{y:'#ffd23a',k:'#4a2a10',w:'#ffffff',r:'#e2505a',b:'#59c8ff'},'#ffd23a',['#ffd23a','#59c8ff'],[1050,1500,700,1050]]],
- SLURS=[['slur','עלבונות',['..rrrrrrrrrrr..','.rrwrwrrrwwrrr.','.rwwwwwrrwwrrr.','.rrwrwrrrwwrrr.','.rwwwwwrrwwrrr.','.rrwrwrrrrrrrr.','.rrrrrrrrwwrrr.','..rrrrrrrrrrr..','..........rr...','...........r...'],{r:'#d8322c',w:'#ffffff'},'#ff6a5c',['#d8322c','#8f1a18'],[420,190,300,120]],
-  ['slur1','עלבונות',['...ooooo...','.ooooooooo.','.kkoooookk.','ookkoookkoo','oowkoookwoo','ooooooooooo','oooookooooo','.ookkkkkoo.','.okooooook.','...ooooo...'],{o:'#f0662e',k:'#3a120a',w:'#ffffff'},'#ff9a5c',['#f0662e','#8f1a18'],[420,190,300,120]]],
+ SLURS=[['slur','נחירות',['aaaaaa........','....aa........','...aa..bbbb...','..aa.....bb...','.aa.....bb....','aaaaaa.bbbb...','...........ccc','............c.','...........c..','...........ccc'],{a:'#ffffff',b:'#bfe0ff',c:'#8fc0f5'},'#a9d2ff',['#8fc0f5','#4a78c0'],[170,95,250,120]],
+  ['slur1','נחירות',['...yyyyy...','.yyyyyyyyy.','.yyyyyyyyy.','yyyyyyyyyyy','ykkkyyykkky','yyyyyyyyyyy','yyyyybbbyyy','.yyybbwbby.','.yyybbbbby.','...yybbby..'],{y:'#ffd23a',k:'#4a2a10',b:'#8fd0ff',w:'#ffffff'},'#a9d2ff',['#8fc0f5','#4a78c0'],[150,80,230,110]]],
  SAID=[[JOKES,'joke'],[SLURS,'slur']].map(([L])=>L.map(([k,w,m,p,g,b,z])=>{SHOTS[k]={w,s:make(m,p),glow:g,trail:[g,b[1]],burst:[g,b[0],b[1],'#ffffff'],b,snd:z};return k})),
  MIX={amen:AMEN,beer:BEERS,pelm:PELM,joke:SAID[0],slur:SAID[1],pen:PENS,die:CDIE,candy:CANDY,shesh:PIECE,fruit:FRUIT,sauce:WETS},mixed=k=>MIX[k]?pick(MIX[k]):k,
  SHOT=['',...Object.keys(SHOTS)],HELD={pin:STAP,dag:make(['..............w','k....k....wwbo.','kKkkkKrwwwbbo..','kKKKKKrbobbd...','kk...kddd......'],{k:'#2f2d2e',K:'#5a5654',r:'#8f4a2c',w:'#e6ddd4',b:'#b3a79d',o:'#c06a34',d:'#7a4a34'}),rug:make(['...wwwwwww...','.rrwwwwwggww.','rrgwwwwwwwrrw','rwwkkkwkwwwrr','rrwkkkkkkwwwr','rrwkwkkwwwwrr','.rrwwwwwwggr.','...ddddddd...'],{w:'#ffffff',r:'#8f1d2c',g:'#9aa0a4',k:'#1d1f22',d:'#c9ccd0'}),
@@ -1276,8 +1276,8 @@ function clerks(dt){for(const e of G.en)if(e.tmp){e.tmp-=dt;const o=G.vs?G.ps[e.
   /* nobody is left to fight: the shift is over */
   if(!G.vs&&G.en.some(e=>e.wk)&&!G.en.some(e=>!(e.al>0)))for(const e of G.en)e.al=Math.min(e.al,.6)}
 const worker=e=>!(e.born>0)&&(G.vs?e.k!=='boss'&&G.ps[e.own]?.yl>0:e.al>0&&G.ps.some(p=>p.yl>0));
-/* what a joke or an insult does to whoever it hits: a few words over his head. Only on this phone */
-const HAHA=['חחחחח','די, הבטן שלי','נו באמת','חזק','מאיפה הבאת את זה?','בדיחת אבא','הרגת אותי','לא מצחיק','חחח עוד אחת','בדיחת קרש'],BURN=['יא לוזר','נעלבתי','פחחח','איזה נוב','סבתא שלי יורה יותר טוב','יא בוט','לך הביתה','אאוץ׳','זה היה אישי','חלש'];
+/* what a joke or a snore does to whoever it hits: a few words over his head. Only on this phone */
+const HAHA=['חחחחח','די, הבטן שלי','נו באמת','חזק','מאיפה הבאת את זה?','בדיחת אבא','הרגת אותי','לא מצחיק','חחח עוד אחת','בדיחת קרש'],BURN=['חררר...','פשששש...','זזזז...','עוד חמש דקות','ששש, הוא ישן','איזה נחירות!','מישהו יעיר אותו','נרדמתי','איפה האטמים?','תהפכו אותו לצד'];
 let QP=[];
 const AMENS=['אמן!','ואמרו אמן','בעזרת השם','חזק וברוך','יישר כוח','ברוך תהיה'];
 function quip(o,s){const L=!s.c?0:s.c.startsWith('amen')?AMENS:s.c.startsWith('joke')?HAHA:s.c.startsWith('slur')?BURN:0;if(L)word(o,pick(L),L===HAHA||L===AMENS?'g':'b',1.1)}
