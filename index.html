@@ -968,23 +968,29 @@ bar:'SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMQAAAAAAAAAAAAAA//tQwAAAAAAAAAA
 function voices(){for(const k in VOICE)if(!heard[k]){heard[k]=1;const b=Uint8Array.from(atob(VOICE[k]),c=>c.charCodeAt(0)).buffer;ac.decodeAudioData(b,d=>heard[k]=d,()=>{})}}
 /* up to four voices at once, and each one that joins is quieter, so that many special moves together do not hurt the ears. TALK: when each of them ends */
 let TALK=[];
-function voice0(k){const d=heard[k];if(!ac||store.mute||ac.state!=='running'||!d?.duration)return;const now=performance.now();TALK=TALK.filter(t=>t>now);const n=TALK.length;if(n>3)return;TALK.push(now+d.duration*1000);const s=ac.createBufferSource(),g=ac.createGain();s.buffer=d;g.gain.value=1.5*[1,.7,.5,.4][n];s.connect(g).connect(ac.destination);s.start()}
-function audio(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();voices()}if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){}}
+function voice0(k){const d=heard[k];if(!ac||store.mute||ac.state!=='running'||!d?.duration)return;const now=performance.now();TALK=TALK.filter(t=>t>now);const n=TALK.length;if(n>3)return;TALK.push(now+d.duration*1000);const s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime+.004,v=1.5*[1,.7,.5,.4][n],e=t+d.duration;s.buffer=d;g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.setValueAtTime(v,e-.015);g.gain.linearRampToValueAtTime(0,e);s.connect(g).connect(ac.out);s.start(t)}
+/* everything goes out through a limiter, so many sounds together do not crackle. Below its threshold nothing changes: the last gain takes back what the limiter adds */
+function outAt(){const c=ac.createDynamicsCompressor(),g=ac.createGain();c.threshold.value=-3;c.knee.value=0;c.ratio.value=20;c.attack.value=.002;c.release.value=.12;g.gain.value=.82;c.connect(g).connect(ac.destination);ac.out=c}
+/* a gain that starts from silence, goes up to v in 3 thousandths of a second and dies out in d. A new gain node is 1, and Safari may play the first samples before a scheduled value counts: that was a loud crack, so it is set to 0 by hand as well */
+function env(v,t,d){const g=ac.createGain();g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+d);return g}
+function audio(){try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();outAt();voices()}if(ac.state!=='running')ac.resume().catch(()=>{})}catch(e){}}
 /* the screen of the characters: a tap plays the sound of the special move, one at a time and up to PVT seconds of the long ones. Maor snores */
 const PVT=7;let pv=null,pvW=0;
 function hush(){if(store.mute)hushHoly();clearTimeout(pvW);if(!pv)return;const{s,g,v}=pv,t=ac.currentTime;pv=null;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(v,t);g.gain.linearRampToValueAtTime(0,t+.06);s.stop(t+.08)}
 function sample(i,n=0){hush();if(store.mute||mode!=='menu'||tabOn!=='chars')return;audio();const id=CHARS[i].id,d=heard[id];if(!VOICE[id]){jingle([523,659,784,1047,1319],.07);return}
-  if(!d?.duration){if(n<25)pvW=setTimeout(()=>sample(i,n+1),80);return}const s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime,v=GONG[id]?1:id==='bar'?.5:1.5,me=pv={s,g,v,id};s.buffer=d;s.connect(g).connect(ac.destination);s.start();g.gain.setValueAtTime(v,t);if(d.duration>PVT+.5){g.gain.setValueAtTime(v,t+PVT-1);g.gain.linearRampToValueAtTime(0,t+PVT);s.stop(t+PVT)}
+  if(!d?.duration){if(n<25)pvW=setTimeout(()=>sample(i,n+1),80);return}const s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime,v=GONG[id]?1:id==='bar'?.5:1.5,me=pv={s,g,v,id};s.buffer=d;g.gain.value=v;s.connect(g).connect(ac.out);s.start();g.gain.setValueAtTime(v,t);if(d.duration>PVT+.5){g.gain.setValueAtTime(v,t+PVT-1);g.gain.linearRampToValueAtTime(0,t+PVT);s.stop(t+PVT)}
   s.onended=()=>{if(pv===me)pv=null}}
 const HUM=.3;
-function snd0(f,d=.1,type='square',v=.05,to=f,at=0){if(!ac||store.mute||ac.state!=='running')return;if(gong)v*=HUM;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;
-  o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,to),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
-let nb;function noise0(d,v){if(!ac||store.mute||ac.state!=='running')return;if(gong)v*=HUM;if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.6,ac.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
-  const s=ac.createBufferSource(),g=ac.createGain(),t=ac.currentTime;s.buffer=nb;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(g).connect(ac.destination);s.start(t);s.stop(t+d)}
+function snd0(f,d=.1,type='square',v=.05,to=f,at=0){if(!ac||store.mute||ac.state!=='running')return;if(gong)v*=HUM;const o=ac.createOscillator(),t=ac.currentTime+.004+at,g=env(v,t,d);
+  o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,to),t+d);o.connect(g).connect(ac.out);o.start(t);o.stop(t+d)}
+let nb;function noise0(d,v,at=0){if(!ac||store.mute||ac.state!=='running')return;if(gong)v*=HUM;if(!nb){nb=ac.createBuffer(1,ac.sampleRate*.6,ac.sampleRate);const a=nb.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
+  const s=ac.createBufferSource(),t=ac.currentTime+.004+at,g=env(v,t,d);s.buffer=nb;s.connect(g).connect(ac.out);s.start(t);s.stop(t+d)}
 /* background march; the boss version is faster and lower */
 const MB=[110,0,110,165,110,0,131,147,98,0,98,147,87,0,98,104],ML=[440,0,0,523,0,494,440,0,392,0,440,0,330,0,0,0,440,0,0,523,0,587,659,0,587,523,494,0,440,0,0,0];let mt=0,mi=0;
 const HYMN=[440,0,523,587,659,0,587,523,494,0,415,494,440,0,0,0];
-function music(dt){if(gong){mt=.1;return}if(G?.su>0){mt-=dt;if(mt<=0){mt=.3;const n=HYMN[mi++%16];if(n){snd0(n,.5,'sine',.06);snd0(n/2,.6,'triangle',.03)}}return}if(G?.ps.some(p=>p.mu>0&&!p.gone&&close1(p))){mt=.1;return}mt-=dt;if(mt>0)return;const b=G.boss,hot=b&&G.en.some(e=>e.ph===2),s=b?hot?.63:.75:1;mt=b?hot?.095:.115:.15;const i=mi++;const n=MB[i%16];if(n)snd0(n*s,.13,'triangle',.07);if(i%8===0)snd0(130,.12,'sine',.14,40);if(i%8===4)noise0(.09,.035);else if(i%2===0)noise0(.03,.012);if((i>>5)%2||b){const l=ML[i%32];if(l)snd0(l*s,.12,'square',.014)}}
+function music(dt){if(gong){mt=.1;return}if(G?.su>0){mt-=dt;if(mt<=0){mt=.3;const n=HYMN[mi++%16];if(n){snd0(n,.5,'sine',.06);snd0(n/2,.6,'triangle',.03)}}return}if(G?.ps.some(p=>p.mu>0&&!p.gone&&close1(p))){mt=.1;return}mt-=dt;if(mt>0)return;
+  /* a phone that saves its battery draws 30 pictures a second, too few to keep the beat: at is what is left until the exact time of this note */
+  const at=Math.max(0,.04+mt),b=G.boss,hot=b&&G.en.some(e=>e.ph===2),s=b?hot?.63:.75:1;mt=Math.max(mt,-.04)+(b?hot?.095:.115:.15);const i=mi++;const n=MB[i%16];if(n)snd0(n*s,.13,'triangle',.07,n*s,at);if(i%8===0)snd0(130,.12,'sine',.14,40,at);if(i%8===4)noise0(.09,.035,at);else if(i%2===0)noise0(.03,.012,at);if((i>>5)%2||b){const l=ML[i%32];if(l)snd0(l*s,.12,'square',.014,l*s,at)}}
 const jingle0=(ns,v=.05)=>ns.forEach((n,i)=>snd0(n,.13,'square',v,n,i*.08));
 /* up to four players: the phone that opened the room runs the game, and tell() passes effects on to the others */
 let NET=null,RID=0,REJ=null; /* REJ: code of the room that this phone was cut off from */
@@ -1478,7 +1484,7 @@ function kung(p,i,ax,ay,al,dt){p.kf-=dt;p.kk=Math.max(0,(p.kk||0)-dt);if(p.kf<=0
 const GONG={hiham:p=>[p.kf,G.vs?KF.vs:KF.t],asif:p=>[p.nt,G.vs?NIN.vs:NIN.t],barzi:p=>[p.yl,G.vs?YL.vs:YL.t],uri:p=>G.vs?[G.hv.find(h=>h.p===p)?.t||0,hv1().t]:[G.su,SY.t+SY.more*(here().length-1)]},TAIL={barzi:1.6},LOOP={uri:[1.9572,4.72]};
 let gong=null;setInterval(()=>{const left=k=>k==='uri'&&G?.su>0?G.su:G&&!(G.su>0)?Math.max(0,...G.ps.filter(p=>!p.gone&&!p.down&&close1(p)).map(p=>GONG[k](p)[0]||0)):0,can=ac?.state==='running'&&!store.mute&&mode==='play'&&!song,on=k=>can&&heard[k]?.duration&&left(k)>0;
   if(gong&&!on(gong.k)){const{s,g,k}=gong,t=ac.currentTime+(can&&G&&!G.vs&&TAIL[k]||0);gong=null;g.gain.setValueAtTime(1,t);g.gain.linearRampToValueAtTime(0,t+.3);s.stop(t+.35)}
-  if(!gong){const k=Object.keys(GONG).find(on);if(k){const s=ac.createBufferSource(),g=ac.createGain(),at=Math.max(0,GONG[k](G.p)[1]-left(k));s.buffer=heard[k];g.gain.value=1;if(LOOP[k]){s.loop=true;[s.loopStart,s.loopEnd]=LOOP[k]}s.connect(g).connect(ac.destination);s.start(0,at<.4?0:Math.min(at,heard[k].duration-.1));gong={k,s,g}}}},50);
+  if(!gong){const k=Object.keys(GONG).find(on);if(k){const s=ac.createBufferSource(),g=ac.createGain(),at=Math.max(0,GONG[k](G.p)[1]-left(k));s.buffer=heard[k];g.gain.value=1;if(LOOP[k]){s.loop=true;[s.loopStart,s.loopEnd]=LOOP[k]}s.connect(g).connect(ac.out);s.start(0,at<.4?0:Math.min(at,heard[k].duration-.1));gong={k,s,g}}}},50);
 /* a stick of dynamite ends: SPL of the hit for everybody near, except the one that it hit */
 const SPL=.4;
 function dyna(s){const R=SHOTS[s.c].sp;ring(s.x,s.y,R,'#ffb347',2,150);for(const e of G.vs?rivals(s.o):G.en)if(e!==s.he&&!e.pl&&!(e.born>0)&&!(e.al>0)&&!(e.k==='ptor'&&e.sh>0)&&Math.hypot(e.x-s.x,e.y-s.y)<e.r+R){e.hp-=SPL*(1+s.dm*.32)*(s.m||1)*(s.w||1);e.hit=.1}}
@@ -1535,13 +1541,13 @@ function playSongs(p){if(!foes().length)return;p.ult=0;if(p===G.p)meter();
 let song=null,sungTo=0;
 function tune(){const left=G?Math.max(0,...G.ps.filter(p=>!p.gone&&close1(p)).map(p=>p.mu||0)):0,again=left>sungTo+1,on=ac?.state==='running'&&!store.mute&&mode==='play'&&heard.bar?.duration&&left>0;
   if(song&&(!on||again)){const{s,g}=song,t=ac.currentTime;song=null;g.gain.setValueAtTime(.5,t);g.gain.linearRampToValueAtTime(0,t+.2);s.stop(t+.25)}
-  if(on&&!song){const s=ac.createBufferSource(),g=ac.createGain(),at=Math.max(0,SONG.t-left);s.buffer=heard.bar;g.gain.value=.5;s.connect(g).connect(ac.destination);s.start(0,at<.25?0:at);song={s,g}}
+  if(on&&!song){const s=ac.createBufferSource(),g=ac.createGain(),at=Math.max(0,SONG.t-left);s.buffer=heard.bar;g.gain.value=.5;s.connect(g).connect(ac.out);s.start(0,at<.25?0:at);song={s,g}}
   sungTo=left}
 setInterval(tune,50);
 /* Maor snores while he shoots: one snore of SNORE.d seconds after another, as long as his shots are in the air. Every phone sees the shots, so nothing is sent for it */
 const SNORE={d:1.78,v:.9};let zz=0,zzK=0;
 setInterval(()=>{const now=performance.now(),d=heard.maor;if(now<zz||gong||song||store.mute||mode!=='play'||!G||ac?.state!=='running'||!d?.duration)return;if(!G.ps.some(p=>CHARS[p.ch].id==='maor')||![...G.sh,...G.lo||[]].some(s=>s.c?.startsWith?.('slur')&&!(s.t<=0)&&close1(s)))return;
-  zz=now+SNORE.d*1000+60;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=d;g.gain.value=SNORE.v;s.connect(g).connect(ac.destination);s.start(0,zzK++%2*SNORE.d,SNORE.d)},60);
+  zz=now+SNORE.d*1000+60;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=d;g.gain.value=SNORE.v;s.connect(g).connect(ac.out);s.start(0,zzK++%2*SNORE.d,SNORE.d)},60);
 /* Pantia: for FEAR seconds every enemy stands frozen with fear, and he walks and shoots faster. A boss pulls himself together after SCARE.boss seconds.
    Hits in that time do not refill his own meter, otherwise he could freeze them forever. */
 const FEAR=4.5,SCARE={rate:1.5,run:1.3,fill:.62,boss:2.2},afraid=e=>G.fear>(e.k==='boss'?FEAR-SCARE.boss:0)&&!(G.vs&&e.own===G.vs.fo);
@@ -2279,12 +2285,12 @@ const AIT={wait:-.9,give:2.9,out:6,end:7},GPAL={G:'#93844f',l:'#b3a46e',g:'#6d61
 /* a choir that swells, a harp that goes up and a long echo. All of it is made here */
 let HOLY=null;function hushHoly(){if(!HOLY)return;const g=HOLY.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.08);HOLY=null}
 function choir0(k){if(!ac||store.mute||ac.state!=='running')return;hushHoly();const t=ac.currentTime+.02,out=HOLY=ac.createGain(),dry=ac.createGain(),d=ac.createDelay(1),fb=ac.createGain(),lp=ac.createBiquadFilter(),up=k?[130.8,196,261.6,329.6,392,523.3]:[146.8,220,293.7,370,440,587.3];
-  out.gain.value=1;out.connect(ac.destination);dry.connect(out);d.delayTime.value=.19;fb.gain.value=.5;lp.type='lowpass';lp.frequency.value=2600;dry.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);fb.connect(out);
-  const sing=ac.createGain();sing.gain.setValueAtTime(.0001,t);sing.gain.linearRampToValueAtTime(.5,t+1.1);sing.gain.setValueAtTime(.5,t+3.4);sing.gain.linearRampToValueAtTime(0,t+5.6);
+  out.gain.value=1;out.connect(ac.out);dry.connect(out);d.delayTime.value=.19;fb.gain.value=.5;lp.type='lowpass';lp.frequency.value=2600;dry.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);fb.connect(out);
+  const sing=ac.createGain();sing.gain.value=0;sing.gain.setValueAtTime(.0001,t);sing.gain.linearRampToValueAtTime(.5,t+1.1);sing.gain.setValueAtTime(.5,t+3.4);sing.gain.linearRampToValueAtTime(0,t+5.6);
   for(const[f,q,v]of[[620,5,1],[1080,7,.6],[2500,8,.22]]){const b=ac.createBiquadFilter(),g=ac.createGain();b.type='bandpass';b.frequency.value=f;b.Q.value=q;g.gain.value=v;sing.connect(b);b.connect(g);g.connect(dry)}
   const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=5.1;lg.gain.value=7;lfo.connect(lg);lfo.start(t);lfo.stop(t+5.8);
   up.forEach((f,i)=>{for(const c of[-7,6]){const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=f;o.detune.value=c;lg.connect(o.detune);g.gain.value=i<2?.13:.09;o.connect(g);g.connect(sing);o.start(t);o.stop(t+5.8)}});
-  const note=(f,at,v,n)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+at);g.gain.linearRampToValueAtTime(v,t+at+.012);g.gain.exponentialRampToValueAtTime(.0001,t+at+n);o.connect(g);g.connect(dry);o.start(t+at);o.stop(t+at+n+.05)};
+  const note=(f,at,v,n)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.value=0;g.gain.setValueAtTime(.0001,t+at);g.gain.linearRampToValueAtTime(v,t+at+.012);g.gain.exponentialRampToValueAtTime(.0001,t+at+n);o.connect(g);g.connect(dry);o.start(t+at);o.stop(t+at+n+.05)};
   const H=[1,1.25,1.5,2,2.5,3,4,5,6,8];H.forEach((h,i)=>note(up[2]*h,.35+i*.085,.05,1.1));[4,5,6,8].forEach((h,i)=>note(up[2]*h,AIT.give+i*.05,.075,2.2))}
 const aids=()=>G.an?G.an.duo?[G.an,G.an.duo]:[G.an]:[],owed=k=>aids().some(a=>!a.g&&a.k===k),bless10=(L=aids())=>L.forEach(a=>{if(a.g)return;a.g=1;AID[a.k].give();for(const p of here())if(!p.down){ring(p.x,p.y-4,34,AID[a.k].c[0],3,150);puff(p.x,p.y-8,AID[a.k].c,26,90)}hud()});
 /* on every phone: the time, the sound and the words. The gift itself only where the game runs */
@@ -2588,7 +2594,7 @@ function draw1(){
   const BS=G.en.filter(e=>e.k==='boss'),WD=VW>VH,WX=WD?barAt():0,BW=WD?Math.floor(Math.min(WX[1]-WX[0],260)):Math.min(VW-24,230),BX=WD?Math.round(clamp((VW-BW)/2,WX[0],WX[1]-BW)):(VW-BW)>>1,Y=WD?VH-4:UI.t+(G.vs?-1:9),NM=[];BS.forEach((e,n)=>{const m=BS.length,w=Math.floor((BW-(m-1)*7)/m),X=BX+n*(w+7),q=Math.max(0,e.hp/e.max),two=e.ph===2,sh=e.sh>0;bossBar(e,X,Y,w,sh?'b':G.vs?e.own>=0&&friend(G.ps[e.own])?'g':'r':two?'o':'r',performance.now()/1e3);if(!G.vs){orbs(e,X,Y-14,performance.now()/1e3);NM.push([e.B.name,Math.round((VW-X-w)*ZM),Math.round((WD?Y-(w*ZM<125?33:22):Y+1)*ZM)])}if(m>1){cx.fillStyle=e.B.c;cx.fillRect(X-1,Y,w+2,2)}});bossNames(NM);
   cx.setTransform(1,0,0,1,0,0)}
 function signs(){const e=$('sgn'),on=G.n===1&&G.clear&&!slide;if(e.hidden!==on)return;e.hidden=!on;if(on)e.innerHTML=G.doors.map(o=>o.hard?`<div class="h ${o.d}"><b>דלת אדומה</b>קשה יותר: יש יותר אויבים<em>היתרון: עוד כומתה, וסיכוי גבוה יותר לכומתה נדירה</em></div>`:`<div class="${o.d}"><b>דלת חומה</b>קלה יותר: פחות אויבים</div>`).join('')}
-function frame(ts){requestAnimationFrame(frame);const dt=Math.min(NET?.on?.12:.034,(ts-last)/1000||0),runs=Math.max(1,Math.ceil(dt/.035));last=ts;
+function frame(ts){requestAnimationFrame(frame);const dt=Math.min(NET?.on?.12:.07,(ts-last)/1000||0),runs=Math.max(1,Math.ceil(dt/.035));last=ts;
   if(mode==='menu')return tabOn==='home'?poster(ts/1000):stage(ts/1000);
   if(G&&(mode==='play'||mode==='pause'))turned();
   if(mode!=='play'||!G||document.hidden&&G.vs?.sd&&NET?.host)return;
@@ -2774,7 +2780,7 @@ for(const n of['resize','orientationchange'])addEventListener(n,()=>{if(G)turned
    The host simulates everything and sends up to 20 snapshots a second. A guest walks on their own phone and sends position and aim.
    Guests talk only to the host. NET.gs on the host lists them: {sid, c: connection, ch, nm, on: plays now, seat: place in G.ps}.
    Whoever knocks in the middle of a game waits, and comes in with the next room. */
-const VER=30,MAXP=4,seats=n=>sdOf(n.vs)?sdN(sdOf(n.vs)):n.vs?2:MAXP,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/kumta-battle/',coopOK=!window.claude&&!!window.RTCPeerConnection;
+const VER=31,MAXP=4,seats=n=>sdOf(n.vs)?sdN(sdOf(n.vs)):n.vs?2:MAXP,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/kumta-battle/',coopOK=!window.claude&&!!window.RTCPeerConnection;
 let libP=null;
 const lib=()=>window.Peer?Promise.resolve():libP=libP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=ok;s.onerror=()=>{libP=null;s.remove();no()};document.head.append(s)}),
  stat=t=>$('cs').textContent=t,
