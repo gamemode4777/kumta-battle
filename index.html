@@ -854,7 +854,7 @@ const BUFFS=(()=>{const three=make(['...cc...','..cwcc..','..cccc..','...cc...',
   {name:'יריה כפולה ל־6 שניות',d:6,c:'#59d8ff',s:two,sp:[-.09,.09],m:.75},
   {name:'יריה חזקה ל־6 שניות',d:6,c:'#7dff8a',s:big,m:1.7,r:1.2},
   {name:'מגן ל־4 שניות',d:4,c:'#ffd45e',s:sh,sh:1},
-  {name:'סטייק! שני לבבות, ויריה ענקית ומשולשת ל־15 שניות!',d:15,c:'#ff7a4a',s:STEAK,sp:[0,-.26,.26],m:1.5,r:2.5}]})(),rank=k=>k>5?3:k<3?2:1;
+  {name:'סטייק! שלושה לבבות, ויריה ענקית ומשולשת ל־15 שניות!',d:15,c:'#ff7a4a',s:STEAK,sp:[0,-.26,.26],m:1.5,r:2.5}]})(),rank=k=>k>5?3:k<3?2:1;
 /* ---------- money and the two shops that open after every boss ----------
    Every coin gives COINV to every player, and each player buys for himself; what is bought stays until the run ends.
    price grows by step with every level, max levels each. at: 0 armory (weapon), 1 infirmary (body) */
@@ -1404,7 +1404,7 @@ function crash(e){for(const o of G.en){if(o===e||o.born>0||!(o.hp>0)||!(o.bt<=0)
    A bad one for the enemies: everything they do is slower (slow, a boss sb) and every shot hurts them more (hurt, a boss hb); rivals shoot weaker (bd) and walk slower (br).
    It also comes true at once: an enemy loses bite (a boss boss) and stands frozen for stun seconds (a boss sbt), but not against players, where everything is weaker (v.., PMV).
    G.fu: the readings. o: whose hand, g: 1 good 0 bad, k: which sentence, d: time until his turn, t: time left after that */
-const PM={t:12,vs:4,R:999,stun:2.6,sbt:1.5,bite:3.5,bg:.12,boss:16,bsg:.55,vR:92,show:2.8,gap:.12,h:2,vh:.5,d:1.6,vd:1.15,run:1.15,vrun:1.12,slow:.5,sb:.7,hurt:2.1,hb:1.7,bd:.78,br:.82},
+const PM={t:12,vs:5,R:999,stun:2.6,sbt:1.5,bite:3.5,bg:.12,boss:16,bsg:.55,vR:92,show:2.8,gap:.12,h:2,vh:.8,d:1.6,vd:1.25,run:1.15,vrun:1.12,slow:.5,sb:.7,hurt:2.1,hb:1.7,bd:.78,br:.82},
  PMV={slow:.6,sb:.8,hurt:1.6,hb:1.3},
  FUT=[['קו החיים שלך קטוע','קו המזל שלך נעלם','קו הלב שלך סדוק','רואים פה סגירת שבת','קו הנסיעות שלך נגמר במטבח','קו השינה שלך קצר מאוד','רואים פה ריתוק','העתיד שלך שחור','קו הפרנסה שלך במינוס','רואים פה שמירה בגשם'],
   ['קו החיים שלך ארוך','קו הנסיעות שלך מרתק','מחכה לך עתיד זהב','קו הלב שלך חזק','קו המזל שלך זוהר','רואים פה הרבה כסף','קו האהבה שלך פורח','רואים פה חמשוש','קו החופשות שלך לא נגמר','רואים פה טיול גדול']],
@@ -1620,7 +1620,7 @@ function hitBox(b,h){b.hp-=h;b.hit=.1;puff(b.x,b.y-4,['#c98f4e','#8a5a2c'],5,60)
 function round(o,r){for(const b of G.bx)if(landed(b)){const x=o.x-b.x,y=o.y-b.y,d=Math.hypot(x,y)||1,q=r+7-d;if(q>0)move(o,x/d*q,y/d*q,r>4?r:4)}}
 /* Eyal: OL.n olives fly out and lie on the floor for OL.life seconds. He chooses a player, and only that player can pick them up. Each one gives a random buff:
    small from the first one, big from OL.most, and with all of them a steak, which also gives OL.heal hearts (OL.vh against players) */
-const OL={n:7,most:4,fall:.5,life:13,heal:2,vh:.6};let OID=0;
+const OL={n:7,most:4,fall:.5,life:13,heal:3,vh:1};let OID=0;
 function throwOlives(p,ax,ay,to){const q=G.ps[to]&&!G.ps[to].down&&!G.ps[to].gone?G.ps[to]:p;p.ult=0;if(p===G.p)meter();for(const o of G.ol)if(o.p===p){o.gone=1;puff(o.x,o.y,['#8a9a2b','#b9c853'],5,40)}G.ol=G.ol.filter(o=>!o.gone);
   const g=++OID,a0=rnd(6.28),bad=(x,y)=>x<T+8||x>W-T-8||y<T+8||y>H-T-8||hits(x,y,6)||G.st&&Math.hypot(G.st.x-x,G.st.y-y)<14||G.bx.some(b=>Math.hypot(b.x-x,b.y-y)<15);
   for(let i=0;i<OL.n;i++){let at=null,m=-1e9;for(let k=0;k<60;k++){const a=a0+i/OL.n*6.283+rnd(-.45,.45)*(1+k/20),R=rnd(34,88),x=q.x+Math.cos(a)*R,y=q.y+Math.sin(a)*R;if(bad(x,y))continue;const f=Math.min(30,...G.ol.map(o=>Math.hypot(o.x-x,o.y-y)))-k*.2;if(f>m){m=f;at=[x,y]}}
@@ -2234,7 +2234,7 @@ function bag(v){G.score+=v.pts;G.got.push(v.id);const nw=!store.got[v.id];store.
 /* a small buff never pushes out a better one, it only makes it a little longer */
 function grant(p,i,x,y,quiet){const v=BUFFS[i];if(p.bf&&rank(p.bf.k)>rank(i)){p.bf.t=Math.min(BUFFS[p.bf.k].d,p.bf.t+1);i=p.bf.k}else p.bf={k:i,t:G.vs?v.d*vsDur(p):v.d};
   if(BUFFS[i].sh){p.inv=Math.max(p.inv,p.bf.t);p.shine=Math.max(p.shine,p.bf.t)}if(quiet)return;
-  say(who(p)+': '+(G.vs?v.name.replace('שני לבבות',OL.vh*HP1+' חיים').replace(/\d+(?= שניות)/,n=>Math.ceil(n*vsDur(p))):v.name),v.s.toDataURL(),i===6?3000:2000);ring(x,y,34,v.c,3,170);jingle([659,784,1047])}
+  say(who(p)+': '+(G.vs?v.name.replace('שלושה לבבות',OL.vh*HP1+' חיים').replace(/\d+(?= שניות)/,n=>Math.ceil(n*vsDur(p))):v.name),v.s.toDataURL(),i===6?3000:2000);ring(x,y,34,v.c,3,170);jingle([659,784,1047])}
 function take(k,p){const v=k.v;
   if(k.kind==='heart'){p.hp=Math.min(hearts(p),p.hp+(G.vs?.5:1));jingle([523,659])}
   if(k.kind==='coin'||k.kind==='chip'){if(G.vs?.sd)p.hp=Math.min(hearts(p),p.hp+.07*v);else{for(const q of G.vs?[p]:here())q.cash+=v;txt(k.x,k.y-10,'+'+v,'#ffd45e',1)}snd(1050,.05,'square',.04,1050);snd(1400,.12,'square',.04,1400,.05)}
@@ -2721,7 +2721,7 @@ const face=(c,w=0)=>{if(!c.m.hat)return fit(c.m,w).down0;c.pic=c.pic||[];if(c.pi
 /* what is different when players fight each other, written on the cards there and under them in the room. m: 1 one against one, 2 showdown alone, 3 showdown in pairs, 4 in threes. No text: nothing changes.
    A character in PVPO has nothing left of the usual description, so only this is shown */
 const PVP={matan:()=>`האיימבוט ${VS.gl} שניות במקום ${SEE.t}`,israel:()=>`הנסיעה ${Math.round(VS.car)} שניות במקום ${CAR.t}`,eran:m=>m>1?'התרנגולים תוקפים רק את מי שהוא רואה':'',
- pantia:m=>`הקיפאון ${VS.stun} שניות במקום ${FEAR}${m>1?', ורק למי שקרוב':''}`,franpas:m=>'לב מהארגז מרפא רק 125 חיים'+(m>3?', וגם השותפים יכולים לפתוח ארגזים':m>2?', וגם השותף יכול לפתוח ארגזים':''),eyal:m=>(m<3?'הזיתים רק בשבילו. ':'')+'הסטייק מרפא 150 חיים',
+ pantia:m=>`הקיפאון ${VS.stun} שניות במקום ${FEAR}${m>1?', ורק למי שקרוב':''}`,franpas:m=>'לב מהארגז מרפא רק 125 חיים'+(m>3?', וגם השותפים יכולים לפתוח ארגזים':m>2?', וגם השותף יכול לפתוח ארגזים':''),eyal:m=>(m<3?'הזיתים רק בשבילו. ':'')+'הסטייק מרפא 250 חיים',
  bar:m=>[m>1?'השירים מעיפים רק את מי שקרוב':'',m<3?'הקצב רק בשבילו':''].filter(Boolean).join('. '),nehorai:m=>`ההיעלמות ${VS.hide} שניות במקום ${HIDE.t}${m<3?', ורק בשבילו':''}`,
  ofir:m=>m<3?'החיידקים שומרים רק עליו, או תוקפים':'',aviv:m=>m>1?'הז׳יטונים מרפאים במקום לתת כסף':'',liran:()=>'אפשר להקריב את כל החיים, ואם לא נשאר אף יריב ליראן מנצח',hiham:()=>`קונג פו ${KF.vs} שניות במקום ${Math.round(KF.t)}, ואפשר לפגוע בו`,
  ryan:m=>m<3?'הפיצה מרפאת רק אותו, ופחות מלב':`הפיצה מרפאת אותו ואת ${m>3?'השותפים':'השותף'}, ופחות מלב`,nitzan:m=>`מחזיר את עצמו${m>3?' ואת השותפים':m>2?' ואת השותף':''} ${RW.t===4?'ארבע':RW.t} שניות אחורה, למקום וללבבות שהיו ${m>2?'להם':'לו'}. בלי הצלה ממוות`,uri:m=>`פותח סביבו בית כנסת קטן ל־${Math.round(HV.t*2)/2} שניות: יריות מבחוץ לא נכנסות, ${m>3?'והוא והשותפים מתרפאים בפנים':m>2?'והוא והשותף מתרפאים בפנים':'והוא מתרפא בפנים'}`,
@@ -2768,7 +2768,7 @@ for(const n of['resize','orientationchange'])addEventListener(n,()=>{if(G)turned
    The host simulates everything and sends up to 20 snapshots a second. A guest walks on their own phone and sends position and aim.
    Guests talk only to the host. NET.gs on the host lists them: {sid, c: connection, ch, nm, on: plays now, seat: place in G.ps}.
    Whoever knocks in the middle of a game waits, and comes in with the next room. */
-const VER=27,MAXP=4,seats=n=>sdOf(n.vs)?sdN(sdOf(n.vs)):n.vs?2:MAXP,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/kumta-battle/',coopOK=!window.claude&&!!window.RTCPeerConnection;
+const VER=28,MAXP=4,seats=n=>sdOf(n.vs)?sdN(sdOf(n.vs)):n.vs?2:MAXP,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/kumta-battle/',coopOK=!window.claude&&!!window.RTCPeerConnection;
 let libP=null;
 const lib=()=>window.Peer?Promise.resolve():libP=libP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=ok;s.onerror=()=>{libP=null;s.remove();no()};document.head.append(s)}),
  stat=t=>$('cs').textContent=t,
