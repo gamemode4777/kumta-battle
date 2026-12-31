@@ -863,7 +863,7 @@ const COINV=5,COIN=make(['..yyyy..','.yYYYYo.','yYYkkYyo','yYYkkYyo','yYYkkYyo',
  GOODS=[
   {id:'rate',at:0,name:'אוטומט',about:'יורים מהר יותר',price:60,step:45,max:4,s:make(['.....bBBc.','.....bbbcc','....kkkkk.','....kgdgk.','...kkgdgk.','...kgdgk..','..kkgdgk..','..kgdgk...','.kkgdgk...','.kkkkk....'],{k:'#4c5257',g:'#8b9299',d:'#6f7781',b:'#eab03c',B:'#ffe07a',c:'#c56a42'})},
   {id:'dmg',at:0,name:'קליע 7.62',about:'כל פגיעה חזקה יותר',price:65,step:50,max:4,s:make(['yy.yyyyyyyyy......','yYbYYYYYYYYYyycc..','yWbWWWWWWWWYYyCCCc','yYbyyyyyyyyyyycccd','yybyyyyyyyyyyyd...','bb.bbbbbbbbb......'],{y:'#d9a032',Y:'#f6cf62',W:'#fff3bf',b:'#946018',c:'#c9713c',C:'#f0a36a',d:'#8a4524'})},
-  {id:'range',at:0,name:'טריג׳יקון',about:'היריה מגיעה רחוק יותר',price:35,step:20,max:3,s:make(['.....rr......','kk..kkkk..kkk','bkkkkggkkkkkr','bkggggggggkkr','bkkkkkkkkkkkr','kk..kkkk..kkk','...dd..dd....'],{k:'#4c5257',g:'#8b9299',r:'#ff5a3c',b:'#bfeaff',d:'#6f7781'})},
+  {id:'range',at:0,name:'כוונת',about:'היריה מגיעה רחוק יותר',price:35,step:20,max:3,s:make(['.....rr......','kk..kkkk..kkk','bkkkkggkkkkkr','bkggggggggkkr','bkkkkkkkkkkkr','kk..kkkk..kkk','...dd..dd....'],{k:'#4c5257',g:'#8b9299',r:'#ff5a3c',b:'#bfeaff',d:'#6f7781'})},
   {id:'pierce',at:0,name:'חודר שריון',about:'היריה עוברת דרך אויב וממשיכה',price:75,step:60,max:2,s:make(['......gg......','......gd......','......gd......','yBBBccgdccnnk.','yYYYcccccnnnkk','ybbbccgdccnnk.','......gd......','......gd......','......gg......'],{g:'#aab4bb',d:'#6f7781',y:'#b9801f',B:'#ffd45e',Y:'#ffe9a8',b:'#eab03c',c:'#e08a5a',n:'#3fae5a',k:'#2b7a3d'})},
   {id:'two',at:0,name:'מאג',about:'כל יריה חזקה יותר ב־25%',price:140,step:0,max:1,s:make(['......gg........','wwk.kkkkkkk.....','wwwkkggggkkkkkkk','wwwkkkkkkkkgg.k.','ww.kk.yYyY..g...','...kk.YyYy.g.g..','......yYyY.g.g..'],{w:'#8a5a2c',k:'#565d63',g:'#8b9299',y:'#b9801f',Y:'#ffd45e'})},
   {id:'heal',at:1,name:'ריפוי חירום',about:'ממלא עכשיו את כל הלבבות',price:45,step:0,max:0,s:CR},
@@ -1088,7 +1088,7 @@ function newRun(r){
   if(r)Object.assign(ps[0],{hp:r.hp||4,ult:r.ult||0,cash:r.cash||0,sh:r.sh||[],top:BERETS.find(b=>b.id===r.wear)||null});dress(ps[0]);
   G={top:r?.top||0,hi:r?.hi||0,sv:r?.sv||0,n:0,hc:[],gm:[],bb:[],dv:[],cf:0,hf:0,fu:[],sn:[],alc:[],con:[],tf:[],pz:[],ch:[],gho:null,score:r?.score||0,max:r?.max||4,got:r?.got||[],up:r?.up||{rate:0,dmg:0,speed:0},ps,p:ps[0],vs:vs?{w:[0,0],r:0,st:'shop',t:0,rd:[0,0],fo:-1,sd}:null};if(sd)G.gb=1;if(NET)NET.q=[];
   achRun(r);$('intro').hidden=true;slide=null;setUlt();show('play');if(sd)sdStart();else if(vs){for(const p of ps)p.cash=VS.cash;nextRound()}else enter(r?Math.max(1,r.n):1,null,false);hud()}
-function setUlt(){const c=CHARS[G.p.ch];uq=-1;$('ui').src=c.icon;$('ult').setAttribute('aria-label',c.ult);$('ult').querySelector('.tch').textContent=c.ult;$('ult').querySelector('.key').textContent=(c.uk||c.ult)+': רווח' /* uk: a shorter name, for the line that also names the key */;
+function setUlt(){const c=CHARS[G.p.ch];uq=-1;UI.x=null;$('ui').src=c.icon;$('ult').setAttribute('aria-label',c.ult);$('ult').querySelector('.tch').textContent=c.ult;$('ult').querySelector('.key').textContent=(c.uk||c.ult)+': רווח' /* uk: a shorter name, for the line that also names the key */;
   const R=$('pr'),o=SHOTS[c.shot],b=!!o,w=b?o.w:'יריקה',m=R.querySelector('img'),z=R.querySelector('.nub').style;R.querySelector('svg').toggleAttribute('hidden',b);m.hidden=!b;z.background=b?o.b[0]:'';z.boxShadow=b?`inset 0 -6px ${o.b[1]},0 4px #232c15`:'';if(b){const I=o.i||o.s;m.src=I.toDataURL();m.style.transform=c.shot==='butt'?'rotate(-35deg)':'';m.style.width=I.width*(I.width>9?3:4)+'px'}R.querySelector('.tch').textContent=w;R.querySelector('.key').textContent=w+': עכבר'}
 function bossIntro(n){const Q=lineup(n),bs=Q.b.map(i=>BOSSES[i]),m=bs.length,pic=document.createElement('canvas');pic.width=bs.reduce((a,b)=>a+b.s[0].width-(m>1?8:0),m>1?8:0);pic.height=Math.max(...bs.map(b=>b.s[0].height));{let x=0;for(const b of bs){pic.getContext('2d').drawImage(b.s[0],x,pic.height-b.s[0].height);x+=b.s[0].width-8}}
   const B=m===1?bs[0]:{c:m>3?'#1b1712':bs[m-1].c,s:[pic],name:m>3?'כולם נגדכם':bs.slice(0,-1).map(b=>b.name).join(', ')+' ו'+bs[m-1].name.replace(' ג׳ימי',''),sub:Q.tw.length?Q.tw.map(k=>TWS[k]).join(' '):Q.sub};$('in').style.fontSize=m>1?'clamp(26px,8vmin,50px)':'';G.intro=calm?1.3:1.9;$('intro').style.setProperty('--ic',B.c);$('ii').src=B.s[0].toDataURL();$('in').textContent=B.name;$('is').textContent=B.sub;$('intro').hidden=false;$('toast').classList.remove('on');
@@ -2130,10 +2130,9 @@ function steer(p,dt){let[mx,my,ml]=vec('l',KM);if(ml<.18||G.vs&&(G.vs.st==='go'|
 function pace(p,ml,dt){if(ml){p.walk+=dt*ml*(p.fast>0?18:9);if(Math.random()<dt*9)dust(p.x+rnd(-3,3),p.y+6,-p.mx*14,-6,.3,theme(G.n).f3)}else p.walk=0}
 /* A guest does not wait for the host to see his own shots: fire() runs on his phone too, into G.lo, and the host's copy of them is not shown to him (row 8 of every shot in a snapshot says whose it is).
    They only look like shots; the host decides what they hit */
-/* where a shot of his goes: [where he looks, where it flies, a little towards an enemy who is almost there] */
+/* where a shot of his goes: [where he looks, where it flies]. Nobody gets help with it, except while Matan's glasses work (p.gl) */
 function aimOf(p,i,ax,ay){
-  let a=Math.atan2(ay,ax),bd=.3;let aim=a;
-    for(const e of[...(G.vs?rivals(i).filter(e=>!e.pl):G.en),...G.bx.filter(b=>myBox(p,b))]){if(e.al>0)continue;let d=Math.atan2(e.y-p.y,e.x-p.x)-a;d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)<bd){bd=Math.abs(d);aim=a+d}}
+  let a=Math.atan2(ay,ax),aim=a;
     const see=p.gl>0&&lock(p.x,p.y-5);if(see){aim=Math.atan2(see.y-p.y+5,see.x-p.x);a=aim}
   return[a,aim]}
 /* the line that shows where the shots will go, up to a wall or to the end of their way. Only for the one who aims, on his own phone, and he can turn it off */
@@ -2398,6 +2397,9 @@ function orbs(e,X,Y,now){const u=e.hu,n=Math.max(0,Math.ceil(e.hp/e.max*WALL.n-.
   for(let i=0;i<n;i++){const x=X+7+i*13,p=calm?0:Math.sin(now*4+i*1.7);glow(x,Y,11,C[1],.55+p*.12);for(const[R,c]of[[5,'#1d1838'],[4,C[0]],[3,C[1]],[1.5,C[2]]]){cx.fillStyle=c;for(let y=-Math.floor(R);y<=R;y++){const w=Math.round(Math.sqrt(R*R-y*y));cx.fillRect(x-w,Y+y,w*2+1,1)}}}
   const q=(now-(u.ob??-9))/.6;if(q>=0&&q<1){const x=X+7+u.oi*13;cx.globalAlpha=1-q;glow(x,Y,14,'#8fdcff',.7);for(let i=0;i<10;i++){const a=i*.628;cx.fillStyle=i%2?'#ffffff':'#8fdcff';cx.fillRect(Math.round(x+Math.cos(a)*(3+q*12)),Math.round(Y+Math.sin(a)*(3+q*12)),2,2)}cx.globalAlpha=1}}
 /* the names, in letters over the picture */
+/* on a wide screen the bar of the boss lies between the sticks and the button, wherever the player has put them: [from, to] in canvas units, and UI.x is forgotten when something moves */
+function barAt(){if(UI.x)return UI.x;const g=$('game').getBoundingClientRect(),low=g.bottom-34*ZM;let a=g.left+12,b=g.right-12;const mid=(a+b)/2;for(const e of[$('pl'),$('pr'),$('ult'),...$('ult').querySelectorAll('span')]){const q=e.getBoundingClientRect();if(!q.width||q.bottom<low)continue;if((q.left+q.right)/2<mid)a=Math.max(a,q.right+12);else b=Math.min(b,q.left-12)}
+  const w=(b-a)/ZM;return UI.x=w<100?[Math.round(235/ZM),Math.round(VW-235/ZM)]:[(a-g.left)/ZM,(b-g.left)/ZM]}
 let bnK='';function bossNames(L){const k=L.map(o=>o.join()).join('|');if(k===bnK)return;bnK=k;const e=$('bnm');e.textContent='';for(const[t,r,y]of L){const b=document.createElement('b');b.textContent=t;b.style.right=r+'px';b.style.top=y+'px';e.append(b)}e.className=L.length>2?'sm':''}
 function bossBar(e,X,Y,w,k,now){const h=Math.max(0,e.hp),u=e.hu||(e.hu={h,v:h,n:0,t:-9,l:now}),d=clamp(now-u.l,0,.1);u.l=now;if(h<u.h-.001){if(now-u.t>BOSSN.stay){u.n=0;u.v=Math.max(u.v,u.h)}u.n+=u.h-h;u.t=now}else if(h>u.h+.5){u.n=0;u.t=-9}u.h=h;if(!G.vs&&u.n>=40)feat('big',LIFE(u.n));const q=now-u.t;if(u.v<h)u.v=h;else if(q>BOSSN.hold)u.v=calm?h:Math.max(h,u.v-Math.max(u.v-h,e.max*.03)*Math.min(1,d*5));
   lifeBar(cx,X+w/2,Y-8,w,8,h/e.max,u.v/e.max,'',k);cx.fillStyle='#1d1838';if(!G.vs)for(let i=1;i<WALL.n;i++)cx.fillRect(X+Math.round(w*i/WALL.n),Y-8,1,8);
@@ -2579,7 +2581,7 @@ function draw1(){
   cx.setTransform(1,0,0,1,0,0);around();far(whom());
   if(G.vs)hudBar(performance.now()/1e3);
   /* life of the bosses, under the score */
-  const BS=G.en.filter(e=>e.k==='boss'),WD=VW>VH,BW=WD?Math.min(VW-Math.round(470/ZM),260):Math.min(VW-24,230),BX=(VW-BW)>>1,Y=WD?VH-4:UI.t+(G.vs?-1:9),NM=[];BS.forEach((e,n)=>{const m=BS.length,w=Math.floor((BW-(m-1)*7)/m),X=BX+n*(w+7),q=Math.max(0,e.hp/e.max),two=e.ph===2,sh=e.sh>0;bossBar(e,X,Y,w,sh?'b':G.vs?e.own>=0&&friend(G.ps[e.own])?'g':'r':two?'o':'r',performance.now()/1e3);if(!G.vs){orbs(e,X,Y-14,performance.now()/1e3);NM.push([e.B.name,Math.round((VW-X-w)*ZM),Math.round((WD?Y-22:Y+1)*ZM)])}if(m>1){cx.fillStyle=e.B.c;cx.fillRect(X-1,Y,w+2,2)}});bossNames(NM);
+  const BS=G.en.filter(e=>e.k==='boss'),WD=VW>VH,WX=WD?barAt():0,BW=WD?Math.floor(Math.min(WX[1]-WX[0],260)):Math.min(VW-24,230),BX=WD?Math.round(clamp((VW-BW)/2,WX[0],WX[1]-BW)):(VW-BW)>>1,Y=WD?VH-4:UI.t+(G.vs?-1:9),NM=[];BS.forEach((e,n)=>{const m=BS.length,w=Math.floor((BW-(m-1)*7)/m),X=BX+n*(w+7),q=Math.max(0,e.hp/e.max),two=e.ph===2,sh=e.sh>0;bossBar(e,X,Y,w,sh?'b':G.vs?e.own>=0&&friend(G.ps[e.own])?'g':'r':two?'o':'r',performance.now()/1e3);if(!G.vs){orbs(e,X,Y-14,performance.now()/1e3);NM.push([e.B.name,Math.round((VW-X-w)*ZM),Math.round((WD?Y-(w*ZM<125?33:22):Y+1)*ZM)])}if(m>1){cx.fillStyle=e.B.c;cx.fillRect(X-1,Y,w+2,2)}});bossNames(NM);
   cx.setTransform(1,0,0,1,0,0)}
 function signs(){const e=$('sgn'),on=G.n===1&&G.clear&&!slide;if(e.hidden!==on)return;e.hidden=!on;if(on)e.innerHTML=G.doors.map(o=>o.hard?`<div class="h ${o.d}"><b>דלת אדומה</b>קשה יותר: יש יותר אויבים<em>היתרון: עוד כומתה, וסיכוי גבוה יותר לכומתה נדירה</em></div>`:`<div class="${o.d}"><b>דלת חומה</b>קלה יותר: פחות אויבים</div>`).join('')}
 function frame(ts){requestAnimationFrame(frame);const dt=Math.min(NET?.on?.12:.034,(ts-last)/1000||0),runs=Math.max(1,Math.ceil(dt/.035));last=ts;
@@ -2768,7 +2770,7 @@ for(const n of['resize','orientationchange'])addEventListener(n,()=>{if(G)turned
    The host simulates everything and sends up to 20 snapshots a second. A guest walks on their own phone and sends position and aim.
    Guests talk only to the host. NET.gs on the host lists them: {sid, c: connection, ch, nm, on: plays now, seat: place in G.ps}.
    Whoever knocks in the middle of a game waits, and comes in with the next room. */
-const VER=28,MAXP=4,seats=n=>sdOf(n.vs)?sdN(sdOf(n.vs)):n.vs?2:MAXP,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/kumta-battle/',coopOK=!window.claude&&!!window.RTCPeerConnection;
+const VER=29,MAXP=4,seats=n=>sdOf(n.vs)?sdN(sdOf(n.vs)):n.vs?2:MAXP,PFX='matan-berets-r1-',HOME='https://gamemode4777.github.io/kumta-battle/',coopOK=!window.claude&&!!window.RTCPeerConnection;
 let libP=null;
 const lib=()=>window.Peer?Promise.resolve():libP=libP||new Promise((ok,no)=>{const s=document.createElement('script');s.src='peerjs.min.js';s.onload=ok;s.onerror=()=>{libP=null;s.remove();no()};document.head.append(s)}),
  stat=t=>$('cs').textContent=t,
