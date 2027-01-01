@@ -3626,7 +3626,16 @@ $('inv').onclick=async()=>{const url=(location.protocol==='file:'||location.host
  say1();$('mym').onclick=()=>$('myf').click();$('myx').onclick=()=>{drop();say1();box(1,t=>t.delete('song')).catch(()=>{})};
  $('myf').onchange=async()=>{const f=$('myf').files[0];$('myf').value='';if(!f)return;if(f.size>6e7){say1('הקובץ גדול מדי');return}try{const o={buf:await f.arrayBuffer(),type:f.type==='video/quicktime'?'video/mp4':f.type,name:f.name.replace(/\.[^.]*$/,'')};use(o);await box(1,t=>t.put(o,'song'))}catch(e){if(el)say1('מתנגן, אבל לא נשמר לפעם הבאה');else say1('לא הצלחנו לפתוח את הקובץ')}};
  try{box(0,t=>t.get('song')).then(o=>{if(o&&!el)use(o)}).catch(()=>{})}catch(e){}
- for(const k of['click','touchend','keydown'])addEventListener(k,()=>step(),true);setInterval(()=>{if(el&&!here1()||el?.currentTime>0)step()},200);document.addEventListener('visibilitychange',step)}
+ for(const k of['click','touchend','keydown'])addEventListener(k,()=>step(),true);setInterval(()=>{if(el&&!here1()||el?.currentTime>0)step()},200);document.addEventListener('visibilitychange',step);
+ /* the song of the game (song.mp3): only in the first screen and in the waiting rooms, and not while the player's own song is chosen. It goes through the same sound as the game, because an iPhone ignores the volume of an audio element.
+    After the sound of a character it goes on from where it stopped, after a fight it starts again */
+ const VOL=.35;let buf=null,busy=false,on=null,pos=0;
+ const load=async()=>{busy=true;try{const a=await fetch('song.mp3?v=1');if(!a.ok)throw a.status;const b=await a.arrayBuffer();buf=await new Promise((ok,no)=>ac.decodeAudioData(b,ok,no));busy=false}catch(e){setTimeout(()=>busy=false,20000)}};
+ setInterval(()=>{if(mode==='play')pos=0;if(on&&on.c!==ac)on=null;if(ac?.state!=='running')return;const t=ac.currentTime,want=!el&&!pv&&!store.mute&&(mode==='menu'||mode==='coop');
+  if(want&&!buf){if(!busy)load()}
+  else if(want&&!on){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf;s.loop=true;g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(VOL,t+.4);s.connect(g).connect(ac.out);s.start(0,pos);on={s,g,c:ac,t:t-pos}}
+  else if(!want&&on){const{s,g}=on;pos=mode==='play'?0:(t-on.t)%buf.duration;on=null;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.3);s.stop(t+.35)}},200);
+ window.songOn=()=>on&&{pos:(ac.currentTime-on.t)%buf.duration,v:on.g.gain.value}}
 /* "back" must not throw anybody out of a game. The side buttons of a mouse do nothing here. For every other way back (a key, a swipe, the button of a phone) there is one more page in the history to go back to:
    in a fight that is a pause, from the other screens it is the first screen, and only from the first screen the game is really left */
 for(const n of['pointerdown','mousedown','pointerup','mouseup','auxclick'])addEventListener(n,e=>{if(e.button===3||e.button===4)e.preventDefault()},{capture:true});
