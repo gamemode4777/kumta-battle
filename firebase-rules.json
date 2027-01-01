@@ -17,6 +17,17 @@
         "$other": { ".validate": false }
       }
     },
+    "sync": {
+      "$id": {
+        ".read": "$id.matches(/^[a-f0-9]{40}$/)",
+        ".write": "newData.exists() && newData.child('v').val() === (data.exists() ? data.child('v').val() : 0) + 1",
+        ".validate": "$id.matches(/^[a-f0-9]{40}$/) && newData.hasChildren(['v','d','t'])",
+        "v": { ".validate": "newData.isNumber()" },
+        "d": { ".validate": "newData.isString() && newData.val().length <= 60000" },
+        "t": { ".validate": "newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    },
     "keys": {
       "$id": {
         ".write": "newData.exists() && (!data.exists() || data.child('k').val() === newData.child('k').val())",
