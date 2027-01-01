@@ -1691,7 +1691,7 @@ function tags(){const box=$('fts'),T0=G?.vs?PM.vs:PM.t,L=G&&!slide&&!(G.su>0)?G.
     for(const f of G.sn)if(!(f.d>0)&&seen(f.o)&&(f.o.ch===undefined||!G.vs?.sd||spotted(f.o,whom()))){const u=SN.run-f.t,a=u<.95;L.push({o:f.o,w:a?'ימלשן!':EXC[f.k],c:a?'r':'s',m:'',u:a?u:u-.95,n:a?9:SN.run-.95})}
     for(const p of G.ps)if(p.ro<=.3&&p.ro>-RLT.show&&!p.down&&seen(p)&&CHARS[p.rk])L.push({o:{x:p.x,y:p.y-61},w:CHARS[p.rk].ult.replace('!','')+' של '+CHARS[p.rk].name+'!',c:'g',m:'',u:.4-p.ro,n:RLT.show+.4});
     G.ps.forEach((p,i)=>{if(!(p.vo>0)||p.down||!seen(p)||p.iv>0||L.some(f=>f.o===p))return;const u=(G.vs?VK.vs:VK.t)-p.vo;if(u%2.2<1.3)L.push({o:p,w:HIC[(Math.floor(u/2.2)*3+i+1)%HIC.length],c:'s',m:'',u:u%2.2,n:1.3})});
-    for(const p of G.ps)if(p.hd>G.t&&p.hd-G.t<=PKT&&!p.down&&!CHARS[p.ch].god&&seen(p)){const u=PKT-(p.hd-G.t),a=u<1.15;for(const f of L)if(f.o===p)f.o={x:p.x,y:p.y-41};L.push({o:{x:p.x,y:p.y-27},w:a?'בית של פוקר':'שתיים גבוה!',c:'g',m:'',u:a?u:u-1.15,n:a?1.3:PKT-1.15})}
+    for(const p of G.ps)if(handOn(p)&&!p.down&&!CHARS[p.ch].god&&seen(p)){const u=PKT-(p.hd-G.t)-PK2;for(const f of L)if(f.o===p)f.o={x:p.x,y:p.y-41};if(u>.1)L.push({o:{x:p.x,y:p.y-27},w:'שתיים גבוה!',c:'g',m:'',u:u-.1,n:PKT-PK2-.1})}
     for(const q of QP)if(seen(q.o)&&!L.some(f=>f.o===q.o)&&!(q.o.iv>0))L.push({o:q.o,w:q.w,c:q.c,m:'',u:t-q.t,n:q.n})}
   if(!L.length){if(tagN){tagN=0;box.textContent=''}return}
   while(box.childElementCount<L.length){const d=document.createElement('div');d.append(new Image(),document.createElement('b'));d.firstChild.alt='';box.append(d)}while(box.childElementCount>L.length)box.lastChild.remove();tagN=L.length;
@@ -1839,10 +1839,12 @@ function scare(p){if(!foes().length||G.fear>0)return;p.ult=0;if(p===G.p)meter();
 /* Aviv wins at poker with a two high, and chips fall from the sky all over the room (G.ch: still to fall). A chip is money for everybody, like a coin; PK5 lists what they are worth: 20 all together.
    CH.aim of them come down on the enemies, each on one of them. A chip that lands takes CH.d from every ordinary enemy under it and CH.b from a boss (both grow a little with every room); CHV: the same against players, where they are weaker */
 const PK5=[1,1,1,1,1,1,1,1,1,1,1,1,1,2,5],CH={aim:12,R:12,d:2.6,g:.08,b:2.9,h:.09},CHV={aim:10,R:9,d:2,g:.06,b:1.5,h:.05};
-/* his hand over his head: three twos, a king and an ace, face down and then turned over one by one. PKT: how long it stays. Halfway he pulls out his own two (ACTS.aviv) */
-const PKT=2.6,pcard=(g,c,pip)=>make(['.wwwwwww.',...['.....',...g].map(q=>'ww'+q.replace(/\./g,'w').replace(/#/g,'c')+'ww'),'wwwwwwwww',...pip.map(q=>'www'+q.replace(/\./g,'w').replace(/#/g,'c')+'www'),'.wwwwwww.'],{w:'#ffffff',c}),HRT=['#.#','###','.#.'],SPD=['.#.','###','#.#'],DIA=['.#.','###','.#.'],G2=['####.','....#','....#','.###.','#....','#....','#####'],HOUSE=[pcard(G2,'#e2323f',HRT),pcard(G2,'#23262c',SPD),pcard(G2,'#e2323f',DIA),pcard(['#...#','#..#.','#.#..','##...','#.#..','#..#.','#...#'],'#23262c',SPD),pcard(['.###.','#...#','#...#','#####','#...#','#...#','#...#'],'#e2323f',HRT)],
+/* his hand over his head: three twos, a king and an ace, face down and then turned over one by one. PKT: how long it stays. After PK2 seconds he pulls out his own two (ACTS.aviv) */
+const PKT=4.3,PK2=2.6,pcard=(g,c,pip)=>make(['.wwwwwww.',...['.....',...g].map(q=>'ww'+q.replace(/\./g,'w').replace(/#/g,'c')+'ww'),'wwwwwwwww',...pip.map(q=>'www'+q.replace(/\./g,'w').replace(/#/g,'c')+'www'),'.wwwwwww.'],{w:'#ffffff',c}),HRT=['#.#','###','.#.'],SPD=['.#.','###','#.#'],DIA=['.#.','###','.#.'],G2=['####.','....#','....#','.###.','#....','#....','#####'],HOUSE=[pcard(G2,'#e2323f',HRT),pcard(G2,'#23262c',SPD),pcard(G2,'#e2323f',DIA),pcard(['#...#','#..#.','#.#..','##...','#.#..','#..#.','#...#'],'#23262c',SPD),pcard(['.###.','#...#','#...#','#####','#...#','#...#','#...#'],'#e2323f',HRT)],
  BACKC=make(['.wwwwwww.',...Array.from({length:12},(_,y)=>'w'+Array.from({length:7},(_,x)=>(x+y)%2?'r':'R').join('')+'w'),'.wwwwwww.'],{w:'#fff',r:'#b3242f',R:'#e2574a'});
-const hand=i=>{tell('h',i);const p=G.ps[i];if(p)p.hd=G.t+PKT};
+const hand=i=>{tell('h',i);const p=G.ps[i];if(p)p.hd=G.t+PKT},
+ /* every room starts its clock again, so a hand from the room before is over: otherwise it came back in every room, at the same second */
+ handOn=p=>{if(p.hd-G.t>PKT+.05)p.hd=0;return p.hd>G.t};
 function poker(p){if(!foes().length)return;p.ult=0;if(p===G.p)meter();hand(G.ps.indexOf(p));G.ch.push(...PK5.slice().sort(()=>Math.random()-.5).map((v,i)=>[v,G.vs?i%3<2&&i<CHV.aim*1.5:i%5<4&&i<CH.aim*1.25,side]));G.cht=.4;
   ring(p.x,p.y,44,'#ffd45e',3,190);puff(p.x,p.y-10,['#ffd45e','#e2323f','#fff'],30,130);fl('#ffd45e',.16,.3);say(CHARS[p.ch].god?'מכה בפוקר!':'מכה בפוקר! אביב לוקח על שתיים גבוה',CARD.toDataURL(),2200);shout('aviv')}
 function chips(dt){const F=o=>{side=o??-1;const f=foes().filter(e=>!(e.born>0)&&e.hp>0);side=-1;return f};let f=F();
@@ -3196,7 +3198,7 @@ function pose(p,now,M,back){const m=moveOf(p),up=p.dir==='up',sd=p.dir==='side',
 function mouth(p,M){const x=Math.round(p.x)+(p.dir==='side'?(p.fx<0?-1:1)*4:0),y=Math.round(p.y)+8-M.mo;cx.fillStyle='#1b1712';cx.fillRect(x-3,y-1,6,5);cx.fillStyle='#6e1f22';cx.fillRect(x-2,y,4,3);cx.fillStyle='#fffaf2';cx.fillRect(x-2,y,4,1);cx.fillStyle='#e2737a';cx.fillRect(x-1,y+2,2,1)}
 /* ---- the special move. Everybody does something of his own with his hands (ACTS), for a second and facing us. Only the one who wants rice lifts both hands up.
    c: t: seconds since it began, s: the side he looked to, h(i,x,h): hand i (0 is on the left of the screen) goes to x from the middle and h above the feet, it(picture,x,h,size,turn), fg: a finger, R: a small rectangle, sh, mo: how high the shoulders and the mouth are, e: the eyes */
-const ACTT=1.05,ACTT2={eran:1.7,aviv:2.45,or:1.7,asif:1.3,yaron:1.3,hiham:.35},arc=(t,a,b)=>clamp((t-a)/(b-a),0,1),sm3=k=>k*k*(3-2*k);
+const ACTT=1.05,ACTT2={eran:1.7,aviv:4.1,or:1.7,asif:1.3,yaron:1.3,hiham:.35},arc=(t,a,b)=>clamp((t-a)/(b-a),0,1),sm3=k=>k*k*(3-2*k);
 const ACTS={
  matan(c){const k=sm3(arc(c.t,.05,.36)),y=c.sh-3+(c.e-c.sh+3)*k;if(c.t<.42){c.it(GLASS,0,y,1);c.h(0,-8,y);c.h(1,8,y)}else{c.h(0,-8,c.sh-5);c.h(1,c.t<.8?4:8,c.t<.8?c.e-1+(c.t%.2<.1?1:0):c.sh-5)}},
  eran(c){const n=(c.t-.05)*2.6,j=Math.floor(n),k=n%1,T=.55;c.p.fd=c.now;
@@ -3211,9 +3213,9 @@ const ACTS={
  deutsch(c){const b=Math.sin(c.t*8);c.h(0,-15,c.sh+3+b);c.h(1,15,c.sh+3+b);for(let i=0;i<6;i++)c.R((i%2?1:-1)*(13+i),c.sh+8+(c.t*22+i*5)%14,1,2,i%3?'#ffd45e':'#fff')},
  nehorai(c){const w=Math.sin(c.t*18)*2;c.h(0,-11+w,c.mo+4);c.h(1,1,c.mo-3);c.fg(1,c.mo-3,1.57)},
  ofir(c){const k=arc(c.t,.35,.9);c.h(0,-3,c.mo-5);c.h(1,3,c.mo-5);if(!k)c.it(GERM[0][0],0,c.mo-3,.8);else{GERM.slice(0,3).forEach((g,i)=>c.it(g[0],(i-1)*k*20,c.mo-3+(i===1?-9:4)*k,.7));c.say(1)}},
- aviv(c){if(c.t<1.05){const n=(c.t-.08)/.17,j=clamp(Math.floor(n),0,4),k=n<5?clamp(n-j,0,1):1;c.h(0,-4,c.sh-2);if(n<5)c.card(-3,c.sh,0);c.h(1,-1+k*7+j*k,c.sh-1+Math.sin(k*3.14)*9);return}
+ aviv(c){if(c.t<PK2){const n=(c.t-.08)/.17,j=clamp(Math.floor(n),0,4),k=n<5?clamp(n-j,0,1):1;c.h(0,-4,c.sh-2);if(n<5)c.card(-3,c.sh,0);c.h(1,-1+k*7+j*k,c.sh-1+Math.sin(k*3.14)*9);return}
   /* and now his own two, out of the pocket */
-  const u=c.t-1.05,d=sm3(arc(u,0,.16)),k=sm3(arc(u,.22,.38)),b=u>.5?Math.sin(u*9)*.8:0;c.h(0,-7,c.sh-5);if(u>.2)c.it(CARD,7+k*13,c.sh-6+k*(c.e-c.sh+7)+b,.6+k*.4,u>.5?0:(1-k)*1.5);c.h(1,7+k*6,c.sh+1-d*6+k*(c.e-c.sh+2)+b);if(u<1)c.say(.24)},
+  const u=c.t-PK2,d=sm3(arc(u,0,.16)),k=sm3(arc(u,.22,.38)),b=u>.5?Math.sin(u*9)*.8:0;c.h(0,-7,c.sh-5);if(u>.2)c.it(CARD,7+k*13,c.sh-6+k*(c.e-c.sh+7)+b,.6+k*.4,u>.5?0:(1-k)*1.5);c.h(1,7+k*6,c.sh+1-d*6+k*(c.e-c.sh+2)+b);if(u<1)c.say(.24)},
  liran(c){if(c.t<.62){const n=c.t*7,i=Math.floor(n)%2,k=n%1<.45;for(const j of[0,1])c.h(j,(j?1:-1)*(j===i&&k?2:10),j===i&&k?c.sh-2:c.sh+2);c.say(1)}else{const k=arc(c.t,.62,.72);c.h(0,-5,c.e+6-k*(c.e+4));c.h(1,5,c.e+6-k*(c.e+4));if(k===1&&c.t<.85)for(const s of[-1,1])for(const r of[8,11,14])c.R(s*r,1+(r%3),2,1,'#ffb95a')}},
  hiham(c){const a=c.t*16;c.h(0,-8+Math.cos(a)*4,c.sh+2+Math.sin(a)*5);c.h(1,8-Math.cos(a)*4,c.sh+2-Math.sin(a)*5)},
  ryan(c){const k=arc(c.t,.72,1);c.it(PIZZA,10+k*8,c.e+9+k*16,1,c.t*14);c.h(0,-11,c.sh-1);c.h(1,10,c.e+(k?3:0))},
@@ -3287,7 +3289,7 @@ function drawHim(p,now){if(p.ult>.9)p.uf=1;else if(p.uf){p.uf=0;if(p.ult<.5)p.ut
   if(p.cs>0&&!p.down&&TREAT[p.cb]){const d=TREAT[p.cb],s=d.s;if(p.cs>3||(p.cs*6|0)%2)cx.drawImage(s,x-15,Math.round(y-8),Math.round(s.width*.7),Math.round(s.height*.7));if(!calm&&p.walk>0&&Math.random()<.5)dust(p.x+rnd(-4,4),p.y+rnd(-4,6),-p.mx*30,-p.my*30,.3,d.c)}
   if(p.gd){const c=GERM_C[p.gd-1],b=calm?0:Math.sin(now*3)*.8;cx.globalAlpha=.16;cx.fillStyle=c;cx.beginPath();cx.ellipse(x,y-5,14+b,17-b,0,0,6.3);cx.fill();cx.globalAlpha=.9;for(let i=0;i<30;i++){if(i%5===4)continue;const a=i*.20944+(calm?0:now*.5);cx.fillStyle=i%5?c:'#ffffff';cx.fillRect(Math.round(x+Math.cos(a)*(14+b)),Math.round(y-5+Math.sin(a)*(17-b)),1,1)}cx.globalAlpha=1;spr(cx,GERM[p.gd-1][calm?0:Math.floor(now*5)%2],x+11,y-13+Math.round(b))}
   /* poker: the winning card turns over his head */
-  if(p.hd>G.t&&p.hd-G.t<=PKT){const t=PKT-(p.hd-G.t),Y=y-M.down0.height+5;if(t>PKT-.35)cx.globalAlpha=clamp((PKT-t)/.35,0,1);glow(x,Y-8,30,'#ffd45e',.35);
+  if(handOn(p)){const t=PKT-(p.hd-G.t),Y=y-M.down0.height+5;if(t>PKT-.35)cx.globalAlpha=clamp((PKT-t)/.35,0,1);glow(x,Y-8,30,'#ffd45e',.35);
     HOUSE.forEach((m,i)=>{const k=arc(t,.08+i*.17,.25+i*.17);if(k<=0)return;const w=calm?1:Math.abs(Math.cos(k*3.14)),B=Math.max(2,Math.round(m.width*w)),X=x+(i-2)*(m.width-1),b=calm||k<1?0:Math.round(Math.sin(now*5+i*.7));cx.drawImage(k<.5?BACKC:m,Math.round(x+(X-x)*sm3(k))-(B>>1),Math.round(Y-m.height+(1-sm3(k))*14)+b,B,m.height)});cx.globalAlpha=1}
   if(p.bf?.k===6&&p.bf.t>BUFFS[6].d-2.6)spr(cx,STEAK,x,y-M.down0.height+4-Math.min(1,(BUFFS[6].d-p.bf.t)*4)*8+Math.sin(now*6)*1.5);}
 function drawDoor(o){const[x,y]=doorXY(o.d),open=G.clear;cx.save();cx.translate(x,y);cx.rotate({up:0,right:Math.PI/2,down:Math.PI,left:-Math.PI/2}[o.d]);
