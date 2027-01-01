@@ -525,7 +525,7 @@ const LOOK=[
  {h:'flat',br:[2,'flat'],e:'half',b:'',ms:'b',mo:'grin'}, /* Akalu: a small moustache, a big smile */
  {h:'messy',br:[2,'flat'],e:'open',b:'',ms:'b',mo:'smile',x:'pods'}, /* Shay: messy hair, AirPods */
  {h:'crop',br:[1,'flat'],e:'open',g:['rect','n'],b:'chin',ms:'b',mo:'flat'}, /* Or: thin black glasses, a beard on the chin only */
- {h:'quiff',br:[1,'flat'],e:'open',g:['thick','n'],b:'',mo:'lips',x:'blush pods'}, /* Barzi: thick black glasses, full lips, AirPods */
+ {h:'tuft',br:[1,'flat'],e:'open',g:['soft','n'],b:'',mo:'calm',x:'chain bud'}, /* Barzi: short hair that stands up in front, black rectangular glasses, a calm mouth, a chain, one AirPod */
  {h:'fade',br:[2,'flat'],e:'open',b:'jaw',ms:'t',mo:'flat'}, /* Pinto: a short crop with a straight line */
  {h:'quiff',br:[1,'flat'],e:'open',g:['round','n'],b:'full',ms:'b',mo:'flat'}, /* Maor: hair combed up, thin metal glasses, a full black beard */
  {h:'buzz',br:[1,'flat'],e:'open',b:'goat',ms:'b',mo:'flat',x:'blush'}, /* Alex: a blond buzz cut, blue eyes */
@@ -534,7 +534,7 @@ const LOOK=[
  {h:'short',br:[2,'flat'],e:'open',b:'stub chin',ms:'b',mo:'smile'}, /* Yaron: very thick eyebrows, a soft beard on the chin */
  {fat:1}],
  /* down to which row the hair goes, for every column from 1 to 16 */
- HAIR={line:'6543333333333456',crop:'6543343334334456',short:'6543222222223456',fringe:'6554444444444556',curly:'7654434334344567',buzz:'5443322222233445',fade:'5432222222222345',bangs:'6555454455454556',thick:'7654332323334567',jag:'6543423324323456',flat:'5422222222222245',messy:'6645354435453466',quiff:'5433222222233345'},
+ HAIR={line:'6543333333333456',crop:'6543343334334456',short:'6543222222223456',fringe:'6554444444444556',curly:'7654434334344567',buzz:'5443322222233445',fade:'5432222222222345',bangs:'6555454455454556',thick:'7654332323334567',jag:'6543423324323456',flat:'5422222222222245',messy:'6645354435453466',quiff:'5433222222233345',tuft:'6543323332333456'},
  /* the head, from the top down: first and last column */
  SKULL=[[5,12],[4,13],[3,14],[2,15],[2,15],[2,15],[1,16],[1,16],[1,16],[2,15],[2,15],[3,14],[4,13],[6,11]];
 function headArt(me,d,SK){
@@ -552,6 +552,7 @@ function headArt(me,d,SK){
   else for(let x=0;x<18;x++){const e=side?x<3?8:x<5?6:x===5?5:hl[Math.max(3,Math.min(15,x-2))]-(x>14?1:0):x<2||x>15?-1:hl[x-1];for(let y=0;y<=e;y++)if(inn(x,y))g[y][x]=hk(x,y,e);if(e>1&&e<5&&inn(x,e+1)&&g[e+1][x]==='S')g[e+1][x]='d'}
   if(side){put(1,9,'ffd');put(1,8,'ff');put(3,7,'Ss');put(3,8,'Sd')}
   if(q.h==='messy'&&!up){g[0][4]='H';g[0][13]='h';g[1][3]='H'}
+  if(q.h==='tuft'){g[0][7+o]='.';if(!side)g[0][11]='.';if(!up){g[0][6+o]=g[0][9+o]='h';put(4+o,1,'HiHHiHHhHH');put(3+o,2,'HHHhHHiHHHhH')}}
   if(q.h==='quiff'&&!up){put(4+o,1,'iHHiHHHh');put(3+o,2,'HHiHHHhHH')}
   if(x.includes('kip')){const z=x.includes('kipz');if(up){put(6,1,'ZZZZZZ');for(let y=2;y<6;y++)put(5,y,'ZZzZZZZZ');put(6,6,'ZZZZZZ');if(z){put(6,1,'zzzzzz');put(6,6,'zzzzzz');for(let y=2;y<6;y++){put(5,y,'z');put(12,y,'z')}}}
     else if(side){put(4,0,'ZZZZZZ');put(2,1,'ZZzZZZZ');put(1,2,'ZZZZZZ');put(1,3,z?'zzzzz':'ZZZZ');if(z)put(8,1,'z')}else if(z){put(5,0,'ZZzZZZZZ');put(5,1,'zzzzzzzz')}else put(7,0,'ZZZZ')}
@@ -567,15 +568,16 @@ function headArt(me,d,SK){
     /* nose */
     const N=side?11:8;put(N,7,'L');put(N,8,'Ld');put(side?N:N-1,9,side?'ss':'dssd');
     if(q.ms)put(mx-1,10,q.ms.repeat(6));
-    const mo=q.mo;if(mo==='grin'){put(mx-1,11,'MWWWWM');put(mx,12,'MMMM')}else if(mo==='lips'){put(mx,11,'MMMM');put(mx,12,'mmmm')}else if(mo==='smile'){put(mx-1,11,'MMMMMM');if(!q.ms){put(mx-1,10,'M');put(mx+4,10,'M');put(mx-1,11,'.MMMM.');g[11][mx-1]=g[11][mx+4]='S'}}else put(mx,11,'MMMM');
+    const mo=q.mo;if(mo==='grin'){put(mx-1,11,'MWWWWM');put(mx,12,'MMMM')}else if(mo==='calm'){put(mx,11,'MMMM');put(mx+1,12,'mm')}else if(mo==='smile'){put(mx-1,11,'MMMMMM');if(!q.ms){put(mx-1,10,'M');put(mx+4,10,'M');put(mx-1,11,'.MMMM.');g[11][mx-1]=g[11][mx+4]='S'}}else put(mx,11,'MMMM');
     /* eyes and eyebrows */
     for(const[X,i]of[[L,0],[R,1]]){const e=q.e,I=side?'WEK':'WKW',J=side?'WEK':'WEW';
 const ir=SK.E?'E':'Δ';put(X,6,e==='round'||e==='open'?'.d.':'ddd');if(e==='smile'){put(X,7,'KKK');put(X,8,'K.K')}else if(e==='squint'){put(X,7,side?'ΩΩ'+ir:'Ω'+ir+'Ω');put(X,8,'ddd')}else if(e==='half'){put(X,7,'sss');put(X,8,side?'ΩΩ'+ir:'Ω'+ir+'Ω')}else{put(X,7,'ΩΔΔ');put(X,8,'ΩEE')}
       const[n,sh,c='Q']=q.br,B=c.repeat(4),bx=X-(i?0:1);if(sh==='angry'){put(bx,5,i?'.ccc'.replace(/c/g,c):'ccc.'.replace(/c/g,c));put(i?X:X+1,6,c+c)}else if(sh==='arch'){put(X,5,c.repeat(3));put(i?X+3:X-1,6,c)}else{put(bx,5,B);if(n>1)put(i?bx:bx+1,4,c.repeat(3));if(n>2){put(bx,6,B)}}
-      if(q.g){const[t,k]=q.g,w=k.repeat(5);put(X-1,6,t==='round'?'.'+k.repeat(3)+'.':w);for(const y of[7,8]){put(X-1,y,k);put(X+3,y,k)}put(X-1,9,t==='thick'?w:t==='rect'?w:'.'+k.repeat(3)+'.');if(t==='thick')put(X-1,6,w)}}
+      if(q.g){const[t,k]=q.g,w=k.repeat(5);put(X-1,6,t==='round'?'.'+k.repeat(3)+'.':w);for(const y of[7,8]){put(X-1,y,k);put(X+3,y,k)}put(X-1,9,t==='rect'?w:t==='soft'?'ννννν':'.'+k.repeat(3)+'.')}}
     if(q.g){const k=q.g[1];put(side?11:8,7,side?k:k+k);if(side)put(4,7,k+k);else{put(2,7,k);put(15,7,k)}}
 /* AirPods: the bud in the ear and its short stem */
-    if(x.includes('pods')){if(side){put(3,8,'II');put(4,9,'I');put(4,10,'N')}else{put(1,8,'I');put(2,9,'I');put(16,8,'I');put(15,9,'N')}}}
+    if(x.includes('pods')){if(side){put(3,8,'II');put(4,9,'I');put(4,10,'N')}else{put(1,8,'I');put(2,9,'I');put(16,8,'I');put(15,9,'N')}}
+    if(x.includes('bud')){if(side){put(2,8,'I');put(3,9,'N')}else put(1,8,'I')}}
   /* the red headband of the kung fu */
   if(SK.D){put(0,3,'D'.repeat(18));put(0,4,up?'DDDDDDDDXXDDDDDDDD':'D'.repeat(18));if(up){put(7,5,'XX');put(6,6,'XX');put(10,6,'X')}}
   return g}
@@ -625,7 +627,7 @@ const CROWN=make(['........pp........','p...p..pppp..p...p','pp.ppp.pppp.ppp.pp'
  KICK=['.........CClCCCCcCCCSS........','..........CClCCCCcCC..........','.........SCClCCCCcCS..........','.........SBBBBYBBBGGGGGGGGBBB.','...........GGGGGGGGGGGGGGGGBBB','...........GGGGg...........BB.','..........GGGg................','.........GGGg.................','..........BBBB................','............BB................'];
 const fit=(M,o)=>!o||!M.src?M:(M.fits=M.fits||[])[o]||(M.fits[o]=Object.assign(man(...M.src,o),{hat:M.hat,hats:M.hats}));
 function man(SK,me=0,ob=0){const MT={src:[SK,me],wide:LOOK[me].fat?4:2,hw:HALF(me)},o=ob&15,bt=ob>>4,BC=BOOTS[bt]?.c,Z=SK.S,b0=SK.b||SK.H;
-  const P={...SK,...TAGP,...fold,...SUIT[0].p,...SUIT[o].p,B:'#2a211b','Ѣ':'#4d4038',...BC?{'Ѡ':BC[0],'Ѣ':BC[1]}:{},d:mix2(Z,SK.s,.5),i:mix2(SK.h,'#ffffff',.12),j:mix2(SK.H,'#000000',.35),f:mix2(SK.H,Z,.45),F:'#dce6e9',u:SK.u||mix2(Z,b0,.36),v:mix2(b0,'#000000',.25),K:'#15100d',E:SK.E||'#4a2c1c',Q:SK.Q||SK.H,I:'#f4f8fa',N:'#e6ecf0',W:'#fffaf2','Ω':mix2('#fff6ea',Z,.16),'Δ':mix2(SK.E||'#4a2c1c','#15100d',.5),M:SK.M,m:SK.m||SK.M};
+  const P={...SK,...TAGP,...fold,...SUIT[0].p,...SUIT[o].p,B:'#2a211b','Ѣ':'#4d4038',...BC?{'Ѡ':BC[0],'Ѣ':BC[1]}:{},d:mix2(Z,SK.s,.5),i:mix2(SK.h,'#ffffff',.12),j:mix2(SK.H,'#000000',.35),f:mix2(SK.H,Z,.45),F:'#dce6e9',u:SK.u||mix2(Z,b0,.36),v:mix2(b0,'#000000',.25),K:'#15100d',E:SK.E||'#4a2c1c',Q:SK.Q||SK.H,I:'#f4f8fa',N:'#e6ecf0',W:'#fffaf2','ν':mix2(SK.n||'#141417',Z,.42),'Ω':mix2('#fff6ea',Z,.16),'Δ':mix2(SK.E||'#4a2c1c','#15100d',.5),M:SK.M,m:SK.m||SK.M};
   const join=g=>g.map(r=>r.join(''));
   for(const d of['down','up','side']){const h=join(headArt(me,d,SK));
     for(let f=0;f<3;f++){MT[d+f]=make([...h,...bodyArt(me,o,d,f,bt,1)],P);MT['k'+d+f]=make([...h,...bodyArt(me,o,d,f,bt,0)],P)}
@@ -676,7 +678,7 @@ EY=man({...SK,...fold,H:'#1a1513',h:'#413733',S:'#e3b08a',s:'#bd8662',L:'#f3cda9
  ACE=make(['.wwwwwwwwwww.','wwkwwwwwwwwww','wkwkwwwwwwwww','wkkkwwkwwwwww','wkwkwkkkwwwww','wwwwkkkkkwwww','wwwkkkkkkkwww','wwkkkkkkkkkww','wwkkkkkkkkkww','wwkkkwkwkkkww','wwwkwwkwwkwww','wwwwwkkkwwwww','wwwwwwwwwwwww','.wwwwwwwwwww.'],{w:'#ffffff',k:'#15131a'}),
  RTM=man({...SK,H:'#1d191a',h:'#3a3435',S:'#e6b492',s:'#c08a68',L:'#f7d2b6',Q:'#151112',b:'#b98a6c',M:'#cc7a70',E:'#4a3020',n:'#59606e',m:'#a9b2be',W:'#f4f8ff',Z:'#2e331a',N:'#4b5128',C:'#5f6630',c:'#434922',l:'#7d8547',G:'#64683a',g:'#4a4d2b',q:'#20251a',i:'#5f6630'},18),
  AV2=man({...SK,H:'#16110f',h:'#33261f',S:'#7d4e38',s:'#5c3626',L:'#9a6549',Q:'#120c0a',b:'#241713',M:'#a85d55',E:'#3a2016',W:'#f6f1ea',N:'#565c30',C:'#5d6332',c:'#42481f',l:'#7a8044',G:'#5f6438',g:'#464a28',Z:'#2c301a','5':'#c8322c','4':'#f0c23a','9':'#e6e2cf'},20),
- BZM=man({...SK,H:'#4a3428',h:'#6f5242',S:'#e9b79c',s:'#c08b72',L:'#fbd9c4',P:'#e79a86',Q:'#4a3428',M:'#cf6f68',m:'#b9584f',E:'#3f5a3c',W:'#f1f5f6',n:'#141417',i:'#ffffff',N:'#4b5128',C:'#67663a',c:'#4a4827',l:'#858350',Z:'#2e331a',G:'#64683a',g:'#4a4d2b',q:'#20251a','9':'#e8eef2'},24),
+ BZM=man({...SK,H:'#3e2b20',h:'#6a4c39',S:'#e8b596',s:'#c38d6f',L:'#f8d3b8',P:'#e79a86',Q:'#694a38',M:'#b5635a',m:'#d98f82',E:'#6a6a46',W:'#f1f5f6',n:'#141417',i:'#ffffff',N:'#4b5128',C:'#67663a',c:'#4a4827',l:'#858350',Z:'#2e331a',G:'#64683a',g:'#4a4d2b',q:'#20251a','9':'#e8eef2'},24),
  PNM=man({...SK,H:'#2a201b',h:'#4a3a31',S:'#dda985',s:'#b57f5f',L:'#f3cba9',Q:'#211814',b:'#3f2b21',t:'#7d543f',M:'#c4766a',E:'#3b271c',W:'#f1f3f5',N:'#2b311c',C:'#3d4628',c:'#2a311b',l:'#566038',G:'#64683a',g:'#4a4d2b',q:'#20251a',Z:'#1f2415'},25),
  MRM=man({...SK,H:'#16110f',h:'#3a2f2b',S:'#a86f4b',s:'#824f32',L:'#c98f68',Q:'#120d0b',b:'#241915',M:'#b8635a',E:'#2f1d13',W:'#f1f3f5',n:'#7b6f78',N:'#2e3a2c',C:'#46583f',c:'#303f2c',l:'#5f7355',G:'#64683a',g:'#4a4d2b',q:'#20251a',Z:'#c8ccd0'},26),
  LXM=man({...SK,H:'#b8955f',h:'#dcc08a',S:'#efbf9f',s:'#c78f6d',L:'#ffdfc6',P:'#ea9a84',Q:'#6a4a2c',b:'#a77c48',M:'#cf6a66',E:'#3f86bd',W:'#f4f7f9',N:'#4b5128',C:'#67663a',c:'#4a4827',l:'#858350',Z:'#2e331a',G:'#64683a',g:'#4a4d2b',q:'#20251a'},27),
