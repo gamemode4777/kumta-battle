@@ -1159,6 +1159,24 @@ function music(dt){const V=MUS();if(!V){mt=.1;return}if(gong){mt=.1;return}if(G?
   /* a phone that saves its battery draws 30 pictures a second, too few to keep the beat: at is what is left until the exact time of this note */
   const at=Math.max(0,.04+mt),b=G.boss,hot=b&&G.en.some(e=>e.ph===2),s=b?hot?.63:.75:1;mt=Math.max(mt,-.04)+(b?hot?.095:.115:.15);const i=mi++;const n=MB[i%16];if(n)snd0(n*s,.13,'triangle',.07*V,n*s,at);if(i%8===0)snd0(130,.12,'sine',.14*V,40,at);if(i%8===4)noise0(.09,.035*V,at);else if(i%2===0)noise0(.03,.012*V,at);if((i>>5)%2||b){const l=ML[i%32];if(l)snd0(l*s,.12,'square',.014*V,l*s,at)}}
 const jingle0=(ns,v=.05)=>ns.forEach((n,i)=>snd0(n,.13,'square',v,n,i*.08));
+/* a fairy made here, not a recording: one syllable of a voice is a saw with a small vibrato and some breath, through the three resonances of a mouth (F: from, to) */
+const MOUTH={hey:[[640,380],[2100,2750],[3050,3400]]};
+function syl(out,w,f,to,at,d,v,br=.5){const t=ac.currentTime+.004+at,o=ac.createOscillator(),vb=ac.createOscillator(),vg=ac.createGain(),n=ac.createBufferSource(),ng=ac.createGain(),src=ac.createGain(),g=ac.createGain();
+  if(!nb)noise0(.01,.0001);o.type='sawtooth';o.frequency.setValueAtTime(f*.93,t);o.frequency.exponentialRampToValueAtTime(f,t+Math.min(.05,d*.3));o.frequency.exponentialRampToValueAtTime(to,t+d);
+  vb.frequency.value=6.2;vg.gain.value=f*.013;vb.connect(vg).connect(o.frequency);
+  n.buffer=nb;n.loop=true;ng.gain.value=0;ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(br,t+.02);ng.gain.exponentialRampToValueAtTime(br*.16,t+d*.45);
+  const og=ac.createGain();og.gain.value=0;og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(.55,t+.045);
+  o.connect(og).connect(src);n.connect(ng).connect(src);
+  MOUTH[w].forEach(([a,b],i)=>{const q=ac.createBiquadFilter(),k=ac.createGain();q.type='bandpass';q.Q.value=[4,6,8][i];q.frequency.setValueAtTime(a,t);q.frequency.exponentialRampToValueAtTime(b,t+d);k.gain.value=[1,.7,.35][i];src.connect(q).connect(k).connect(g)});
+  const lo=ac.createBiquadFilter(),lk=ac.createGain();lo.type='lowpass';lo.frequency.value=f*1.3;lk.gain.value=.35;og.connect(lo).connect(lk).connect(g);
+  g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.025);g.gain.setValueAtTime(v,t+d*.45);g.gain.exponentialRampToValueAtTime(.0005,t+d);g.connect(out);
+  for(const s of[o,vb,n]){s.start(t);s.stop(t+d+.02)}}
+/* the echo of a fountain in a cave */
+function cave(wet,end){const i=ac.createGain(),d1=ac.createDelay(1),d2=ac.createDelay(1),fb=ac.createGain(),lp=ac.createBiquadFilter(),w=ac.createGain();d1.delayTime.value=.137;d2.delayTime.value=.211;fb.gain.value=.42;lp.type='lowpass';lp.frequency.value=3800;w.gain.value=wet;
+  i.connect(ac.out);i.connect(d1);i.connect(d2);d1.connect(lp);d2.connect(lp);lp.connect(fb).connect(d1);lp.connect(w).connect(ac.out);if(ac.close)setTimeout(()=>{i.disconnect();fb.disconnect();w.disconnect()},end*1000);return i}
+const bells=(ns,at,gap,v)=>ns.forEach((n,i)=>{snd0(n,.34,'sine',v,n,at+i*gap);snd0(n*2.76,.12,'sine',v*.3,n*2.76,at+i*gap)});
+/* the wink of the tash NCO: a little fairy that says hey, between bells */
+function fairy0(){if(!ac||store.mute||ac.state!=='running')return;const q=1.6*(gong?HUM:1),b=gong?1.6:q,c=cave(.22,3);bells([2637,3136,2637,3520],0,.055,.03*b);syl(c,'hey',860,1240,.2,.15,.5*q,.7);syl(c,'hey',1240,980,.33,.24,.45*q,.1);bells([3520,3136,2637,2093,2637,3951],.6,.06,.02*b)}
 /* up to four players: the phone that opened the room runs the game, and tell() passes effects on to the others */
 let NET=null,RID=0,REJ=null; /* REJ: code of the room that this phone was cut off from */
 const tell=(...a)=>{if(NET&&NET.on&&NET.host&&G){if(AT&&G.vs?.sd)a.at={x:AT.x,y:AT.y};NET.q.push(a)}},
@@ -2707,7 +2725,7 @@ const headOf=m=>{const c=document.createElement('canvas');c.width=m.width;c.heig
 function aid(dt){const a=G.an;if(!a){if(!$('kbn').hidden||!$('f21').hidden)$('kbn').hidden=$('f21').hidden=true;return}const far=NET?.on&&!NET.host;for(const o of aids())aid1(o,dt,far);if(G.an)kbnUI(dt)}
 function aid1(a,dt,far){const A=AID[a.k],w=a.t,at=x=>w<x&&a.t>=x,o={x:a.x,y:a.y-A.s.height*A.z+8,id:-1},both=!!G.an?.duo;a.t+=dt;if(a.k===1&&a.d!==2){a.t=Math.min(a.t,AIT.give-.02);if(asking())a.w+=dt;if(!far)decide()}
   if(at(0)&&a===G.an){if(both)feat('duo');choir0(a.k);sayMe(both?AID[0].name+' ו'+A.name+' הגיעו!':A.name+' הגיע'+(a.k?'':'ה')+'!',(A.f=A.f||headOf(A.s)).toDataURL(),2600)}if(at(1.7)&&!(both&&a.k))word(o,here().length>1&&A.his||A.hi,'g',a.k?1.1:2.1);
-  if(at(AIT.give)){feat(a.k?'kahas':'tash');if(!far)bless10([a]);fl0(.3);{const T=a.k?offer():A;sayMe(here().length>1?!a.k&&!lifeUp()?T.all2:T.all:!a.k&&!lifeUp()?T.one2:T.one,A.pic.toDataURL(),3600)}}if(at(AIT.give+1))word(o,A.bye,'g',1.8);if(!a.k&&at(WINK.at)){snd0(700,.26,'sine',.08,1900);snd0(800,.2,'sine',.08,1500,.36);snd0(1500,.36,'sine',.07,560,.56)}if(at(TURN.at))noise0(.16,.05);if(at(TURN.say)){word(o,'ביי ביי!','g',1.5);snd0(784,.12,'triangle',.06,988);snd0(988,.18,'triangle',.05,1319,.12)}if(!a.k&&at(KISS.blow)){word(o,'ביי!','g',1.5);snd0(420,.07,'sine',.09,900);noise0(.05,.04);snd0(1200,.12,'sine',.05,1700,.07)}if(!a.k&&at(KISS.blow+KISS.fly))jingle0([1047,1319],.05);if(!a.k&&at(WINK.hit))jingle0([784,988,1319],.06);
+  if(at(AIT.give)){feat(a.k?'kahas':'tash');if(!far)bless10([a]);fl0(.3);{const T=a.k?offer():A;sayMe(here().length>1?!a.k&&!lifeUp()?T.all2:T.all:!a.k&&!lifeUp()?T.one2:T.one,A.pic.toDataURL(),3600)}}if(at(AIT.give+1))word(o,A.bye,'g',1.8);if(!a.k&&at(WINK.at))fairy0();if(at(TURN.at))noise0(.16,.05);if(at(TURN.say)){word(o,'ביי ביי!','g',1.5);snd0(784,.12,'triangle',.06,988);snd0(988,.18,'triangle',.05,1319,.12)}if(!a.k&&at(KISS.blow)){word(o,'ביי!','g',1.5);snd0(420,.07,'sine',.09,900);noise0(.05,.04);snd0(1200,.12,'sine',.05,1700,.07)}if(!a.k&&at(KISS.blow+KISS.fly))jingle0([1047,1319],.05);if(!a.k&&at(WINK.hit))jingle0([784,988,1319],.06);
   if(a.t>=byeOf(a).end&&!far){if(a!==G.an){if(G.an)G.an.duo=null}else if(!a.duo)G.an=null}}
 const asking=()=>G?.an?.k===1&&!G.an.d&&G.an.t>=AIT.give-.1&&!(G.an.duo?.t<PAIRA.ask);
 function decide(){const a=G.an,L=here();a.vt=L.filter(p=>p.kv).length;if(a.d===1){if(a.q>KBN.show&&!a.bye){const g=G;setTimeout(()=>{if(G===g&&mode==='play'&&!a.bye){a.bye=1;a.plus=Math.round(G.score*offer().pc/100);G.score+=a.plus;end()}},0)}return}
