@@ -2787,7 +2787,7 @@ function drawLove(now,a){const t=a.t;if(a.k||t<WINK.at||t>WINK.end)return;const 
     for(let i=0;i<5;i++){const v=(u-i*.17)/1;if(v>0&&v<1)H(x+[-9,8,-2,12,-13][i]+(calm?0:Math.sin(now*5+i*2)*2),y-9-v*24,i%2?1:2,Math.min(v*8,(1-v)*3))}}
   cx.globalAlpha=1}
 /* the way out: after the wave they walk to the door in the upper wall, or to the wall itself, waving all the way, and fade at the end of it. at, v: when and how fast, step: how far one foot goes, legs: how much of the picture is legs. A whole leg goes up, and the line that opens above the other one is filled with its own first row. knee: the fold behind the knee of the leg that is up: the row from the bottom, then [from, width] in each leg */
-const BYE={at:7.5,v:60,step:10,fade:.45,legs:[19,17],knee:[[9,[7,6],[14,5]],[12,[11,7],[19,6]]]},byeOf=a=>{const up=G.doors?.some(d=>d.d==='up'),at=BYE.at+(a.k?0:KISS.more),x=up?W/2:a.x,y=T+(up?-4:4),L=Math.max(1,Math.hypot(x-a.x,y-a.y)),q=clamp((a.t-at)*BYE.v,0,L);return{x:a.x+(x-a.x)*q/L,y:a.y+(y-a.y)*q/L,q,end:at+L/BYE.v}};
+const BYE={at:7.5,v:60,step:10,fade:.45,legs:[19,17]},byeOf=a=>{const up=G.doors?.some(d=>d.d==='up'),at=BYE.at+(a.k?0:KISS.more),x=up?W/2:a.x,y=T+(up?-4:4),L=Math.max(1,Math.hypot(x-a.x,y-a.y)),q=clamp((a.t-at)*BYE.v,0,L);return{x:a.x+(x-a.x)*q/L,y:a.y+(y-a.y)*q/L,q,end:at+L/BYE.v}};
 /* before she goes the tash NCO turns to the player again, bows a little and blows a kiss. more: how much later she leaves because of it. Everything depends on a.t only, so all phones see the same */
 const KISS={from:7.3,bow:7.8,lips:8.05,blow:8.95,back:10.1,till:11.1,fly:1.05,more:3.9};
 let KA2=null;function kissArt(){return KA2||(KA2=NK.map(K=>paint(NS.map((r,y)=>K[y-13]||'.....'+r+'.....'))))}
@@ -2798,7 +2798,7 @@ function drawAid(now,a){if(!a.k&&!store.cz&&a.t>=KISS.from&&a.t<KISS.till){drawK
   /* on the floor they breathe, and when they walk one foot is up and the body goes a little up and down */
   const go=B.q>0,foot=go?Math.floor(B.q/BYE.step)%2:-1,mid=go&&B.q%BYE.step>BYE.step/2,hop=go?mid?1:0:0,sink=!go&&k===1&&!calm&&Math.sin(now*2.6)>.35?1:0,y=Math.round(B.y+8-z),w=Math.round(m.width*A.z*wd),h=m.height,lh=BYE.legs[a.k],X=x-(w>>1),hw=m.width>>1;
   if(z<30)shd(x,B.y+8,Math.round((a.k?17:13)*(1-z/40)*al));if(lt>0)glow(x,y-(h>>1),44,'#ffe9ad',.35*al*lt);cx.globalAlpha=al;cx.imageSmoothingEnabled=false;
-  for(const i of[0,1]){const up=foot===i&&mid?2:0,sx=i*hw,sw=i?m.width-hw:hw,dx=X+Math.round(i*hw*wd),dw=i?w-Math.round(hw*wd):Math.round(hw*wd);if(hop&&!up)cx.drawImage(m,sx,h-lh,sw,1,dx,y-lh-1,dw,1);cx.drawImage(m,sx,h-lh,sw,lh,dx,y-lh-up,dw,lh);if(up){const K=BYE.knee[a.k];cx.fillStyle=a.k?TPAL.g:NPAL.g;cx.fillRect(X+K[i+1][0],y-K[0]-up,K[i+1][1],1)}}
+  for(const i of[0,1]){const up=foot===i&&mid?2:0,sx=i*hw,sw=i?m.width-hw:hw,dx=X+Math.round(i*hw*wd),dw=i?w-Math.round(hw*wd):Math.round(hw*wd);if(hop&&!up)cx.drawImage(m,sx,h-lh,sw,1,dx,y-lh-1,dw,1);cx.drawImage(m,sx,h-lh,sw,lh,dx,y-lh-up,dw,lh)}
   cx.drawImage(m,0,0,m.width,h-lh,X,y-h-hop+sink,w,h-lh);
   if(lt>0){const hy=y-h-6+(calm?0:Math.round(Math.sin(now*3)));cx.globalAlpha=al*lt;cx.fillStyle='#fff3c0';cx.fillRect(x-10,hy-2,20,2);cx.fillRect(x-10,hy+4,20,2);cx.fillStyle='#ffd45e';cx.fillRect(x-14,hy,4,4);cx.fillRect(x+10,hy,4,4)}cx.globalAlpha=1;
   if(!calm&&lt>0&&Math.random()<.5*lt)dust(x+(Math.random()<.5?-1:1)*rnd(24,46),a.y+rnd(-6,12),0,rnd(-46,-18),rnd(.5,1.1),pick(['#fff3c0','#ffd45e',A.c[0]]))}
