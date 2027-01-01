@@ -505,7 +505,7 @@ const LOOK=[
  {h:'curly',br:[1,'flat'],e:'squint',b:'stub jaw',mo:'flat'}, /* Matan: squints until he puts his glasses on */
  {h:'flat',br:[2,'flat'],e:'open',b:'dot',ms:'u',mo:'flat',x:'strap pods'}, /* Bar: a small patch under the lip, AirPods */
  {h:'short',br:[2,'flat'],e:'round',b:'jaw',ms:'b',mo:'flat',x:'chain'}, /* David Yehonatan */
- {h:'short',br:[1,'arch'],e:'open',g:['round','n'],b:'',mo:'grin',x:'blush kip'}, /* Nehorai: thin gold glasses, a black kippah */
+ {h:'buzz',br:[1,'flat'],e:'open',g:['rect','n'],b:'',mo:'grin',x:'blush chain kip'}, /* Nehorai: buzz cut, rectangular gold glasses, a chain, a black kippah */
  {h:'buzz',br:[2,'flat'],e:'open',b:'jaw',ms:'b',mo:'flat'}, /* Ofir: a high forehead */
  {h:'fade',br:[2,'flat'],e:'round',b:'stubjaw chin',ms:'b',mo:'grin'}, /* Aviv */
  {h:'line',br:[1,'angry'],e:'open',b:'',ms:'u',mo:'flat',x:'blush'}, /* Liran: hair combed down, angry eyebrows */
@@ -548,7 +548,7 @@ function headArt(me,d,SK){
   if(q.h==='messy'&&!up){g[0][4]='H';g[0][13]='h';g[1][3]='H'}
   if(q.h==='quiff'&&!up){put(4+o,1,'iHHiHHHh');put(3+o,2,'HHiHHHhHH')}
   if(x.includes('kip')){const z=x.includes('kipz');if(up){put(6,1,'ZZZZZZ');for(let y=2;y<6;y++)put(5,y,'ZZzZZZZZ');put(6,6,'ZZZZZZ');if(z){put(6,1,'zzzzzz');put(6,6,'zzzzzz');for(let y=2;y<6;y++){put(5,y,'z');put(12,y,'z')}}}
-    else if(side){put(4,0,'ZZZZZZ');put(2,1,'ZZzZZZZ');put(1,2,'ZZZZZZ');put(1,3,z?'zzzzz':'ZZZZ');if(z)put(8,1,'z')}else{put(5,0,'ZZzZZZZZ');put(5,1,z?'zzzzzzzz':'ZZZZZZZZ')}}
+    else if(side){put(4,0,'ZZZZZZ');put(2,1,'ZZzZZZZ');put(1,2,'ZZZZZZ');put(1,3,z?'zzzzz':'ZZZZ');if(z)put(8,1,'z')}else if(z){put(5,0,'ZZzZZZZZ');put(5,1,'zzzzzzzz')}else put(7,0,'ZZZZ')}
   if(!up){
     const L=4+o,R=side?13:11,bd=q.b||'',at=(x,y)=>x>=(side?3:0),ring=side?8:5,mx=side?10:7;
     /* beard: first the shadow of one, then the beard itself */
@@ -734,7 +734,7 @@ EY=man({...SK,...fold,H:'#1a1513',h:'#413733',S:'#e3b08a',s:'#bd8662',L:'#f3cda9
  OF=man({...SK,H:'#1d1715',h:'#4d3f37',S:'#d99a76',s:'#b0714f',L:'#eeb994',Q:'#19110e',b:'#38261e',M:'#b7655c',E:'#4a2a18',N:'#8a7448',C:'#66502f',c:'#493820',l:'#86693f',Z:'#2c2114',V:'#37323c',G:'#6a5a34',g:'#4b3f24'},11),
 /* the good bacteria: small and round, with hairs that wave and a smile */
  GERM=[['#6fdc5a','#3fa33a','#c8f7b0'],['#ff8fc4','#d2558f','#ffd3e8'],['#5fd0f0','#2f95bb','#c9f3ff'],['#ffc94a','#d1911a','#fff0b0']].map(([g,d,l])=>[['..d..d..d..','...ggggg...','.dglggggg..','..glkggkgd.','.dgggggggg.','..ggwwwgdd.','...ggggd...','..d..d..d..'],['...d..d..d.','...ggggg...','..glgggggd.','.dglkggkgg.','..gggggggd.','.dggwwwgd..','...ggggd...','.d..d..d...']].map(a=>make(a,{g,d,l,k:'#1b1712',w:'#ffffff'}))),
- NE=man({...SK,H:'#46321f',h:'#6b5040',S:'#f0bd9c',s:'#d0957a',L:'#fcd9bf',P:'#ec9583',Q:'#2c1e16',M:'#cf6f6c',E:'#7d8f8a',n:'#e2bb5c',m:'#c9974a',N:'#ffffff',Z:'#15161c',z:'#3a3d4a',G:'#80693a',g:'#5f4c26',l:'#a08850',Y:'#5a4822',1:'#5d5842',2:'#7f785c',3:'#403c2c',4:'#1b1f33'},10),
+ NE=man({...SK,H:'#46321f',h:'#6b5040',S:'#f0bd9c',s:'#d0957a',L:'#fcd9bf',P:'#ec9583',Q:'#2c1e16',M:'#cf6f6c',E:'#5a3d2a',n:'#e2bb5c',m:'#c9974a',N:'#ffffff',Z:'#15161c',z:'#3a3d4a',G:'#80693a',g:'#5f4c26',l:'#a08850',Y:'#5a4822',1:'#5d5842',2:'#7f785c',3:'#403c2c',4:'#1b1f33'},10),
  EYEX=make(['...........rr','...wwwwww.rr.','..wwwwwwwrrw.','.wwwbbbbrrwww','wwwbbkkrrbwww','wwwbbkrrkbwww','.wwwbrrbbwww.','..wwrrwwwww..','..rr.wwww....','.rr..........'],{w:'#eef8ff',b:'#59b8d8',k:'#15100d',r:'#ff4a55'}),
  PALS=[{H:'#5b3a1c',h:'#7a5230',S:'#e3ab80',s:'#c0855c',L:'#f2c39b'},{H:'#15110f',h:'#2c2320',S:'#6b4129',s:'#4f2e1c',L:'#835437'},{H:'#a8642a',h:'#c9853f',S:'#f0c4a0',s:'#d19a73',L:'#fbd9bd'}].map(p=>man({...SK,...p}));
 /* sauces: change names, colours or messages here; what each one does is in splash() */
