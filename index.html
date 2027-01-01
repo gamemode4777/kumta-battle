@@ -497,38 +497,38 @@ const mix2=(a,b,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1
 const LOOK=[
  {h:'short',br:[1,'flat'],e:'open',b:'',mo:'smile'},
  {h:'curly',br:[1,'flat'],e:'open',g:['round','F'],b:'stub jaw',mo:'smile'}, /* Matan with his glasses on */
- {h:'fringe',br:[1,'flat','q'],e:'open',b:'jaw',ms:'m',mo:'smile',x:'blush'}, /* Israel: a straight fringe, light eyebrows, a reddish beard along the jaw */
- {h:'buzz',br:[1,'flat'],e:'open',g:['round','n'],b:'full',mo:'grin'}, /* Eran: thin round glasses and a short beard */
+ {h:'line',br:[1,'flat','q'],e:'open',b:'jaw',ms:'m',mo:'smile',x:'blush'}, /* Israel: a straight fringe, light eyebrows, a reddish beard along the jaw */
+ {h:'buzz',br:[1,'flat'],e:'open',g:['round','n'],b:'stub jaw',ms:'b',mo:'grin'}, /* Eran: thin round glasses and a short beard */
  {h:'short',br:[1,'flat'],e:'round',b:'',mo:'smile',x:'chain'}, /* Pantia: clean-shaven, a silver chain */
- {h:'fade',br:[2,'flat'],e:'round',b:'jaw',ms:'b',mo:'grin'}, /* Franpas: shaved sides and a big smile */
- {h:'short',br:[2,'flat'],e:'round',b:'goat',mo:'flat',x:'strap'}, /* Eyal: a goatee with clean cheeks, the Isuf beret on his shoulder */
+ {h:'fade',br:[2,'flat'],e:'round',b:'stubjaw',ms:'u',mo:'grin'}, /* Franpas: shaved sides and a big smile */
+ {h:'buzz',br:[2,'flat'],e:'round',b:'goat',mo:'flat',x:'strap'}, /* Eyal: a goatee with clean cheeks, the Isuf beret on his shoulder */
  {h:'curly',br:[1,'flat'],e:'squint',b:'stub jaw',mo:'flat'}, /* Matan: squints until he puts his glasses on */
- {h:'short',br:[2,'flat'],e:'half',b:'dot',ms:'b',mo:'flat',x:'strap stud'}, /* Bar: sleepy eyes, a small patch under the lip, earrings */
+ {h:'flat',br:[2,'flat'],e:'half',b:'dot',ms:'u',mo:'flat',x:'strap stud'}, /* Bar: sleepy eyes, a small patch under the lip, earrings */
  {h:'short',br:[2,'flat'],e:'round',b:'jaw',ms:'b',mo:'flat',x:'chain'}, /* David Yehonatan */
  {h:'short',br:[1,'arch'],e:'open',g:['round','n'],b:'',mo:'grin',x:'blush kip'}, /* Nehorai: thin gold glasses, a black kippah */
  {h:'buzz',br:[2,'flat'],e:'open',b:'jaw',ms:'b',mo:'flat'}, /* Ofir: a high forehead */
  {h:'fade',br:[2,'flat'],e:'round',b:'stubjaw chin',ms:'b',mo:'grin'}, /* Aviv */
- {h:'bangs',br:[1,'angry'],e:'open',b:'dot',ms:'b',mo:'flat',x:'blush'}, /* Liran: hair combed down, angry eyebrows */
- {h:'buzz',br:[2,'flat'],e:'open',b:'full',ms:'b',mo:'flat',tall:1}, /* Hiham: the tallest, a shaved head, a full moustache */
- {h:'thick',br:[2,'flat'],e:'half',b:'stub jaw',ms:'b',mo:'grin'}, /* Ryan: thick hair, half closed eyes */
- {h:'fringe',br:[1,'arch'],e:'open',b:'',mo:'grin',x:'blush'}, /* Nitzan: a clean face */
- {h:'buzz',br:[2,'flat'],e:'open',b:'goat jaw',mo:'flat',x:'kipz'}, /* Uri: a kippah with a silver edge, a moustache that meets the beard */
+ {h:'line',br:[1,'angry'],e:'open',b:'',ms:'u',mo:'flat',x:'blush'}, /* Liran: hair combed down, angry eyebrows */
+ {h:'buzz',br:[2,'flat'],e:'open',b:'stub chin',ms:'b',mo:'flat',tall:1}, /* Hiham: the tallest, a shaved head, a full moustache */
+ {h:'line',br:[2,'flat'],e:'half',b:'stubjaw chin',ms:'b',mo:'grin'}, /* Ryan: thick hair, half closed eyes */
+ {h:'line',br:[1,'arch'],e:'open',b:'',mo:'grin',x:'blush'}, /* Nitzan: a clean face */
+ {h:'buzz',br:[2,'flat'],e:'open',b:'stubjaw goat',mo:'flat',x:'kipz'}, /* Uri: a kippah with a silver edge, a moustache that meets the beard */
  {h:'fringe',br:[1,'flat'],e:'open',g:['rect','n'],b:'stub',mo:'grin'}, /* Rotem: thin rectangular glasses */
- {h:'jag',br:[2,'flat'],e:'open',b:'jaw',ms:'b',mo:'flat'}, /* Asif: a jagged fringe, very thick eyebrows */
- {h:'buzz',br:[1,'arch'],e:'round',b:'jaw',ms:'b',mo:'grin'}, /* Avi: big round eyes */
+ {h:'crop',br:[2,'flat'],e:'open',b:'jaw',ms:'b',mo:'flat',x:'chain'}, /* Asif: a jagged fringe, very thick eyebrows */
+ {h:'buzz',br:[1,'arch'],e:'round',b:'jaw',ms:'u',mo:'grin'}, /* Avi: big round eyes */
  {h:'flat',br:[2,'flat'],e:'half',b:'',ms:'b',mo:'grin'}, /* Akalu: a small moustache, a big smile */
  {h:'messy',br:[2,'flat'],e:'open',b:'',ms:'b',mo:'smile',x:'stud'}, /* Shay: messy hair, an earring */
- {h:'jag',br:[1,'flat'],e:'open',g:['rect','n'],b:'chin',ms:'b',mo:'flat'}, /* Or: thin black glasses, a beard on the chin only */
+ {h:'crop',br:[1,'flat'],e:'open',g:['rect','n'],b:'chin',ms:'b',mo:'flat'}, /* Or: thin black glasses, a beard on the chin only */
  {h:'quiff',br:[1,'flat'],e:'open',g:['thick','n'],b:'',mo:'lips',x:'blush buds'}, /* Barzi: thick black glasses, full lips, white earphones */
  {h:'fade',br:[2,'flat'],e:'open',b:'jaw',ms:'t',mo:'flat'}, /* Pinto: a short crop with a straight line */
  {h:'quiff',br:[1,'flat'],e:'open',g:['round','n'],b:'full',ms:'b',mo:'flat'}, /* Maor: hair combed up, thin metal glasses, a full black beard */
- {h:'buzz',br:[1,'flat'],e:'open',b:'goat',mo:'flat',x:'blush'}, /* Alex: a blond buzz cut, blue eyes */
+ {h:'buzz',br:[1,'flat'],e:'open',b:'goat',ms:'b',mo:'flat',x:'blush'}, /* Alex: a blond buzz cut, blue eyes */
  {h:'short',br:[2,'flat'],e:'smile',b:'full',mo:'grin',x:'blush'}, /* Lior: eyes that close when he smiles */
  {h:'short',br:[2,'flat'],e:'open',b:'jaw',ms:'b',mo:'smile'}, /* Yehonatan */
- {h:'short',br:[3,'flat'],e:'open',b:'stub chin',ms:'b',mo:'smile'}, /* Yaron: very thick eyebrows, a soft beard on the chin */
+ {h:'short',br:[2,'flat'],e:'open',b:'stub chin',ms:'b',mo:'smile'}, /* Yaron: very thick eyebrows, a soft beard on the chin */
  {fat:1}],
  /* down to which row the hair goes, for every column from 1 to 16 */
- HAIR={short:'6543222222223456',fringe:'6554444444444556',curly:'7654434334344567',buzz:'5443322222233445',fade:'5432222222222345',bangs:'6555454455454556',thick:'7654332323334567',jag:'6543423324323456',flat:'5422222222222245',messy:'6645354435453466',quiff:'5433222222233345'},
+ HAIR={line:'6543333333333456',crop:'6543343334334456',short:'6543222222223456',fringe:'6554444444444556',curly:'7654434334344567',buzz:'5443322222233445',fade:'5432222222222345',bangs:'6555454455454556',thick:'7654332323334567',jag:'6543423324323456',flat:'5422222222222245',messy:'6645354435453466',quiff:'5433222222233345'},
  /* the head, from the top down: first and last column */
  SKULL=[[5,12],[4,13],[3,14],[2,15],[2,15],[2,15],[1,16],[1,16],[1,16],[2,15],[2,15],[3,14],[4,13],[6,11]];
 function headArt(me,d,SK){
@@ -564,7 +564,7 @@ function headArt(me,d,SK){
     const mo=q.mo;if(mo==='grin'){put(mx-1,11,'MWWWWM');put(mx,12,'MMMM')}else if(mo==='lips'){put(mx,11,'MMMM');put(mx,12,'mmmm')}else if(mo==='smile'){put(mx-1,11,'MMMMMM');if(!q.ms){put(mx-1,10,'M');put(mx+4,10,'M');put(mx-1,11,'.MMMM.');g[11][mx-1]=g[11][mx+4]='S'}}else put(mx,11,'MMMM');
     /* eyes and eyebrows */
     for(const[X,i]of[[L,0],[R,1]]){const e=q.e,I=side?'WEK':'WKW',J=side?'WEK':'WEW';
-      if(e==='round'){put(X,6,'WWW');put(X,7,I);put(X,8,J)}else if(e==='half'){put(X,6,'ddd');put(X,7,'sss');put(X,8,I)}else if(e==='squint'){put(X,6,'ddd');put(X,7,I);put(X,8,'sss')}else if(e==='smile'){put(X,6,'.d.');put(X,7,'KKK');put(X,8,'K.K')}else{put(X,6,'ddd');put(X,7,I);put(X,8,J)}
+const ir=SK.E?'E':'Δ';put(X,6,e==='round'||e==='open'?'.d.':'ddd');if(e==='smile'){put(X,7,'KKK');put(X,8,'K.K')}else if(e==='squint'){put(X,7,side?'ΩΩ'+ir:'Ω'+ir+'Ω');put(X,8,'ddd')}else if(e==='half'){put(X,7,'sss');put(X,8,side?'ΩΩ'+ir:'Ω'+ir+'Ω')}else{put(X,7,'ΩΔΔ');put(X,8,'ΩEE')}
       const[n,sh,c='Q']=q.br,B=c.repeat(4),bx=X-(i?0:1);if(sh==='angry'){put(bx,5,i?'.ccc'.replace(/c/g,c):'ccc.'.replace(/c/g,c));put(i?X:X+1,6,c+c)}else if(sh==='arch'){put(X,5,c.repeat(3));put(i?X+3:X-1,6,c)}else{put(bx,5,B);if(n>1)put(i?bx:bx+1,4,c.repeat(3));if(n>2){put(bx,6,B)}}
       if(q.g){const[t,k]=q.g,w=k.repeat(5);put(X-1,6,t==='round'?'.'+k.repeat(3)+'.':w);for(const y of[7,8]){put(X-1,y,k);put(X+3,y,k)}put(X-1,9,t==='thick'?w:t==='rect'?w:'.'+k.repeat(3)+'.');if(t==='thick')put(X-1,6,w)}}
     if(q.g){const k=q.g[1];put(side?11:8,7,side?k:k+k);if(side)put(4,7,k+k);else{put(2,7,k);put(15,7,k)}}
@@ -618,7 +618,7 @@ const CROWN=make(['........pp........','p...p..pppp..p...p','pp.ppp.pppp.ppp.pp'
  KICK=['.........CClCCCCcCCCSS........','..........CClCCCCcCC..........','.........SCClCCCCcCS..........','.........SBBBBYBBBGGGGGGGGBBB.','...........GGGGGGGGGGGGGGGGBBB','...........GGGGg...........BB.','..........GGGg................','.........GGGg.................','..........BBBB................','............BB................'];
 const fit=(M,o)=>!o||!M.src?M:(M.fits=M.fits||[])[o]||(M.fits[o]=Object.assign(man(...M.src,o),{hat:M.hat,hats:M.hats}));
 function man(SK,me=0,ob=0){const MT={src:[SK,me],wide:LOOK[me].fat?4:2,hw:HALF(me)},o=ob&15,bt=ob>>4,BC=BOOTS[bt]?.c,Z=SK.S,b0=SK.b||SK.H;
-  const P={...SK,...TAGP,...fold,...SUIT[0].p,...SUIT[o].p,B:'#2a211b','Ѣ':'#4d4038',...BC?{'Ѡ':BC[0],'Ѣ':BC[1]}:{},d:mix2(Z,SK.s,.5),i:mix2(SK.h,'#ffffff',.12),j:mix2(SK.H,'#000000',.35),f:mix2(SK.H,Z,.45),F:'#dce6e9',u:SK.u||mix2(Z,b0,.36),v:mix2(b0,'#000000',.25),K:'#15100d',E:SK.E||'#4a2c1c',Q:SK.Q||SK.H,I:'#f4f8fa',N:'#e6ecf0',W:'#fffaf2',M:SK.M,m:SK.m||SK.M};
+  const P={...SK,...TAGP,...fold,...SUIT[0].p,...SUIT[o].p,B:'#2a211b','Ѣ':'#4d4038',...BC?{'Ѡ':BC[0],'Ѣ':BC[1]}:{},d:mix2(Z,SK.s,.5),i:mix2(SK.h,'#ffffff',.12),j:mix2(SK.H,'#000000',.35),f:mix2(SK.H,Z,.45),F:'#dce6e9',u:SK.u||mix2(Z,b0,.36),v:mix2(b0,'#000000',.25),K:'#15100d',E:SK.E||'#4a2c1c',Q:SK.Q||SK.H,I:'#f4f8fa',N:'#e6ecf0',W:'#fffaf2','Ω':mix2('#fff6ea',Z,.16),'Δ':mix2(SK.E||'#4a2c1c','#15100d',.5),M:SK.M,m:SK.m||SK.M};
   const join=g=>g.map(r=>r.join(''));
   for(const d of['down','up','side']){const h=join(headArt(me,d,SK));
     for(let f=0;f<3;f++){MT[d+f]=make([...h,...bodyArt(me,o,d,f,bt,1)],P);MT['k'+d+f]=make([...h,...bodyArt(me,o,d,f,bt,0)],P)}
