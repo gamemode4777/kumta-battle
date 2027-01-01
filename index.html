@@ -503,7 +503,7 @@ const LOOK=[
  {h:'fade',br:[2,'flat'],e:'round',b:'stubjaw',ms:'u',mo:'grin'}, /* Franpas: shaved sides and a big smile */
  {h:'buzz',br:[2,'flat'],e:'round',b:'goat',mo:'flat',x:'strap'}, /* Eyal: a goatee with clean cheeks, the Isuf beret on his shoulder */
  {h:'curly',br:[1,'flat'],e:'squint',b:'stub jaw',mo:'flat'}, /* Matan: squints until he puts his glasses on */
- {h:'flat',br:[2,'flat'],e:'half',b:'dot',ms:'u',mo:'flat',x:'strap'}, /* Bar: sleepy eyes, a small patch under the lip */
+ {h:'flat',br:[2,'flat'],e:'half',b:'dot',ms:'u',mo:'flat',x:'strap pods'}, /* Bar: sleepy eyes, a small patch under the lip, AirPods */
  {h:'short',br:[2,'flat'],e:'round',b:'jaw',ms:'b',mo:'flat',x:'chain'}, /* David Yehonatan */
  {h:'short',br:[1,'arch'],e:'open',g:['round','n'],b:'',mo:'grin',x:'blush kip'}, /* Nehorai: thin gold glasses, a black kippah */
  {h:'buzz',br:[2,'flat'],e:'open',b:'jaw',ms:'b',mo:'flat'}, /* Ofir: a high forehead */
@@ -517,9 +517,9 @@ const LOOK=[
  {h:'crop',br:[2,'flat'],e:'open',b:'jaw',ms:'b',mo:'flat',x:'chain'}, /* Asif: a jagged fringe, very thick eyebrows */
  {h:'buzz',br:[1,'arch'],e:'round',b:'jaw',ms:'u',mo:'grin'}, /* Avi: big round eyes */
  {h:'flat',br:[2,'flat'],e:'half',b:'',ms:'b',mo:'grin'}, /* Akalu: a small moustache, a big smile */
- {h:'messy',br:[2,'flat'],e:'open',b:'',ms:'b',mo:'smile'}, /* Shay: messy hair */
+ {h:'messy',br:[2,'flat'],e:'open',b:'',ms:'b',mo:'smile',x:'pods'}, /* Shay: messy hair, AirPods */
  {h:'crop',br:[1,'flat'],e:'open',g:['rect','n'],b:'chin',ms:'b',mo:'flat'}, /* Or: thin black glasses, a beard on the chin only */
- {h:'quiff',br:[1,'flat'],e:'open',g:['thick','n'],b:'',mo:'lips',x:'blush'}, /* Barzi: thick black glasses, full lips */
+ {h:'quiff',br:[1,'flat'],e:'open',g:['thick','n'],b:'',mo:'lips',x:'blush pods'}, /* Barzi: thick black glasses, full lips, AirPods */
  {h:'fade',br:[2,'flat'],e:'open',b:'jaw',ms:'t',mo:'flat'}, /* Pinto: a short crop with a straight line */
  {h:'quiff',br:[1,'flat'],e:'open',g:['round','n'],b:'full',ms:'b',mo:'flat'}, /* Maor: hair combed up, thin metal glasses, a full black beard */
  {h:'buzz',br:[1,'flat'],e:'open',b:'goat',ms:'b',mo:'flat',x:'blush'}, /* Alex: a blond buzz cut, blue eyes */
@@ -568,7 +568,8 @@ const ir=SK.E?'E':'Δ';put(X,6,e==='round'||e==='open'?'.d.':'ddd');if(e==='smil
       const[n,sh,c='Q']=q.br,B=c.repeat(4),bx=X-(i?0:1);if(sh==='angry'){put(bx,5,i?'.ccc'.replace(/c/g,c):'ccc.'.replace(/c/g,c));put(i?X:X+1,6,c+c)}else if(sh==='arch'){put(X,5,c.repeat(3));put(i?X+3:X-1,6,c)}else{put(bx,5,B);if(n>1)put(i?bx:bx+1,4,c.repeat(3));if(n>2){put(bx,6,B)}}
       if(q.g){const[t,k]=q.g,w=k.repeat(5);put(X-1,6,t==='round'?'.'+k.repeat(3)+'.':w);for(const y of[7,8]){put(X-1,y,k);put(X+3,y,k)}put(X-1,9,t==='thick'?w:t==='rect'?w:'.'+k.repeat(3)+'.');if(t==='thick')put(X-1,6,w)}}
     if(q.g){const k=q.g[1];put(side?11:8,7,side?k:k+k);if(side)put(4,7,k+k);else{put(2,7,k);put(15,7,k)}}
-}
+/* AirPods: the bud in the ear and its short stem */
+    if(x.includes('pods')){if(side){put(3,8,'II');put(4,9,'I');put(4,10,'N')}else{put(1,8,'I');put(2,9,'I');put(16,8,'I');put(15,9,'N')}}}
   /* the red headband of the kung fu */
   if(SK.D){put(0,3,'D'.repeat(18));put(0,4,up?'DDDDDDDDXXDDDDDDDD':'D'.repeat(18));if(up){put(7,5,'XX');put(6,6,'XX');put(10,6,'X')}}
   return g}
