@@ -693,7 +693,9 @@ EY=man({...SK,...fold,H:'#1a1513',h:'#413733',S:'#e3b08a',s:'#bd8662',L:'#f3cda9
  PALM=make(['....hh.........','....hh.hh......','.hh.hh.hh......','.hh.hh.hh.hh...','.hh.hh.hh.hh...','.hh.hh.hh.hh...','.hhhhhhhhhhh.hh','.hhhyyyyyhhhhhh','.hyyhhhhyyhhhh.','.hhhhhyyyhhhh..','.hhyyyhhhhhh...','..hhhhhhhhh....','...sssssss.....'],{h:'#eebc94',s:'#c08a62',y:'#d9562a'}),
  PALMS=['r','y'].map(k=>make(['...h.......','.h.h.h.....','.h.h.h.h...','.h.h.h.h...','.hhhhhhh.h.','.hyyyyyhhh.','.yhhhhyyh..','.hhyyyhhh..','..yhhhhh...','...sssss...'].map((q,i)=>k==='r'?q.replace(/y/g,(m,x)=>(x+i)%3?'r':'h'):q),{h:'#f0c39c',s:'#c08a62',y:'#ffd23c',r:'#d3202a'})),
  MOOD=[['#c9a6ff','.kkkkk.'],['#ffd45e','.k...k.']].map(([c,m],i)=>make(['..ccccc..','.ccccccc.','cckcccKcc'.replace('K','k'),'cckcccKcc'.replace('K','k'),'ccccccccc',i?'ckccccckc':'cccckkccc',i?'cckcccKcc'.replace('K','k'):'cckkcckcc',i?'.cckkkcc.':'.ccccccc.','..ccccc..'],{c,k:'#2b1d14'}).toDataURL()),
-/* Or's button: somebody who sleeps */
+/* Asif's button: the sheet and the pencil that come out when somebody builds */
+ BLUEP=make(['.............rr..','............orrr.','bbbbbbbbbbboyorr.','bBBBwBBBBBoyyyo..','bBBBwBBBBoyyyo...','bwwwwwwwoyyyobb..','bBBBwBBoyyyoBBb..','bBBBwBoyyyoBBBb..','bBBBwBcyyowBBBb..','bwwwwwccowwwwwb..','bBBBwBkcBBwBBBb..','bBBBwBBBBBwBBBb..','bBBBwBBBBBwBBBb..','bwwwwwwwwwwwwwb..','bbbbbbbbbbbbbbb..'],{b:'#1c5fc0',B:'#2f8df0',w:'#a9d6ff',r:'#ff8fa0',o:'#e39a1c',y:'#ffd45e',c:'#f3d9a8',k:'#1b1712'}),
+ /* Or's button: somebody who sleeps */
  NAP=make(['...........zzzzz.','..............z..','......zzz....z...','........z...z....','.......z...zzzzz.','......zzz........','..hhhh...........','.hhssss..bbbbb...','.hsskks.bBbbbbbb.','.hsssssbbBbbbbbbb','wwwsssBbbbBbbbBbb','wwwwwwBBBBBBBBBBB','ppppppppppppppppp','PPPPPPPPPPPPPPPPP','.pp...........pp.'],{z:'#bfe9ff',h:'#2a1c14',s:'#eab38c',k:'#5a3424',w:'#fffaf2',b:'#3fb4e6',B:'#23759c',p:'#a06a38',P:'#6d4523'}),
 /* Yaron's tefillin: the one for the button, and the small one that is put on a head */
  TFN=make(['.....kkkkkk.....','.....kKKKKk.....','.....kKwwKk.....','.....kKkkKk.....','...kkkkkkkkkk...','...kbbbbbbbbk...','..ss........ss..','.ss..........ss.','.s............s.','.ss..........ss.','..sss......sss..','....ssssssss....','......s..s......','.....ss..ss.....'],{k:'#1a1714',K:'#3c3630',w:'#f0c850',b:'#5a4a3c',s:'#2c2620'},'#d8b45a'),
@@ -852,7 +854,7 @@ const CHARS=[
   {id:'nitzan',role:'sup',name:'ניצן',m:NI,ult:'שכחתי!',uk:'חזרה',ready:'שכחתי את הכומתה! לוחצים עליה',about:'מחזיר את כולם חדר אחורה, ומציל ממוות פעם אחת',icon:FORG.toDataURL(),shot:'hat'},
   {id:'uri',role:'sup',name:'אורי',m:UR,ult:'תפילה',ready:'זמן תפילה! לוחצים על בית הכנסת',about:'פותח בית כנסת לכל הצוות: אוכלים, מתפללים ומתכננים',icon:SYN.toDataURL(),shot:'slip'},
   {id:'rotem',role:'atk',name:'רותם',m:RTM,ult:'הנחתות',ready:'המחבט מוכן! לוחצים עליו',about:'עובר לפינג פונג, וההנחתות מעיפות את האויבים',icon:BAT.toDataURL(),shot:'knife'},
-  {id:'asif',role:'atk',name:'אסיף',m:AF,ult:'ניינטיז',ready:'ניינטיז מוכן! לוחצים על הרמפה',about:'בונה ניינטיז לגובה. למעלה לא פוגעים בו, והיריות שלו חזקות',icon:RAMP.toDataURL(),shot:'shesh'},
+  {id:'asif',role:'atk',name:'אסיף',m:AF,ult:'ניינטיז',ready:'ניינטיז מוכן! לוחצים על הדף והעיפרון',about:'בונה ניינטיז לגובה. למעלה לא פוגעים בו, והיריות שלו חזקות',icon:BLUEP.toDataURL(),shot:'shesh'},
   {id:'avi',role:'atk',name:'אבי',m:AV2,ult:'ביגי',ready:'ביגי מוכן! לוחצים וצועקים',about:'צועק ביגייייי, ומישהו נופל מהשמיים. בום ענק',icon:COMET.toDataURL(),shot:'injera'},
   {id:'akalu',role:'sup',name:'אקאלו',m:AK4,ult:'אמהרית',ready:'אמהרית מוכנה! לוחצים על הבועה',about:'מדבר אמהרית: האויבים מתבלבלים והצוות מתחזק. אבי ופאנטיה מבינים, ומקבלים כפול',icon:AMI.toDataURL(),shot:'injera'},
   {id:'shay',role:'sup',name:'שי',m:SHY,ult:'כף יד',ready:'אפשר לקרוא עתיד! לוחצים על כף היד',about:'קורא בכף היד לכל החדר: האויבים נפגעים וקופאים, והחברים מתרפאים ומתחזקים',icon:PALM.toDataURL(),shot:'die'},
@@ -1412,7 +1414,7 @@ function smashed(e,s){const l=Math.hypot(s.vx,s.vy)||1,x=s.vx/l,y=s.vy/l;ring(e.
    Up there nothing hits him (in one against one he takes `cut` of the hurt), his shots fly over everything and get stronger with every floor (`up`) and go through `pi` enemies, `far` times as far, and enemies' shots stop at the walls, so friends can hide behind them. At the end it falls on whoever is within `fall`.
    d and b: a floor, for an enemy and for a boss, e: the fall. p.nt: time left, p.nl: floors */
 const NIN={t:7.4,step:.6,vs:4,vstep:.5,max:4,R:15,H:11,wave:62,vwave:44,fall:78,vfall:54,d:6,b:1.6,e:2.4,up:.5,pi:1,far:2.3,vup:.1,cut:.4,push:170,vpush:330};
-function ninety(p){if(!foes().length)return;p.ult=0;if(p===G.p)meter();p.nt=G.vs?NIN.vs:NIN.t;p.nl=0;p.mx=p.my=0;say(who(p)+' בונה ניינטיז!',RAMP.toDataURL(),1700)}
+function ninety(p){if(!foes().length)return;p.ult=0;if(p===G.p)meter();p.nt=G.vs?NIN.vs:NIN.t;p.nl=0;p.mx=p.my=0;say(who(p)+' בונה ניינטיז!',BLUEP.toDataURL(),1700)}
 const PLANK=['#cf9350','#8d5a2c','#ffe0a3','#a96f38'];
 function slab(p,R,k){const pw=1+(G.up.dmg+lvl(p,'dmg'))*.32;for(const e of foes()){if(!(e.hp>0)||e.born>0||e.z>8)continue;const x=e.x-p.x,y=e.y-p.y,l=Math.hypot(x,y)||1;if(l-e.r>R)continue;const bs=e.k==='boss';
     if(e.pl){e.hp-=k*1.2;knock(e.pl,x/l*NIN.vpush*.6,y/l*NIN.vpush*.6);continue}const h=(bs?NIN.b:NIN.d)*k*pw;e.hp-=h;e.hit=.13;txt(e.x,e.y-12,''+Math.max(1,Math.round(h)),'#ffd45e',1);const w=(G.vs?NIN.vpush:NIN.push)*(bs?.35:1);e.kx=x/l*w;e.ky=y/l*w;if(!bs)e.vx=e.vy=0,e.t=Math.max(e.t,.4)}}
