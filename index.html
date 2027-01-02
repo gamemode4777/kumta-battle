@@ -569,14 +569,14 @@ const BERETS=[
 const OPEN=BERETS.filter(b=>!b.secret),POOL=BERETS.filter(b=>!b.from),LUCKY=.0005;
 
 /* ---------- sprites ---------- */
+/* the colour as a number of four bytes, and -1 for anything that is not # and digits */
+const HEXN=new Map,hexN=c=>{let v=HEXN.get(c);if(v!==undefined)return v;let h=typeof c==='string'&&/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(c)?c.slice(1):'';if(h&&h.length<5)h=h.replace(/./g,'$&$&');v=h?((h.length>6?parseInt(h.slice(6),16):255)<<24|parseInt(h.slice(4,6),16)<<16|parseInt(h.slice(2,4),16)<<8|parseInt(h.slice(0,2),16))>>>0:-1;HEXN.set(c,v);return v};
+/* hundreds of pictures are made here before the game opens, so it writes the pixels itself. 0 is an empty pixel */
 function make(rows,pal,line='#1b1712'){
-  const w=Math.max(...rows.map(r=>r.length))+2,h=rows.length+2,c=document.createElement('canvas');c.width=w;c.height=h;
-  const g=c.getContext('2d'),on=(x,y)=>{const k=rows[y]?.[x];return k&&k!=='.'&&k!==' '};
-  /* neighbours of one colour are painted together, and that is most of the time that the game needs to open */
-  for(let y=-1;y<=rows.length;y++){let q=null,a=0;for(let x=-1;x<w;x++){
-    const k=x===w-1?null:on(x,y)?pal[rows[y][x]]||'#f0f':line&&(on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1))?line:null;
-    if(k!==q){if(q){g.fillStyle=q;g.fillRect(a+1,y+1,x-a,1)}q=k;a=x}}}
-  return c}
+  const n=rows.length,w=Math.max(...rows.map(r=>r.length))+2,h=n+2,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d'),I=g.createImageData(w,h),D=new Uint32Array(I.data.buffer),L=line?hexN(line):0,K={},odd=[];
+  for(let y=0;y<n;y++){const r=rows[y];for(let x=0;x<r.length;x++){const k=r[x];if(k==='.'||k===' ')continue;let v=K[k];if(v===undefined){v=hexN(pal[k]||'#f0f');K[k]=v}const a=(y+1)*w+x+1;if(v===-1){odd.push([x,y,pal[k]]);D[a]=1}else D[a]=v||1}}
+  if(L){const o=[];for(let y=0;y<h;y++)for(let x=0;x<w;x++){const a=y*w+x;if(!D[a]&&(x>0&&D[a-1]||x<w-1&&D[a+1]||y>0&&D[a-w]||y<h-1&&D[a+w]))o.push(a)}if(L>0)for(const a of o)D[a]=L;else for(const a of o)odd.push([a%w-1,(a/w|0)-1,line])}
+  for(const[x,y]of odd)D[(y+1)*w+x+1]=0;g.putImageData(I,0,0);for(const[x,y,q]of odd){g.fillStyle=q;g.fillRect(x+1,y+1,1,1)}return c}
 const SHOUT=['..wwwwwwwwww..','.wwwwwrrwwwww.','wwwwwwrrwwwwww','wwwwwwrrwwwwww','wwwwwwrrwwwwww','wwwwwwrrwwwwww','wwwwwwwwwwwwww','.wwwwwrrwwwww.','..wwwwrrwwww..','....www.......','...ww.........'];
 function white(s){const c=document.createElement('canvas');c.width=s.width;c.height=s.height;const g=c.getContext('2d');g.drawImage(s,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,99,99);return c}
 const BR=['...cccccccc.....','.cllllcccccccc..','.clcccccccccccc.','cccccccccccccddd','ccccccccccccdddd','bbbbbbbbbbbb.ddd'];
