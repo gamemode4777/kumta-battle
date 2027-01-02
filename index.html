@@ -986,7 +986,7 @@ const BROOM=make(['..n..','..n..','..n..','..n..','..n..','..n..','..n..','.rrr.
  /* his cadets: they run through the room in files */
  CDT=[['..G.GG.','.BB..BB'],['..GGG..','...BB..']].map(l=>make(['..hhhh.','.hhhhhh','..SSSK.','..SSSS.','.GGGGG.','SGGGGGS','.gGGGg.',...l],{h:'#5d6b3a',S:'#d09a70',K:'#17120f',G:'#7d7549',g:'#5d5635',B:'#1d1814'})),
  BOSSES=[
-  {id:'cmd',name:'המפקד',sub:'ששש... שקט בתורים.',c:'#b0202f',hp:80,r:14,foot:21,lines:['המפקד: מי אישר לך לנוח?!','המפקד: כולם אחריי!','המפקד: שקט מוחלט!']},
+  {id:'cmd',name:'המפקד',sub:'ששש... שקט בטורים.',c:'#b0202f',hp:80,r:14,foot:21,lines:['המפקד: מי אישר לך לנוח?!','המפקד: כולם אחריי!','המפקד: שקט מוחלט!']},
   {id:'sgt',name:'הסמל',sub:'אצלו יש משמעת ברזל.',c:'#2f7d3a',hp:150,r:18,foot:25,lines:['הסמל: מי לא התגלח היום?!','הסמל: עשרים שכיבות סמיכה, עכשיו!','הסמל: מי אמר לך לשבת?!']},
   {id:'mp',name:'המ״צ',sub:'הכומתה שלה משופצרת. שלך באקום.',c:'#2456b8',hp:155,r:13,foot:25,lines:['המ״צ: תראה חוגר!','המ״צ: פטור זקן?','המ״צ: פטור שיער?','המ״צ: אתה בדו״ח!','המ״צ: מי הרשה לך לזוז?!']},
   {id:'jimmy',name:'ג׳ימי הרס״ר',sub:'הבסיס שלו. החוקים שלו.',c:'#e08a1c',hp:225,r:18,foot:25,lines:['ג׳ימי: מי זרק פה בדל?!','ג׳ימי: אצלי הכול מבריק!','ג׳ימי: בוא הנה, חייל!']},
@@ -2228,7 +2228,7 @@ function bossAI(e,dt,p,dx,dy,d){const jim=e.B.id==='jimmy',mk=e.B.id==='mk';team
     if(e.t<=0&&!(e.mq>0)&&!e.sp){const L=G.vs?[0,1,3,4]:rage?[0,5,1,2,3,4]:[0,1,2,3,4],m=L[e.m=((e.m??-1)+1)%L.length];e.t=G.vs?2.2:rage?1:1.5;
       if(m===0||m===3){e.arc=m===3;e.mq=G.vs?1:rage?4:3;e.mt=.25;if(m===0)say(pick(B.lines),null,1300)}
       if(m===1){e.sp={t:rage?2.6:2,c:.2,a:rnd(6.28),s:pick([-1,1]),n:G.vs?3:rage?7:6,k:'tr',d:.075,v:66,i:.17};snd(200,.8,'sine',.06,420)}
-      if(m===2){e.aim={t:SINK.t,a:0,fan:4,lk:e.hp};say('המפקד: ששש... שקט בתורים!',null,1300);snd(300,.5,'sine',.08,50);puff(e.x,e.y+10,['#6b5138','#a98a62'],24,90)}
+      if(m===2){e.aim={t:SINK.t,a:0,fan:4,lk:e.hp};say('המפקד: ששש... שקט בטורים!',null,1300);snd(300,.5,'sine',.08,50);puff(e.x,e.y+10,['#6b5138','#a98a62'],24,90)}
       if(m===4){if(G.en.length<5)for(const o of rage&&!G.vs?[-22,0,22]:[-16,16])G.nw=[...(G.nw||[]),[clamp(e.x+o,24,W-24),e.y]];say(pick(B.lines),null,1300)}
       if(m===5){if(lasers(e))e.t=.3;else{e.aim=ray(e,p,1,.55);say('המפקד: אני רואה אותך!',null,1200)}}}}
   /* The sergeant fights like Ultra Greed, only without the money: what he has is discipline. The board over his head decides what comes: tires that roll around the room, marks that blow up, or recruits. He kicks whoever comes
