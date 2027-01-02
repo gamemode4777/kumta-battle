@@ -4600,13 +4600,14 @@ $('inv').onclick=async()=>{const url=(location.protocol==='file:'||location.host
 /* a song that a player once chose from his own phone is deleted: that setting is gone */
 try{indexedDB.deleteDatabase('kumta-song')}catch(e){}
 {/* the song of the game (song.mp3): only in the first screen and in the waiting rooms. It goes through the same sound as the game, because an iPhone ignores the volume of an audio element.
-    After the sound of a character it goes on from where it stopped, after a fight it starts again */
- const VOL=.35;let buf=null,busy=false,on=null,pos=0;
+    After the sound of a character it goes on from where it stopped, after a fight it starts again.
+    VOL: nothing else is heard in these screens, so low settings have to be really quiet: under the middle of the slider it falls faster than in the fights */
+ const VOL=()=>.22*Math.min(MUS(),MUS()**1.6);let buf=null,busy=false,on=null,pos=0;
  const load=async()=>{busy=true;try{const a=await fetch('song.mp3?v=1');if(!a.ok)throw a.status;const b=await a.arrayBuffer();buf=await new Promise((ok,no)=>ac.decodeAudioData(b,ok,no));busy=false}catch(e){setTimeout(()=>busy=false,20000)}};
  setInterval(()=>{if(mode==='play')pos=0;if(on&&on.c!==ac)on=null;if(ac?.state!=='running')return;const t=ac.currentTime,want=!pv&&MUS()>0&&!store.mute&&(mode==='menu'||mode==='coop');
   if(want&&!buf){if(!busy)load()}
-  else if(want&&!on){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf;s.loop=true;g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(VOL*MUS(),t+.4);s.connect(g).connect(ac.out);s.start(0,pos);on={s,g,c:ac,t:t-pos,v:MUS()}}
-  else if(want&&on.v!==MUS()){on.v=MUS();on.g.gain.cancelScheduledValues(t);on.g.gain.setTargetAtTime(VOL*on.v,t,.05)}
+  else if(want&&!on){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf;s.loop=true;g.gain.value=0;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(VOL(),t+.4);s.connect(g).connect(ac.out);s.start(0,pos);on={s,g,c:ac,t:t-pos,v:MUS()}}
+  else if(want&&on.v!==MUS()){on.v=MUS();on.g.gain.cancelScheduledValues(t);on.g.gain.setTargetAtTime(VOL(),t,.05)}
   else if(!want&&on){const{s,g}=on;pos=mode==='play'?0:(t-on.t)%buf.duration;on=null;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.3);s.stop(t+.35)}},200);
  window.songOn=()=>on&&{pos:(ac.currentTime-on.t)%buf.duration,v:on.g.gain.value}}
 /* the songs of the fights, in place of the march. Each one goes on from where it stopped after a pause, Bar's song, Uri's prayer and the clips of GONG.
