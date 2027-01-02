@@ -89,6 +89,7 @@ body.pc .key{display:inline}body.pc .tch{display:none}
 #wpn img{height:22px;image-rendering:pixelated}#wpn u{position:absolute;bottom:9px;display:flex;gap:3px}#wpn s{width:7px;height:7px;background:#1b1712}#wpn s.on{background:#ffcf4a}
 #wpn span{position:absolute;bottom:59px;left:50%;transform:translateX(-50%);font-size:17px;line-height:1;white-space:nowrap;direction:rtl;text-shadow:0 2px 0 #1f2614,0 0 6px #1f2614}body.pc #wpn span kbd{margin-right:6px}
 /* the way to the next room, only for the one who can do everything */
+#emb{position:absolute;z-index:4;top:calc(var(--t) + 49px);right:calc(var(--r) + 12px);width:40px;height:36px;touch-action:manipulation}#emb img{height:24px;image-rendering:pixelated}#emp{position:absolute;z-index:5;top:calc(var(--t) + 92px);right:calc(var(--r) + 12px);display:grid;grid-template-columns:repeat(4,52px);gap:5px;padding:7px;background:#1b1712e0;border-radius:8px}#emp button{width:52px;height:50px;display:grid;place-items:center;background:#4a5729;border-radius:6px;touch-action:manipulation}#emp button:active{background:#6d8145}#emp img{height:36px;image-rendering:pixelated}#emb[hidden],#emp[hidden]{display:none}
 #skp{position:absolute;z-index:3;left:50%;margin-left:-22px;bottom:calc(var(--b) + 16px);touch-action:manipulation}#skp:active{translate:0 2px}#game.wide #skp{left:calc(var(--l) + 14px);margin:0;bottom:auto;top:calc(var(--t) + 58px)}
 @media(prefers-reduced-motion:no-preference){#ult.on{animation:pop .7s infinite alternate ease-in-out}}
 @keyframes pop{to{scale:1.1}}
@@ -326,6 +327,7 @@ body.flat #nav{background:var(--pg);box-shadow:none}body.flat #lck{background:va
   <div class="pad" id="pr"><div class="ring"><div class="nub"><svg viewBox="0 0 11 11"><path d="M5 0h1v2h1v2h1v2h1v3H8v1H7v1H4v-1H3V9H2V6h1V4h1V2h1z"/></svg><img alt="" hidden></div></div><span><i class="tch" style="font-style:normal">יריקה</i><i class="key" style="font-style:normal">יריקה: חצים</i></span></div>
   <div id="kh" hidden><span><kbd>WASD</kbd>הליכה</span><span><kbd>עכבר</kbd>או<kbd>חצים</kbd>ירי</span><span><kbd>רווח</kbd>מתקפה מיוחדת</span></div>
   <button class="ic" id="skp" aria-label="דילוג לחדר הבא" title="דילוג לחדר הבא (N)" hidden><svg viewBox="0 0 11 11"><path d="M1 1h2v1h2v1h2v1h1V1h2v9H8V7H7v1H5v1H3v1H1z"/></svg></button>
+  <button class="ic" id="emb" aria-label="אימוג׳ים" aria-expanded="false" hidden><img alt=""></button><div id="emp" role="group" aria-label="אימוג׳ים" hidden></div>
   <div id="pgm" title="פינג" hidden><i></i><i></i><i></i><b></b></div>
   <button id="wpn" aria-label="החלפת נשק" hidden><img alt=""><u><s></s><s></s><s></s></u><span></span></button>
   <button id="ubt" hidden></button><button id="ult" aria-label="משקפיים"><img id="ui" alt=""><span><i class="tch" style="font-style:normal">משקפיים</i><i class="key" style="font-style:normal">משקפיים: רווח</i></span></button>
@@ -3529,7 +3531,7 @@ function draw1(){if(G.md?.big)return G.md.draw();if(G.md?.cut?.())return;
   for(const m of MOTES){const x=(m.x+now*m.v+Math.sin(now+m.a)*8)%W,y=(m.y+(th.night?Math.sin(now*.7+m.a)*20:-now*m.v*.5)%H+H)%H;if(th.night)glow(x,y,5,'#c8ff5a',.35+Math.sin(now*3+m.a)*.3);else{cx.globalAlpha=.55;cx.fillStyle=th.m;cx.fillRect(x|0,y|0,1,1);cx.globalAlpha=1}}
   if(G.md?.dark)G.md.dark(now);for(const t of G.tx)num(t.s,t.x,t.y,t.c,t.z);
   if(G.flash){G.flash.t-=.016;if(G.flash.t<=0)G.flash=null;else if(!calm){cx.globalAlpha=Math.min(G.flash.m,G.flash.t*2);cx.fillStyle=G.flash.c;cx.fillRect(camx-4,camy-4,VW+8,VH+8);cx.globalAlpha=1}}
-  cx.setTransform(1,0,0,1,0,0);around();far(whom());if(G.md?.hudc)G.md.hudc(now);else if(!G.vs){milNear();if(G.n===30&&!G.past&&mode==='play'&&!G.p.down&&!(G.su>0)){const{x,y}=G.p;if(x<T+7||y<T+7||x>W-T-7||y>H-T-7)mdGive1('kir')}if(G.hk&&!G.clear){const l=G.hk.t<5;if(!mild&&l){cx.globalAlpha=.05+Math.max(0,Math.sin(now*8))*.08;cx.fillStyle='#ff1a10';cx.fillRect(0,0,VW,VH);cx.globalAlpha=1}mdTop(SIREN,G.hk.t/G.hk.m,l?'#ff5a4a':'#ffb347');const w=Math.min(VW-90,150),x=(VW-w>>1)+(VW>VH?0:8);num(Math.ceil(Math.max(0,G.hk.t))+'',x+w+9,(VW>VH?VH-13:UI.t+3+mdP()),'#fff',1)}}
+  cx.setTransform(1,0,0,1,0,0);around();far(whom());if(NET?.on)emDraw();if(G.md?.hudc)G.md.hudc(now);else if(!G.vs){milNear();if(G.n===30&&!G.past&&mode==='play'&&!G.p.down&&!(G.su>0)){const{x,y}=G.p;if(x<T+7||y<T+7||x>W-T-7||y>H-T-7)mdGive1('kir')}if(G.hk&&!G.clear){const l=G.hk.t<5;if(!mild&&l){cx.globalAlpha=.05+Math.max(0,Math.sin(now*8))*.08;cx.fillStyle='#ff1a10';cx.fillRect(0,0,VW,VH);cx.globalAlpha=1}mdTop(SIREN,G.hk.t/G.hk.m,l?'#ff5a4a':'#ffb347');const w=Math.min(VW-90,150),x=(VW-w>>1)+(VW>VH?0:8);num(Math.ceil(Math.max(0,G.hk.t))+'',x+w+9,(VW>VH?VH-13:UI.t+3+mdP()),'#fff',1)}}
   if(G.vs)hudBar(performance.now()/1e3);
   /* life of the bosses, under the score */
   const BS=G.en.filter(e=>e.k==='boss'),WD=VW>VH,WX=WD?barAt():0,BW=WD?Math.floor(Math.min(WX[1]-WX[0],260)):Math.min(VW-24,230),BX=WD?Math.round(clamp((VW-BW)/2,WX[0],WX[1]-BW)):(VW-BW)>>1,Y=WD?VH-4:UI.t+(G.vs?-1:9),NM=[];BS.forEach((e,n)=>{const m=BS.length,w=Math.floor((BW-(m-1)*7)/m),X=BX+n*(w+7),q=Math.max(0,e.hp/e.max),two=e.ph===2,sh=e.sh>0;bossBar(e,X,Y,w,sh?'b':G.vs?e.own>=0&&friend(G.ps[e.own])?'g':'r':two?'o':'r',performance.now()/1e3);if(!G.vs){orbs(e,X,Y-14,performance.now()/1e3);NM.push([e.B.name,Math.round((VW-X-w)*ZM),Math.round((WD?Y-(w*ZM<125?33:22):Y+1)*ZM)])}if(m>1){cx.fillStyle=e.B.c;cx.fillRect(X-1,Y,w+2,2)}});bossNames(NM);
@@ -3896,6 +3898,7 @@ function hear(m,g){const n=NET;if(!n||!m||typeof m!=='object')return;
     if(m.t==='i'&&Number.isInteger(m.b)&&m.b!==p.pick&&m.b>=-2&&m.b<BERETS.length)dress(p,m.b);
     if(m.t==='i'){const o=p.net&&p.net.w===m.w?p.net:{};clock(g.clk=g.clk||{},m.ms);lead(o,num1(m.x,T+4,W-T-4),num1(m.y,T+4,H-T-4));if(!m.mx&&!m.my){o.gx=o.gy=0;o.tx=o.hx;o.ty=o.hy}if(!airOn()&&hits(o.tx,o.ty,4)){o.tx=o.hx;o.ty=o.hy}o.gt=Math.min(o.gt,.18);p.net=Object.assign(o,{w:m.w,mx:num1(m.mx,-1,1),my:num1(m.my,-1,1),ax:num1(m.ax,-1,1),ay:num1(m.ay,-1,1),g:m.g?1:0})}
     /* the press travels with every position message for a second, so a lost message does not lose it */
+    if(m.t==='i'&&Array.isArray(m.em)&&m.em[0]!==p.emk){p.emk=m.em[0];const t=performance.now();if(t-(p.emt||-9e3)>800&&EMF[m.em[1]]){p.emt=t;emShow(g.seat,m.em[1]);tell('em',g.seat,m.em[1])}}
     if(m.t==='i'&&Array.isArray(m.buy)&&m.buy[0]!==p.yk){p.yk=m.buy[0];const i=m.buy[1];if(G.md?.ask)G.md.ask(p,i);else if(i===-99)skipRoom(p);else if(i<=-40)sellSkm(p,i);else if(i<=-20)drink(p,-20-i);else if(i<-10){if(asking())p.kv=i===-11?1:2}else if(i<0){if(G.sp&&p.so<0)p.so=i===-2?1:0}else buy(p,i)}
     if(m.t==='i'&&Array.isArray(m.u)&&m.u[0]!==p.uk){p.uk=m.u[0];useUlt(p,num1(m.u[1],-1,1),num1(m.u[2],-1,1),Number.isInteger(m.u[3])?m.u[3]:-1)}return}
   if(m.t==='go'){if(m.run!==n.run)begin(m);return}
@@ -3910,7 +3913,7 @@ function hear(m,g){const n=NET;if(!n||!m||typeof m!=='object')return;
 /* one broken effect must not stop the rest of the message */
 const play=q=>{if(Array.isArray(q))for(const[k,...a]of q)try{REP[k]?.(...a)}catch(e){console.warn(k,e)}};
 /* effects the host reported */
-const REP={dg:(i,a)=>{if(G.df){G.df.an[i]=.12;G.df['a'+i]=a}},mg:id=>{if(!divine()&&ACB[id])give(id)},pa:(i,k)=>{if(G.ps[i]===G.p&&/^(\+(box|cube|sdk)|cu6|cu12|sd5|zon|vdr|kz|kzw|kz2)$/.test(k))pvi(k)},av:(i,ev,v)=>{if(i<0||G.ps[i]===G.p)feat(ev,v)},v:voice0,kn:(i,x,y)=>{const p=G.ps[i];if(p===G.p){p.kx=x;p.ky=y}},oh:i=>{if(G.ps[i]===G.p)ouch(1)},h:hand,s:snd0,so:(i,...a)=>{if(G.ps[i]!==G.p)snd0(...a)},z:noise0,j:jingle0,p:puff,r:ring,t:txt,k:shk,f:fl,ou:i=>{if(G.ps[i]===G.p)ouch()},y:(s,i,ms,pts)=>sayMe(s,IMGS[i],ms,pts),
+const REP={em:(i,e)=>{if(G.ps[i]!==G.p)emShow(i,e)},dg:(i,a)=>{if(G.df){G.df.an[i]=.12;G.df['a'+i]=a}},mg:id=>{if(!divine()&&ACB[id])give(id)},pa:(i,k)=>{if(G.ps[i]===G.p&&/^(\+(box|cube|sdk)|cu6|cu12|sd5|zon|vdr|kz|kzw|kz2)$/.test(k))pvi(k)},av:(i,ev,v)=>{if(i<0||G.ps[i]===G.p)feat(ev,v)},v:voice0,kn:(i,x,y)=>{const p=G.ps[i];if(p===G.p){p.kx=x;p.ky=y}},oh:i=>{if(G.ps[i]===G.p)ouch(1)},h:hand,s:snd0,so:(i,...a)=>{if(G.ps[i]!==G.p)snd0(...a)},z:noise0,j:jingle0,p:puff,r:ring,t:txt,k:shk,f:fl,ou:i=>{if(G.ps[i]===G.p)ouch()},y:(s,i,ms,pts)=>sayMe(s,IMGS[i],ms,pts),
   dc:(i,x,y)=>stain(SAUCES[i],x,y),bm:(x0,y0,x1,y1,i)=>G.bm={x0,y0,x1,y1,t:0,s:SAUCES[i]}};
 /* guest: follow the host into a room */
 function enterFar(rid,n,hard,from,doors,ob,past,vm){$('vend').hidden=$('skm').hidden=true;let old=null;feat('leave');G.an=null;hushHoly();if(G.n)feat('out');if(G.n&&from&&!calm)try{old=snapView()}catch(e){}
@@ -3938,7 +3941,7 @@ function netTick(dt){const n=NET;n.a+=dt;
       h:G.sh.map(s=>[nid(s),r1(s.x),r1(s.y),s.vx|0,s.vy|0,r1(s.r),Math.max(0,SHOT.indexOf(s.c||'')),s.pi!==undefined?s.o+1:0]),v:G.ev.map(s=>[nid(s),r1(s.x),r1(s.y),s.vx|0,s.vy|0,SK2.indexOf(s.k||'')]),
       k:G.pk.map(k=>[nid(k),PK.indexOf(k.kind),r1(k.x),r1(k.y),k.kind==='beret'?BERETS.indexOf(k.v):k.kind==='item'?ITEMS.indexOf(k.v):k.kind==='buff'?BUFFS.indexOf(k.v):k.kind==='gun'?WP.indexOf(k.v):k.kind==='mil'?MIL.indexOf(k.v):k.kind==='coin'||k.kind==='chip'||k.kind==='rice'?k.v:0,(k.o??-1)+1]),x:G.bx.map(b=>[nid(b),r1(b.x),r1(b.y),r2(b.t),r1(b.hp),b.hit>0?1:0,G.ps.indexOf(b.p)]),z:G.ol.map(o=>[nid(o),r1(o.x),r1(o.y),r2(o.t),r1(o.x0),r1(o.y0),G.ps.indexOf(o.q)]),
       l:G.al.map(a=>[nid(a),r1(a.x),r1(a.y),r2(a.t),DIRS.indexOf(a.dir),a.fx,r2(a.walk%4),a.mi,BERETS.indexOf(a.b)]),c:G.ck.map(c=>[nid(c),r1(c.x),r1(c.y),c.fx])};for(const g of on)feed(n,g,S,RM);n.q=[]}
-  else{if((n.idle+=dt)>10){lost();return}if(n.a<(n.conn.relay?.066:.033))return;n.a=0;if(n.conn.buf()>3000)return;const p=G.p,[ax,ay]=vec('r',KA);post({t:'i',ms:Math.round(performance.now()),k:n.k=(n.k||0)+1,a:n.last,r:[G.rid,G.ob.size],buy:n.y&&Date.now()<n.y.till?[n.y.k,n.y.i]:0,u:n.u&&Date.now()<n.u.till?[n.u.k,r2(n.u.x),r2(n.u.y),n.u.to]:0,b:G.p.pick,w:p.wz,x:r1(p.x),y:r1(p.y),mx:r2(p.mx),my:r2(p.my),ax:r2(ax),ay:r2(ay),g:p.mis?1:0})}}
+  else{if((n.idle+=dt)>10){lost();return}if(n.a<(n.conn.relay?.066:.033))return;n.a=0;if(n.conn.buf()>3000)return;const p=G.p,[ax,ay]=vec('r',KA);post({t:'i',ms:Math.round(performance.now()),k:n.k=(n.k||0)+1,a:n.last,r:[G.rid,G.ob.size],buy:n.y&&Date.now()<n.y.till?[n.y.k,n.y.i]:0,u:n.u&&Date.now()<n.u.till?[n.u.k,r2(n.u.x),r2(n.u.y),n.u.to]:0,b:G.p.pick,w:p.wz,x:r1(p.x),y:r1(p.y),mx:r2(p.mx),my:r2(p.my),ax:r2(ax),ay:r2(ay),g:p.mis?1:0,...n.em&&Date.now()<n.em[2]?{em:n.em.slice(0,2)}:{}})}}
 /* guest: match a list from the host to the things on screen; positions glide to tx,ty */
 /* Snapshots come late, and each one late by a different time. Every one carries the clock of the host, so the guest knows how much later than the fastest one it came (AGE),
    moves everything ahead by that, and keeps it moving the same way until the next one is here. SGAP: host time since the snapshot before it, 0 if unknown */
@@ -5097,6 +5100,28 @@ function skDraw(){const k=G.sk,now=performance.now()/1000,sx=shake&&!mild?Math.r
 
 MD.k1={n:'השק״מ',big:1,calm:1,init(){G.sk=skNew();skB='';skS=''},start(){skDay(1)},tick:skTick,guest:skGuest,draw:skDraw,pack:skPack,sync:skSync,ui:skUI,press:skPress,over:skOver,size:skSize,solid:skSolid,run:skRun,ask:skOrderOf,put:skPut,paint:skPaint,
  about:'אתם המוכרים. לכל חייל יש הזמנה מעל הראש: רצים בין המדפים, אוספים ומגישים בדלפק לפני שנגמרת לו הסבלנות. מי שמגיש מהר מקבל טיפ. בין הימים קונים שדרוגים, והבוסים באים לקנות.'};
+
+/* ---------- faces for friends ----------
+   In a game with friends every player can show a small face over his head for two seconds. A guest sends NET.em [count, which] with what he sends anyway, and the host tells everybody (REP.em) */
+const EMF=(()=>{const F=['..kkkkkkk..','.kyyyyyyyk.','kyYYyyyyyyk','kyYyyyyyyyk','kyyyyyyyyyk','kyyyyyyyyyk','kyyyyyyyyyk','kyyyyyyyyyk','kyyyyyyyyok','.kyyyyyook.','..kkkkkkk..'],P={k:'#1b1712',y:'#ffcf3a',Y:'#fff0a8',o:'#e09a22'},
+  face=(d,c)=>{const o=make(F,{...P,...c}),g=o.getContext('2d');for(const[q,x,y,w=1,h=1]of d){g.fillStyle=q;g.fillRect(x,y,w,h)}return o},K='#1b1712',R='#d3303c',W='#fff',B='#59b4ff';
+  return[['צוחק',face([[K,2,4,1],[K,3,3,1],[K,4,4,1],[K,6,4,1],[K,7,3,1],[K,8,4,1],[K,3,6,5,3],[W,3,6,5,1],[R,4,8,3,1],[B,1,5,1,2],[B,9,5,1,2]])],
+   ['בוכה',face([[K,3,4,1,2],[K,7,4,1,2],[K,4,7,3,1],[K,3,8,1,1],[K,7,8,1,1],[B,3,6,1,3],[B,7,6,1,3],[B,2,8,1,2],[B,8,8,1,2]])],
+   ['עצבני',face([[K,2,3,2,1],[K,4,4,1,1],[K,7,3,2,1],[K,6,4,1,1],[W,3,5,1,1],[W,7,5,1,1],[K,3,8,5,1],[K,4,7,3,1]],{y:'#f0603a',Y:'#ffb08a',o:'#b83a20'})],
+   ['מגניב',face([[K,1,4,9,1],[K,2,5,3,1],[K,6,5,3,1],[B,2,4,1,1],[B,6,4,1,1],[K,4,8,3,1],[K,7,7,1,1]])],
+   ['לב',make(['...........','..kk...kk..','.krrk.krrk.','krWrrkrrrrk','krrrrrrrrrk','krrrrrrrrdk','.krrrrrrdk.','..krrrrdk..','...krrdk...','....kdk....','.....k.....'],{k:K,r:'#e2323f',W:'#ffb0a8',d:'#a31a28'})],
+   ['כל הכבוד',make(['.....kk....','....kyyk...','....kyyk...','...kyyyk...','kkkkyyykkk.','bbkyyyyyyyk','bBkyyyykkkk','bBkyyyyyyyk','bBkyyyykkk.','bbkyyyyyyk.','kkkkkkkkk..'],{k:K,y:'#f0b98a',b:'#4a5729',B:'#7d9150'})],
+   ['הצילו',make(['...kkkkk...','...krrrk...','...krWrk...','...krWrk...','...krrrk...','...krrrk...','....krk....','....kkk....','...krrrk...','...krrrk...','...kkkkk...'],{k:K,r:'#ff4a3c',W:'#ffc0b0'})],
+   ['קפה',make(['...w...w...','....w...w..','...w...w...','.kkkkkkkk..','.kccccccckk','.kwwwwwwk.k','.kwwwwwwk.k','.kwwwwwwkk.','.kwwwwwwk..','..kwwwwk...','...kkkk....'],{k:K,w:'#f4f4ee',c:'#6b3a1e'})]]})();
+let emT=0;
+function emShow(i,e){const p=G?.ps[i];if(!p||!EMF[e])return;p.em={e,t:performance.now()};snd0(620+e*70,.07,'square',.035,820+e*70)}
+function emSend(e){$('emp').hidden=true;$('emb').setAttribute('aria-expanded','false');if(!NET?.on||!G||performance.now()-emT<900)return;emT=performance.now();const i=G.ps.indexOf(G.p);emShow(i,e);if(NET.host)tell('em',i,e);else NET.em=[(NET.em?.[0]||0)+1,e,Date.now()+1200]}
+EMF.forEach(([n,im],i)=>{const b=document.createElement('button'),m=new Image();m.src=im.toDataURL();m.alt='';b.setAttribute('aria-label',n);b.append(m);b.onpointerdown=e=>e.stopPropagation();b.onclick=()=>emSend(i);$('emp').append(b)});$('emb').firstChild.src=EMF[0][1].toDataURL();
+$('emb').onpointerdown=e=>e.stopPropagation();$('emb').onclick=()=>{const h=$('emp').hidden=!$('emp').hidden;$('emb').setAttribute('aria-expanded',String(!h))};
+addEventListener('keydown',e=>{if(mode!=='play'||!NET?.on||e.repeat)return;if(e.code==='KeyT')$('emb').click();else if(!$('emp').hidden){const m=/^(?:Digit|Numpad)([1-8])$/.exec(e.code);if(m){e.stopImmediatePropagation();emSend(m[1]-1)}}},true);
+setInterval(()=>{const h=!(mode==='play'&&NET?.on);if($('emb').hidden!==h)$('emb').hidden=h;if(h)$('emp').hidden=true},400);
+/* drawn over everything, also over the dark of the night */
+function emDraw(){const t=performance.now();for(const p of G.ps){if(!p.em||p.gone)continue;const a=(t-p.em.t)/1e3;if(a>2.2){p.em=null;continue}const u=a<.12?a/.12:a>2?(2.2-a)/.2:1,im=EMF[p.em.e][1],x=clamp(Math.round(p.x-camx),12,VW-12),y=clamp(Math.round(p.y-camy-34-(calm?0:Math.abs(Math.sin(a*6))*2*(a<1))),UI.t+14,VH-14),w=Math.round(18*u),h=Math.round(17*u);if(w<4)continue;cx.fillStyle='#1b1712';cx.fillRect(x-(w>>1)-1,y-(h>>1),w+2,h);cx.fillRect(x-(w>>1),y-(h>>1)-1,w,h+2);cx.fillRect(x-2,y+(h>>1)+1,4,2);cx.fillRect(x-1,y+(h>>1)+3,2,1);cx.fillStyle='#fffdf2';cx.fillRect(x-(w>>1),y-(h>>1),w,h);cx.fillRect(x-1,y+(h>>1),2,3);if(u>.9)cx.drawImage(im,x-5,y-5)}}
 
 /* ---------- ranks and pazam ----------
    Pazam is time served: a point for every two seconds that were really played, in any mode, and more for what was done (pzEnd). It is only added, and the rank is the last line of PZR that it passed.
