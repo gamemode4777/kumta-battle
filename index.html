@@ -529,10 +529,10 @@ const OPEN=BERETS.filter(b=>!b.secret),POOL=BERETS.filter(b=>!b.from),LUCKY=.000
 function make(rows,pal,line='#1b1712'){
   const w=Math.max(...rows.map(r=>r.length))+2,h=rows.length+2,c=document.createElement('canvas');c.width=w;c.height=h;
   const g=c.getContext('2d'),on=(x,y)=>{const k=rows[y]?.[x];return k&&k!=='.'&&k!==' '};
-  for(let y=-1;y<=rows.length;y++)for(let x=-1;x<w-1;x++){
-    if(on(x,y))g.fillStyle=pal[rows[y][x]]||'#f0f';
-    else if(line&&(on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1)))g.fillStyle=line;else continue;
-    g.fillRect(x+1,y+1,1,1)}
+  /* neighbours of one colour are painted together, and that is most of the time that the game needs to open */
+  for(let y=-1;y<=rows.length;y++){let q=null,a=0;for(let x=-1;x<w;x++){
+    const k=x===w-1?null:on(x,y)?pal[rows[y][x]]||'#f0f':line&&(on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1))?line:null;
+    if(k!==q){if(q){g.fillStyle=q;g.fillRect(a+1,y+1,x-a,1)}q=k;a=x}}}
   return c}
 const SHOUT=['..wwwwwwwwww..','.wwwwwrrwwwww.','wwwwwwrrwwwwww','wwwwwwrrwwwwww','wwwwwwrrwwwwww','wwwwwwrrwwwwww','wwwwwwwwwwwwww','.wwwwwrrwwwww.','..wwwwrrwwww..','....www.......','...ww.........'];
 function white(s){const c=document.createElement('canvas');c.width=s.width;c.height=s.height;const g=c.getContext('2d');g.drawImage(s,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,99,99);return c}
