@@ -341,7 +341,7 @@ body.flat #nav{background:var(--pg);box-shadow:none}body.flat #lck{background:va
     <div class="acts">
       <div id="plt"><button id="prv" aria-label="הדמות הקודמת"><svg viewBox="0 0 7 11"><path d="M0 0h2v1h1v1h1v1h1v1h1v1h1v1H6v1H5v1H4v1H3v1H2v1H0z"/></svg></button><button id="pln"><b></b><span><img alt=""><i></i></span></button><button id="nxt" aria-label="הדמות הבאה"><svg viewBox="0 0 7 11"><path d="M7 0H5v1H4v1H3v1H2v1H1v1H0v1h1v1h1v1h1v1h1v1h1v1h2z"/></svg></button></div>
       <button class="go" id="start">יאללה, מתחילים</button>
-      <div id="mds"><button id="co"><img alt="">עם חברים</button><button id="vs"><img alt="">אחד נגד אחד</button><button id="sd"><img alt="">שואודאון</button><button id="ar"><img alt="">קרב מטוסים</button><button id="k1"><img alt="">השק״מ</button><button id="b1"><img alt="">הגנה על הבסיס</button><button id="c1"><img alt="">תופסים</button><button id="f1"><img alt="">כדורגל</button><button id="n1"><img alt="">שמירת לילה</button><button id="r1"><img alt="">עבודות רס״ר</button></div>
+      <div id="mds"><button id="co"><img alt="">עם חברים</button><button id="vs"><img alt="">אחד נגד אחד</button><button id="sd"><img alt="">שואודאון</button><button id="ar"><img alt="">קרב מטוסים</button><button id="k1"><img alt="">השק״מ</button><button id="b1"><img alt="">הגנה על הבסיס</button><button id="c1"><img alt="">תופסים</button><button id="f1"><img alt="">כדורגל</button><button id="n1"><img alt="">שמירת לילה</button><button id="r1"><img alt="">עבודות רס״ר</button><button id="x1"><img alt="">מרוץ בוסים</button></div>
     </div></div>
   <div id="lck" hidden>
     <div id="stw"><canvas id="stg"></canvas><div id="sti"><h2 id="stn"></h2><div id="str"></div><p id="sta"></p><div id="stc"></div></div></div>
@@ -2461,7 +2461,7 @@ function robot(p,i,dt){if(G.md)return G.md.bot?G.md.bot(p,i,dt):[0,0,0];if(G.vs.
    A box holds a power beret: each one adds SD.life hearts and SD.pow damage. Whoever is not hit for SD.calm seconds heals */
 const SD={size:61,cubes:12,fear:105,aim:150,go:3.2,end:3.4,max:150,wait:16,small:112,r:52,box:1.6,see:38,far:140,life:.8,pow:.15,calm:3,heal:1,back:12,hear:215,view:310},
  /* sd: how many are in a team. sdN: players in the match, sdT: teams */
- sdOf=v=>v==='s1'||v==='a1'?1:v==='s2'?2:v==='s3'?3:0,sdN=sd=>sd===3?12:10,sdT=sd=>sdN(sd)/sd,SDW=['','סולו','זוגות','טריו'],VSN=[false,true,'s1','s2','s3','a1','k1','b1','c1','f1','n1','r1'],vsNo=v=>Math.max(0,VSN.indexOf(v)),
+ sdOf=v=>v==='s1'||v==='a1'?1:v==='s2'?2:v==='s3'?3:0,sdN=sd=>sd===3?12:10,sdT=sd=>sdN(sd)/sd,SDW=['','סולו','זוגות','טריו'],VSN=[false,true,'s1','s2','s3','a1','k1','b1','c1','f1','n1','r1','x1'],vsNo=v=>Math.max(0,VSN.indexOf(v)),
  rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},
  cell=(x,y)=>(y/T|0)*cols+(x/T|0),inBush=p=>!!G.bu&&G.bu[cell(p.x,p.y+2)]===1,mates=p=>G.ps.filter(q=>!q.down&&!q.gone&&(q===p||q.tm===p.tm)),
  foeOf=(p,q)=>!!p&&!!q&&q!==p&&q.tm!==p.tm,limit=()=>G.vs.air?AIR.max:G.vs.sd?SD.max:VS.max;
@@ -3914,7 +3914,7 @@ function guest(dt){if(G.md?.guest&&G.md.big)return G.md.guest(dt);const p=G.p,k=
   for(const c of G.cr)c.t-=dt;for(const s of[...G.sh,...G.ev,...(G.fear>0?[]:G.ey)]){s.tx+=s.vx*dt;s.ty+=s.vy*dt;s.x+=s.vx*dt;s.y+=s.vy*dt;glide(s)}
   for(const s of[...G.sh,...G.lo||[]])if(s.c!=='vul'&&Math.random()<(s.c==='rkt'&&airOn()?1:.45))dust(s.x-1+(s.ox||0),s.y-1+(s.oy||0),s.vx*.1,s.vy*.1-(SHOTS[s.c]?.up?8:0),s.c==='rkt'&&airOn()?.9:s.c?.3:.16,s.c?pick(SHOTS[s.c].trail):'#ffffff');
   if(G.bm&&(G.bm.t+=dt/.45)>=1)G.bm=null;decay(dt);if(G.md?.guest)G.md.guest(dt)}
-$('co').onclick=()=>{audio();mode1(false);openCoop()};$('vs').onclick=()=>{audio();mode1(true);openCoop()};$('sd').onclick=()=>{audio();mode1(sdOf(duel)&&!airOf(duel)?duel:'s1');openCoop()};$('ar').onclick=()=>{audio();mode1('a1');openCoop()};$('k1').onclick=()=>{audio();mode1('k1');openCoop()};$('b1').onclick=()=>{audio();mode1('b1');openCoop()};$('c1').onclick=()=>{audio();mode1('c1');openCoop()};$('f1').onclick=()=>{audio();mode1('f1');openCoop()};$('n1').onclick=()=>{audio();mode1('n1');openCoop()};$('r1').onclick=()=>{audio();mode1('r1');openCoop()};
+$('co').onclick=()=>{audio();mode1(false);openCoop()};$('vs').onclick=()=>{audio();mode1(true);openCoop()};$('sd').onclick=()=>{audio();mode1(sdOf(duel)&&!airOf(duel)?duel:'s1');openCoop()};$('ar').onclick=()=>{audio();mode1('a1');openCoop()};$('k1').onclick=()=>{audio();mode1('k1');openCoop()};$('b1').onclick=()=>{audio();mode1('b1');openCoop()};$('c1').onclick=()=>{audio();mode1('c1');openCoop()};$('f1').onclick=()=>{audio();mode1('f1');openCoop()};$('n1').onclick=()=>{audio();mode1('n1');openCoop()};$('r1').onclick=()=>{audio();mode1('r1');openCoop()};$('x1').onclick=()=>{audio();mode1('x1');openCoop()};
 $('sdg').onclick=()=>{audio();if(CHARS[ch].god&&!mdOf(duel)){stat('דוד יהונתן חזק מדי לקרב הזה. בוחרים דמות אחרת.');return}netClose();newRun()};
 /* whoever opened the room can still change the kind and the bots while everybody waits */
 const setOpt=()=>{opts();if(NET?.host&&!NET.on){NET.vs=duel;lobSig='';lobby()}};for(const b of $('sdm').children)b.onclick=()=>{mode1(b.dataset.v);setOpt()};for(const b of $('sdl').children)b.onclick=()=>{if(b.dataset.l==='x')noBt=true;else{noBt=false;botLv=+b.dataset.l}setOpt()};for(const e of $('vb').querySelectorAll('button'))e.onclick=()=>{audio();botLv=+e.dataset.l;if(CHARS[ch].god){stat('דוד יהונתן חזק מדי לאחד נגד אחד. בוחרים דמות אחרת.');return}duel='bot';netClose();newRun()};$('cb').onclick=()=>{netClose();show('menu')};$('mk').onclick=()=>{audio();hostRoom(true)};$('mkp').onclick=()=>{audio();hostRoom()};$('pb').onclick=()=>{const n=NET;if(!n?.host)return;unlist(n);n.open=!n.open;openBtn();n.tk=0};$('cg').onclick=()=>{audio();hostStart()};
@@ -4082,7 +4082,7 @@ function bigBtn(dt,im,t,on,id){const e=$('ult');if(bgT>0)bgT-=dt;const key=id+t+
 function bigPut(w,h){const s=$('ult').style;if(KB){s.left=w-104+'px';s.top=h-132+'px';return}const[x,y]=ctlAt('r',w,h);s.left=clamp(x-52,6,w-110)+'px';s.top=clamp(y-60,70,h-132)+'px';s.transform=''}
 /* a bar of life that belongs to a thing: on the thing, and on the top of the screen */
 function mdBar(x,y,w,k,c='#5fd437'){cx.fillStyle='#1b1712';cx.fillRect(x-1,y-1,w+2,6);cx.fillStyle='#4a2420';cx.fillRect(x,y,w,4);cx.fillStyle=k>.5?c:k>.25?'#ffc62e':'#ff3b30';const n=Math.round(w*clamp(k,0,1));cx.fillRect(x,y,n,4);cx.fillStyle='#ffffff66';cx.fillRect(x,y,n,1)}
-const mdTop=(s,k,c)=>{const w=Math.min(VW-90,150),x=(VW-w>>1)+(VW>VH?0:8),y=VW>VH?VH-12-(G.boss?12:0):UI.t+4+(G.boss?17:0);mdBar(x,y,w,k,c);spr(cx,s,x-8,y+9)};
+const mdP=()=>NET?.on&&!G.boss?11:0,mdTop=(s,k,c)=>{const w=Math.min(VW-90,150),x=(VW-w>>1)+(VW>VH?0:8),y=VW>VH?VH-12-(G.boss?12:0):UI.t+4+(G.boss?17:0)+mdP();mdBar(x,y,w,k,c);spr(cx,s,x-8,y+9)};
 /* the corners around what the button will work on */
 function mdMark(a,b,w,h,now){const z=calm?0:Math.round(Math.sin(now*6)*.7);for(const[c,o]of[['#1b1712',1],['#ffffff',0]]){cx.fillStyle=c;for(const[X,Y,u,v]of[[a-z,b-z,1,1],[a+w+z,b-z,-1,1],[a-z,b+h+z,1,-1],[a+w+z,b+h+z,-1,-1]]){cx.fillRect(u>0?X+o:X-6+o,Y+o-(v<0?2:0),6,2);cx.fillRect(u>0?X+o:X-2+o,v>0?Y+o:Y-6+o,2,6)}}}
 
@@ -4198,7 +4198,7 @@ MD.c1={n:'תופסים את הכומתה',keep:1,calm:1,th:0,fill:4,nohp:1,about
  layer(L,now){const k=G.cb;if(k.can)L.push([k.can[1]+4,()=>{const[x,y]=k.can;shd(x,y+5,4);glow(x,y,13,'#4fb4ff',.35);spr(cx,DRINKS[2].s,x,y+5+(calm?0:Math.sin(now*4)*1.5))}]);if(k.h<0)L.push([k.y+4,()=>{shd(k.x,k.y+6,7);glow(k.x,k.y,20,'#ffd45e',.3+Math.sin(now*5)*.1);spr(cx,PRIZE,k.x,k.y+4+(calm?0:Math.sin(now*4)*2))}]);
   else L.push([9e4,()=>{const q=G.ps[k.h],y=q.y-25-(calm?0:Math.abs(Math.sin(now*5)*2));if(k.iv>0&&(now*14|0)%2&&!calm)return;spr(cx,PRIZE,q.x,y);num(Math.floor(k.pt[k.h])+'',q.x,y-16,'#ffe07a',1)}]);
   G.ps.forEach((p,i)=>{if(k.ds[i]>0&&!calm)for(let j=0;j<2;j++)dust(p.x+rnd(-4,4),p.y+rnd(-6,6),-p.mx*50,-p.my*50,.25,'#ffffff');if(k.sp[i]>0&&!calm&&Math.random()<.4)dust(p.x+rnd(-4,4),p.y+6,0,-10,.35,'#4fb4ff')})},
- hudc(now){const k=G.cb,n=4,w=Math.min(46,(VW-20)/n|0),x0=(VW-w*n)>>1,y=VW>VH?VH-13:UI.t+5;k.pt.forEach((v,i)=>{const x=x0+i*w+2;cx.fillStyle='#1b1712d0';cx.fillRect(x,y-1,w-4,11);cx.fillStyle=PC[i];cx.fillRect(x+1,y+7,Math.round((w-6)*clamp(v/CB.win,0,1)),2);num(Math.floor(v)+'',x+w/2-2,y+1,i===G.ps.indexOf(G.p)?'#ffffff':PC[i],1);if(k.h===i)spr(cx,PRIZE,x+w/2-2,y-1)});
+ hudc(now){const k=G.cb,n=4,w=Math.min(46,(VW-20)/n|0),x0=(VW-w*n)>>1,y=VW>VH?VH-13:UI.t+5+mdP();k.pt.forEach((v,i)=>{const x=x0+i*w+2;cx.fillStyle='#1b1712d0';cx.fillRect(x,y-1,w-4,11);cx.fillStyle=PC[i];cx.fillRect(x+1,y+7,Math.round((w-6)*clamp(v/CB.win,0,1)),2);num(Math.floor(v)+'',x+w/2-2,y+1,i===G.ps.indexOf(G.p)?'#ffffff':PC[i],1);if(k.h===i)spr(cx,PRIZE,x+w/2-2,y-1)});
   /* where it is, when it is far */
   const p=G.p;if(k.h!==G.ps.indexOf(p)){const x=k.x-camx,y=k.y-camy;if(x<4||x>VW-4||y<UI.t||y>VH-UI.b){const X=clamp(x,12,VW-12),Y=clamp(y,UI.t+26,VH-UI.b-8);glow(X,Y,13,'#ffd45e',.5);spr(cx,PRIZE,X,Y+4)}}},
  over(why){const k=G.cb,i=G.ps.indexOf(G.p),s=Math.floor(k.pt[i]),P=k.pt.map((v,j)=>[v,j]).sort((a,b)=>b[0]-a[0]),pl=P.findIndex(a=>a[1]===i)+1,won=pl===1;if(!why&&won)mdGive1('cb1');G.score=s;mdOver({why,d:pl,w:1,won,r:won?'הכומתה שלי!':['','','כמעט!','מקום שלישי','מקום אחרון'][pl],big:s+'',line:P.map(([v,j],n)=>(n+1)+'. '+(j===i?'אני':who(G.ps[j]))+' '+Math.floor(v)).join(' · '),copy:s=>`${won?'ניצחתי':'הגעתי למקום '+pl} בתופסים את הכומתה ב"קרב הכומתות" עם ${s} נקודות. נראה אתכם!`})}};
@@ -4476,10 +4476,26 @@ MD.r1={n:'עבודות רס״ר',keep:1,calm:1,th:1,nohp:1,score:1,about:'ג׳י
  pack(){const k=G.rs,J=k.J;return[['go','work','line'].indexOf(k.st),r1(k.t),k.d,k.S.join(''),k.tot,[r1(J.x),r1(J.y),r2(J.a),J.w>0?1:0],k.h.join(''),k.pu.map(r1),k.im.map(v=>v>0?1:0).join(''),k.N.map(n=>[n.k,Math.round(n.x),Math.round(n.y),n.ch,n.g>=0?1:0,r1(Math.max(0,n.hd)),n.l?1:0]),k.hot,r2(k.pc)]},
  sync(m){const k=G.rs,J=k.J;k.st=['go','work','line'][m[0]];k.t=m[1];k.d=m[2];k.S=[...m[3]].map(Number);k.tot=m[4];J.tx=m[5][0];J.ty=m[5][1];J.ta=m[5][2];J.w=m[5][3];if(Math.hypot(J.tx-J.x,J.ty-J.y)>50){J.x=J.tx;J.y=J.ty}k.h=[...m[6]].map(Number);k.pu=m[7];k.im=[...m[8]].map(Number);k.N=m[9].map((a,i)=>{const o=k.N[i]||{x:a[1],y:a[2]};return Object.assign(o,{k:a[0],tx:a[1],ty:a[2],ch:a[3],g:a[4]?0:-1,hd:a[5],l:!!a[6]})});k.hot=m[10];k.pc=m[11]},
  guest(dt){const k=G.rs,J=k.J,q=1-Math.exp(-dt*12);k.t-=dt;if(J.tx!==undefined){J.x+=(J.tx-J.x)*q;J.y+=(J.ty-J.y)*q;const a=J.ta-J.a;J.a+=Math.atan2(Math.sin(a),Math.cos(a))*q;if(!J.w)J.p+=dt*6}for(const n of k.N)if(n.tx!==undefined){n.x+=(n.tx-n.x)*q;n.y+=(n.ty-n.y)*q}for(let i=0;i<4;i++)k.pu[i]=Math.max(0,k.pu[i]-dt)},
- hudc(now){const k=G.rs;if(k.st!=='work')return;const left=k.S.filter(v=>v).length,q=k.tot?1-left/k.tot:0,need=rsQ(k.d),w=Math.min(VW-70,150),x=(VW-w>>1)+6,y=VW>VH?VH-12:UI.t+6;mdBar(x,y,w,q,q>=need?'#5fd437':'#ffd45e');cx.fillStyle='#1b1712';cx.fillRect(x+Math.round(w*need)-1,y-3,3,10);cx.fillStyle='#ffffff';cx.fillRect(x+Math.round(w*need),y-2,1,8);spr(cx,BROOM,x-8,y+9);
+ hudc(now){const k=G.rs;if(k.st!=='work')return;const left=k.S.filter(v=>v).length,q=k.tot?1-left/k.tot:0,need=rsQ(k.d),w=Math.min(VW-70,150),x=(VW-w>>1)+6,y=VW>VH?VH-12:UI.t+6+mdP();mdBar(x,y,w,q,q>=need?'#5fd437':'#ffd45e');cx.fillStyle='#1b1712';cx.fillRect(x+Math.round(w*need)-1,y-3,3,10);cx.fillStyle='#ffffff';cx.fillRect(x+Math.round(w*need),y-2,1,8);spr(cx,BROOM,x-8,y+9);
   /* the nearest work, and the urgent one, outside of the screen */const p=G.p,i=G.ps.indexOf(p),A=(X0,Y0,c,im)=>{const X=X0-camx,Y=Y0-camy,t=UI.t+22,b=VH-(VW>VH?22:UI.b+10);if(X>6&&X<VW-6&&Y>t-10&&Y<b+6)return;const a=clamp(X,13,VW-13),e=clamp(Y,t,b);glow(a,e,12,c,.55);if(im)cx.drawImage(im,Math.round(a-im.width/2),Math.round(e-im.height/2))};
   if(k.h[i]===1)A(15*T+8,26*T,'#5be36a',RSI.bag);else if(k.h[i]!==2){let b=-1,m=1e9;k.S.forEach((v,j)=>{if(!v)return;const[x,y]=rsXY(j),d=Math.hypot(x-p.x,y-p.y);if(d<m){m=d;b=j}});if(b>=0&&m>70){const kd=RS.sp[b][0];A(...rsXY(b),'#ffd45e',kd==='leaf'?BROOM:RSI[RSW[kd]])}}else A(26*T,24*T,'#4fb4ff',RSI.pail);if(k.hot>=0)A(...rsXY(k.hot),'#ff4a3c',RSI.eye)},
  over(why){const k=G.rs,d=k.d-1;mdOver({why,d,line:d?`עברתם ${d===1?'מסדר אחד':d+' מסדרים'}, ו${k.pun?`ירדתם ל־20 ${k.pun===1?'פעם אחת':k.pun+' פעמים'}`:'אף פעם לא ירדתם ל־20'}.`:'לא עברתם אף מסדר.',ranks:[[0,'שבת סגר'],[300,'תורן מטבח'],[1100,'תורן רס״ר'],[2500,'יד ימינו של ג׳ימי'],[5000,'סייד מוסמך'],[10000,'הבסיס הכי נקי בצה״ל']],copy:(s,r)=>`עברתי ${d} מסדרים בעבודות רס״ר ב"קרב הכומתות", עם ${s.toLocaleString('he-IL')} נקודות. הדרגה שלי: ${r}. נראה אתכם!`})}};
+
+/* ---------- the race of the bosses ----------
+   The five of them one after the other, against the clock. G.br.T: the time so far, i: who is next. Less time is better, so the record is kept as a time */
+const BRC={gap:3.5,hp:[.5,.48,.46,.5,.5]},brT=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+'.'+Math.floor(t*10%10),
+ WATCH=make(['...kkk...','....k....','..kkkkk..','.kwwwwwk.','kwwwrwwwk','kwwwrwwwk','kwwwrrwwk','kwwwwwwwk','.kwwwwwk.','..kkkkk..'],{k:'#1b1712',w:'#f2f4f0',r:'#d3303c'});
+const brNew=()=>({st:'go',t:3.2,T:0,i:0,sp:[]});
+function brRoom(){const k=G.br;mdRoom(5*(k.i+1),null,(i,n)=>[W/2+(i-(n-1)/2)*22,H-T-34]);k.st='go';k.t=k.i?2:3.2}
+function brStep(dt){const k=G.br;if(!k)return;
+  if(k.st==='go'){const a=k.t;k.t-=dt;if(Math.ceil(a)!==Math.ceil(k.t)&&k.t>0)snd(440,.09,'square',.05);if(k.t<=0){k.st='fight';k.t=0;const B=BOSSES[k.i],e=add('boss',W/2,T+62,Math.round(B.hp*BRC.hp[k.i]*mdCo()));e.B=B;e.r=B.r;e.sd=1;G.boss=e;say(B.name+'!',null,1500);shk(.3);jingle([196,262,196,330],.07)}return}
+  if(k.st==='fight'){k.T+=dt;k.t+=dt;if(!bosses().length){k.sp.push(Math.round(k.t*10)/10);G.score+=1000;G.ev=[];G.cr=[];for(const e of G.en)e.hp=0;G.en=[];k.st='rest';k.t=BRC.gap;G.boss=null;for(const p of here())if(p.down){p.down=false;p.rev=0;p.hp=2;p.inv=2}if(k.i<4){for(let i=0;i<here().length+1;i++)drop('beret',W/2+(i-here().length/2)*20,H/2,rollBeret(.7));say(BOSSES[k.i].name+' נפל! '+brT(k.T),null,1800)}else{k.t=2.4;say('כל הבוסים נפלו! '+brT(k.T),null,2400);jingle([523,659,784,1047,1319],.07)}}return}
+  k.t-=dt;if(k.t<=0){if(++k.i>4){k.win=1;end();return}brRoom()}}
+MD.x1={n:'מרוץ בוסים',keep:1,score:1,about:'חמישה בוסים ברצף, בלי חדרים באמצע, והשעון רץ. אחרי כל בוס נופלים לבבות וכומתות נדירות, ויש רגע לנשום. מי שעובר את כולם נכנס ללוח עם הזמן שלו.',
+ init(){G.br=brNew()},start(){brRoom()},step:brStep,
+ ui(){const k=G.br;mdRm((k.i+1>5?5:k.i+1)+'/5');mdCnt(k.st==='go'&&k.t>0?`${Math.ceil(k.t)}<small>${BOSSES[k.i]?.name||''}</small>`:'');const s=brT(k.T);if($('score').textContent!==s)$('score').textContent=s},scr:()=>brT(G.br.T),
+ pack(){const k=G.br;return[['go','fight','rest'].indexOf(k.st),r1(k.t),r1(k.T),k.i,k.win||0]},sync(m){const k=G.br;k.st=['go','fight','rest'][m[0]];k.t=m[1];if(Math.abs(k.T-m[2])>.3)k.T=m[2];k.i=m[3];k.win=m[4]},guest(dt){const k=G.br;if(k.st==='fight'){k.T+=dt;k.t+=dt}else k.t-=dt},
+ over(why){const k=G.br,n=Math.min(5,Math.round(G.score/1000)),win=!why&&n>4,old=store.brt||0,best=win&&!divine()&&(!old||k.T<old);if(best)store.brt=Math.round(k.T*10)/10;if(win){mdGive1('br1');if(k.T<150)mdGive1('br2')}mdOver({why,w:1,won:win,d:n,r:win?k.T<120?'ברק':k.T<180?'קוטל בוסים':'סיים את המרוץ':n>2?'כמעט שם':'עוד אימון',big:win?brT(k.T):n+'/5',line:win?best?'שיא חדש!':divine()?'עם דוד יהונתן לא נרשמים שיאים.':'השיא שלך: '+brT(old):`הפלת ${n===1?'בוס אחד':n+' בוסים'} ב־${brT(k.T)}.${old?' השיא שלך: '+brT(old):''}`,copy:()=>win?`עברתי את מרוץ הבוסים ב"קרב הכומתות" תוך ${brT(k.T)}. מי מהיר יותר?`:`הפלתי ${n} מתוך 5 במרוץ הבוסים ב"קרב הכומתות". נראה אתכם!`})}};
 
 /* ---------- the canteen as a mode ----------
    The players sell. Soldiers come to the counter with an order over their heads, and whoever brings it in time gets the money, with a tip for speed. Whoever waits too long leaves, and that costs a heart of the team.
@@ -4842,6 +4858,9 @@ const ACH=[['קרב',[
  ['df10',3,'חומה ומגדל','להדוף את הגל העשירי בהגנה על הבסיס',GUNI]]],
 ['תופסים את הכומתה',[
  ['cb1',1,'הכומתה שלי','לנצח בתופסים את הכומתה',PRIZE]]],
+['מרוץ בוסים',[
+ ['br1',3,'חמישה בשורה','לעבור את כל מרוץ הבוסים',WATCH],
+ ['br2',4,'ברק','לעבור את מרוץ הבוסים תוך פחות משתי דקות וחצי',WATCH]]],
 ['עבודות רס״ר',[
  ['rs2',2,'מבריק','לסיים יום בעבודות רס״ר כשהכול נקי',RSI.mop],
  ['rs1',3,'שבוע שלם','לעבור חמישה מסדרים ברצף',BROOM]]],
